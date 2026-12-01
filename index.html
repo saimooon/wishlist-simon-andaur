@@ -269,6 +269,7 @@ var groups=[
   {id:"zapas",ic:"👟",t:"Zapatillas blancas",d:"De vestir o sport, con cápsula de aire. Por ejemplo: Air Force 1 blancas, Skechers Air blancas de hombre, o negras con suela blanca.",tag:"Calzado",links:[["Buscar AF1",ML+"nike-air-force-1-blancas-hombre"],["Buscar Skechers",ML+"skechers-air-blancas-hombre"]]},
   {id:"poleras",ic:"🎧",t:"Poleras negras de serigrafía",d:"Negras, con diseños de serigrafía. Me gusta la tienda Hokori como referencia.",tag:"Ropa",links:[["Ver Hokori","https://share.google/lSaQ2vsyGS6czx1rU"]]},
   {id:"jeans",ic:"👖",t:"Pantalones jeans negros",d:"Jeans negros.",tag:"Ropa",links:[["Buscar",ML+"jeans-negros-hombre"]]},
+  {id:"boxers",ic:"🩲",t:"Boxers negros",d:"Un pack de boxers negros. Siempre vienen bien.",tag:"Ropa",links:[["Buscar",ML+"boxer-negro-hombre-pack"]]},
   {id:"oficina",ic:"👔",t:"Ropa de oficina y casual de verano",d:"Prendas livianas para la oficina y para el día a día en verano.",tag:"Ropa",links:[["Buscar",ML+"ropa-oficina-verano-hombre"]]},
   {id:"traje",ic:"🕴️",t:"Traje negro ajustado",d:"Traje negro, corte ajustado (slim fit).",tag:"Ropa",links:[["Buscar",ML+"traje-negro-slim-fit-hombre"]]}
  ]},
@@ -304,16 +305,22 @@ var groups=[
   {id:"cargador",ic:"⚡",t:"Cargador de carga rápida GaN 65 W",d:"Compacto, sirve para el celular y el notebook.",tag:"Tecnología",links:[["Buscar",ML+"cargador-gan-65w"]]},
   {id:"giftcard",ic:"🎟️",t:"Gift card",d:"Una tarjeta de regalo, por ejemplo de Mercado Libre, de cualquier monto.",tag:"Detallito",links:[["Buscar",ML+"gift-card-mercado-libre"]]}
  ]},
- {name:"Sueños 🌠",items:[
-  {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Conocer sus playas es un viaje pendiente.",tag:"Sueño",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
-  {id:"coolray",ic:"🚙",t:"Geely Coolray",d:"El auto que me gustaría tener algún día.",tag:"Sueño",dream:true,links:[["Ver Geely Coolray","https://www.google.com/search?q=Geely+Coolray+Chile"]]}
+ {name:"Deporte 🥊",items:[
+  {id:"longboard",ic:"🛹",t:"Longboard",d:"Para andar por la ciudad y salir a pasear.",tag:"Deporte",links:[["Buscar",ML+"longboard"]]},
+  {id:"guantes",ic:"🥊",t:"Guantes de boxeo livianos sin dedos",d:"Guantes livianos tipo saco o MMA, con los dedos libres.",tag:"Deporte",links:[["Buscar",ML+"guantes-boxeo-sin-dedos"]]},
+  {id:"vendas",ic:"🩹",t:"Vendas para boxeo",d:"Vendas para las manos, para usar bajo los guantes.",tag:"Deporte",links:[["Buscar",ML+"vendas-boxeo"]]},
+  {id:"cuerda",ic:"🪢",t:"Cuerda para saltar de velocidad",d:"Speed rope liviana, con rodamientos, para entrenar.",tag:"Deporte",links:[["Buscar",ML+"cuerda-saltar-velocidad"]]}
+ ]},
+ {name:"Soñados 🌠",items:[
+  {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Conocer sus playas es un viaje pendiente.",tag:"Soñado",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
+  {id:"coolray",ic:"🚙",t:"Geely Coolray",d:"El auto que me gustaría tener algún día.",tag:"Soñado",dream:true,links:[["Ver Geely Coolray","https://www.google.com/search?q=Geely+Coolray+Chile"]]}
  ]}
 ];
 var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
-var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard"];
+var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard","boxers","vendas","cuerda","guantes","longboard"];
 all.forEach(function(it){var i=ORDER.indexOf(it.id);it.add=i<0?ORDER.length:i});
-var PRICE={mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
+var PRICE={vendas:6,cuerda:8,boxers:15,guantes:18,longboard:45,mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
 all.forEach(function(it){it.pr=PRICE[it.id]||50});
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div>'}
@@ -430,10 +437,15 @@ var JOKES={
  cubo:"Me gustan los cubos Rubik y quiero mejorar mis tiempos.",
  tiraled:"Para darle mejor ambiente al escritorio.",
  cargador:"Uno solo para cargar todo.",
+ longboard:"Para moverme y pasarlo bien al aire libre.",
+ guantes:"Para entrenar con el saco.",
+ vendas:"Complemento infaltable para los guantes.",
+ cuerda:"Un entrenamiento simple que se hace en cualquier parte.",
+ boxers:"Un regalo práctico que siempre se usa.",
  giftcard:"Si no sabes qué elegir, esta nunca falla.",
  coolray:"Un sueño a largo plazo 😄"
 };
-var NEED={barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
+var NEED={longboard:4,guantes:4,vendas:3,cuerda:3,boxers:3,barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
 groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
 function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="need">Prioridad: <em>'+"●".repeat(n)+"○".repeat(5-n)+'</em> '+l+'</p>'}
 

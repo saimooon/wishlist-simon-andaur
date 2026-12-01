@@ -115,7 +115,7 @@ a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);
 @media (min-width:1600px){.slide{flex-basis:23%}}
 /* vista lista / cuadrícula */
 .viewbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:24px auto 0;max-width:720px;font-size:12px;color:var(--mut)}
-.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow-x:auto;scrollbar-width:none;max-width:100%}.seg button{white-space:nowrap;flex:none}@media (max-width:480px){.seg button{padding:8px 8px;font-size:12px}}
 .seg button{background:transparent;color:var(--mut);border:0;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
 .seg button.on{background:linear-gradient(90deg,var(--neon),#a52bff);color:#fff}
 #list.list{max-width:720px;margin:0 auto}
@@ -193,7 +193,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
   <div class="cdl" id="cdl">para Navidad 🎄</div>
 
   <div class="viewbar">
-    <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
+    <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cheap" onclick="setSort('cheap')">💸 Precio</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
     <div class="seg" role="group" aria-label="Vista"><button id="vList" class="on" aria-label="Lista">☰</button><button id="vGrid" aria-label="Cuadrícula">▦</button></div>
   </div>
   <p class="disc">🔗 Los enlaces son solo sugerencias: revisa precio, modelo y disponibilidad directamente en la tienda.</p>
@@ -260,6 +260,9 @@ var groups=[
   {id:"redragon",img:"redragon.jpg",t:"Mouse Redragon King Ultra M999",d:"Mouse inalámbrico negro con base de carga RGB. Tienda oficial Redragon.",tag:"Gaming",links:[["Buscar",ML+"mouse-redragon-king-ultra-m999"]]},
   {id:"mousepad",img:"mousepad.jpg",t:"Mousepad de cuero reversible 60×30 cm",d:"Impermeable y de dos colores. Lo importante es la medida: 60×30 cm.",tag:"Setup",links:[["Buscar",ML+"mousepad-cuero-reversible-60x30"]]},
   {id:"gta6",ic:"🌴",t:"GTA VI para Xbox Series S",d:"Grand Theft Auto VI, edición estándar para Xbox Series X|S (tengo la Series S). Salió el 19 de noviembre de 2026. Física o digital, da igual.",tag:"Gaming",dream:true,links:[["Buscar",ML+"gta-6-xbox-series"]]},
+  {id:"barraluz",ic:"💡",t:"Barra de luz para monitor",d:"Lámpara que va sobre el monitor e ilumina el escritorio sin reflejos en la pantalla.",tag:"Setup",links:[["Buscar",ML+"barra-luz-monitor"]]},
+  {id:"hub",ic:"🔌",t:"Hub USB-C multipuerto",d:"Adaptador con HDMI, puertos USB y lector de tarjetas en uno.",tag:"Setup",links:[["Buscar",ML+"hub-usb-c-multipuerto-hdmi"]]},
+  {id:"soportenb",ic:"💻",t:"Soporte para notebook",d:"De aluminio, plegable y con altura ajustable.",tag:"Setup",links:[["Buscar",ML+"soporte-notebook-aluminio-plegable"]]},
   {id:"control",ic:"🎮",t:"Controles para Xbox Series S",d:"Controles extra para la consola.",tag:"Gaming",links:[["Buscar",ML+"control-xbox-series-s"]]}
  ]},
  {name:"Estilo",items:[
@@ -287,7 +290,19 @@ var groups=[
  ]},
  {name:"Para el auto 🚗",items:[
   {id:"compresor1",img:"compresor1.jpg",t:"Compresor de aire Calgary",d:"Para el auto: se enchufa al encendedor de 12 V, tiene pantalla digital y presión preajustable. Color negro con amarillo.",tag:"Auto",links:[["Buscar",ML+"compresor-aire-calgary-vehiculos"]]},
-  {id:"compresor2",img:"compresor2.jpg",t:"Compresor portátil recargable",d:"Más portable: tiene batería recargable, sirve de powerbank y linterna, y sirve para auto, moto, bici y balones.",tag:"Auto",links:[["Buscar",ML+"compresor-portatil-12v-neumaticos-powerbank-linterna"]]}
+  {id:"compresor2",img:"compresor2.jpg",t:"Compresor portátil recargable",d:"Más portable: tiene batería recargable, sirve de powerbank y linterna, y sirve para auto, moto, bici y balones.",tag:"Auto",links:[["Buscar",ML+"compresor-portatil-12v-neumaticos-powerbank-linterna"]]},
+  {id:"soporteauto",ic:"📱",t:"Soporte de celular para el auto",d:"Para usar el GPS del celular mientras manejo.",tag:"Auto",links:[["Buscar",ML+"soporte-celular-auto"]]}
+ ]},
+ {name:"Bici 🚲",items:[
+  {id:"ciclo",ic:"🚴",t:"Ciclocomputador GPS",d:"Mide velocidad, distancia y ruta. Por ejemplo iGPSPORT, Magene o XOSS.",tag:"Bici",links:[["Buscar",ML+"ciclocomputador-gps"]]},
+  {id:"velo",ic:"⏱️",t:"Velocímetro para bicicleta",d:"Pantalla simple con sensor para ver velocidad y kilómetros recorridos.",tag:"Bici",links:[["Buscar",ML+"velocimetro-bicicleta"]]},
+  {id:"luces",ic:"🔦",t:"Luces LED recargables para bici",d:"Set de luz delantera y trasera que se carga por USB.",tag:"Bici",links:[["Buscar",ML+"luces-led-bicicleta-recargables-usb"]]}
+ ]},
+ {name:"Gadgets y detalles ✨",items:[
+  {id:"cubo",ic:"🧩",t:"Cubo Rubik 3x3 magnético",d:"Speedcube con imanes, por ejemplo GAN o MoYu. Gira más suave y rápido.",tag:"Puzzle",links:[["Buscar",ML+"cubo-rubik-3x3-magnetico"]]},
+  {id:"tiraled",ic:"🌈",t:"Tira LED para el escritorio",d:"Luz ambiente RGB que se controla desde una app.",tag:"Setup",links:[["Buscar",ML+"tira-led-rgb-escritorio"]]},
+  {id:"cargador",ic:"⚡",t:"Cargador de carga rápida GaN 65 W",d:"Compacto, sirve para el celular y el notebook.",tag:"Tecnología",links:[["Buscar",ML+"cargador-gan-65w"]]},
+  {id:"giftcard",ic:"🎟️",t:"Gift card",d:"Una tarjeta de regalo, por ejemplo de Mercado Libre, de cualquier monto.",tag:"Detallito",links:[["Buscar",ML+"gift-card-mercado-libre"]]}
  ]},
  {name:"Sueños 🌠",items:[
   {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Conocer sus playas es un viaje pendiente.",tag:"Sueño",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
@@ -296,8 +311,10 @@ var groups=[
 ];
 var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
-var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6"];
+var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard"];
 all.forEach(function(it){var i=ORDER.indexOf(it.id);it.add=i<0?ORDER.length:i});
+var PRICE={mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
+all.forEach(function(it){it.pr=PRICE[it.id]||50});
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div>'}
 function card(it){
@@ -314,10 +331,11 @@ function render(){
   if(SORT=="cat"){groups.forEach(function(g){h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+g.items.map(card).join("")+'</div></div>'})}
   else{var arr=all.slice(),title;
     if(SORT=="recent"){arr.sort(function(a,b){return b.add-a.add});title="Agregados recientemente 🆕"}
+    else if(SORT=="cheap"){arr.sort(function(a,b){return (a.pr-b.pr)||(b.add-a.add)});title="De más económico a más caro 💸"}
     else{arr.sort(function(a,b){return (b.need-a.need)||(b.add-a.add)});title="Más populares y en tendencia 🔥"}
     h='<div class="grp"><div class="sec">'+title+'</div><div class="gitems">'+arr.map(card).join("")+'</div></div>'}
   document.getElementById("list").innerHTML=h;observe();
-  ["recent","popular","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
+  ["recent","popular","cheap","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
 }
 function setSort(k){SORT=k;try{localStorage.setItem("wl_sort",k)}catch(e){}render()}
 function observe(){
@@ -401,10 +419,21 @@ var JOKES={
  compresor1:"Práctico para tener siempre en el auto.",
  compresor2:"Fácil de llevar y sirve para varias cosas.",
  brasil:"Un viaje pendiente. Si alguien se quiere sumar, bienvenido.",
- gta6:"Llevo años esperándolo.",
+ gta6:"Llevo años esperándolo, tenía que estar en la lista.",
+ barraluz:"Para trabajar de noche sin cansar la vista.",
+ hub:"Mi notebook tiene pocos puertos.",
+ soportenb:"Para trabajar con mejor postura.",
+ soporteauto:"Para tener el GPS siempre a la vista.",
+ ciclo:"Para registrar mis rutas en bici.",
+ velo:"Una opción más simple para ver la velocidad.",
+ luces:"Para andar seguro cuando oscurece.",
+ cubo:"Me gustan los cubos Rubik y quiero mejorar mis tiempos.",
+ tiraled:"Para darle mejor ambiente al escritorio.",
+ cargador:"Uno solo para cargar todo.",
+ giftcard:"Si no sabes qué elegir, esta nunca falla.",
  coolray:"Un sueño a largo plazo 😄"
 };
-var NEED={gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
+var NEED={barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
 groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
 function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="need">Prioridad: <em>'+"●".repeat(n)+"○".repeat(5-n)+'</em> '+l+'</p>'}
 

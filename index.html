@@ -166,6 +166,11 @@ a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);
 .thumb.art-thumb{background:#05030b}
 @media (min-width:760px){#list.grid .card{height:480px}}
 .upd{display:block;margin-top:8px;opacity:.7}
+.chips{max-width:720px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;white-space:nowrap;border:1px solid var(--line);background:#0d0b16;color:var(--mut);border-radius:99px;padding:7px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
+.chips button.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(34,230,255,.35)}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
 footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -197,6 +202,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
     <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cheap" onclick="setSort('cheap')">💸 Precio</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
     <div class="seg" role="group" aria-label="Vista"><button id="vList" class="on" aria-label="Lista">☰</button><button id="vGrid" aria-label="Cuadrícula">▦</button></div>
   </div>
+  <div class="chips" id="chips"><button data-r="all" class="on">Todos</button><button data-r="0-10">Hasta $10 mil</button><button data-r="10-30">$10 a 30 mil</button><button data-r="30-80">$30 a 80 mil</button><button data-r="80-1e9">Más de $80 mil</button></div>
   <p class="disc">🔗 Los enlaces son solo sugerencias: revisa precio, modelo y disponibilidad directamente en la tienda.</p>
   <div id="list"></div>
 
@@ -206,7 +212,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
   <div class="car-wrap"><div class="car" id="car"></div></div>
   <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
 
-  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 01-12-2026 · 80 ideas</small></footer>
+  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 01-12-2026 04:00 (hora de Chile) · 80 ideas</small></footer>
 </div>
 
 <div id="floaty" aria-label="Simón con gorro navideño">
@@ -373,17 +379,21 @@ function card(it){
    '</div></div>';
 }
 var SORT="recent";try{SORT=localStorage.getItem("wl_sort")||"recent"}catch(e){}
+var RANGE="all";
+function inRange(it){if(RANGE=="all")return true;var p=RANGE.split("-").map(Number);return it.pr>p[0]&&it.pr<=p[1]}
 function render(){
   var h="";
-  if(SORT=="cat"){groups.forEach(function(g){h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+g.items.map(card).join("")+'</div></div>'})}
-  else{var arr=all.slice(),title;
+  if(SORT=="cat"){groups.forEach(function(g){var its=g.items.filter(inRange);if(its.length)h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+its.map(card).join("")+'</div></div>'})}
+  else{var arr=all.filter(inRange),title;
     if(SORT=="recent"){arr.sort(function(a,b){return b.add-a.add});title="Agregados recientemente 🆕"}
     else if(SORT=="cheap"){arr.sort(function(a,b){return (a.pr-b.pr)||(b.add-a.add)});title="De más económico a más caro 💸"}
     else{arr.sort(function(a,b){return (b.need-a.need)||(b.add-a.add)});title="Más populares y en tendencia 🔥"}
     h='<div class="grp"><div class="sec">'+title+'</div><div class="gitems">'+arr.map(card).join("")+'</div></div>'}
+  if(!h)h='<p class="empty">No hay ideas en este rango de precio.</p>';
   document.getElementById("list").innerHTML=h;observe();
   ["recent","popular","cheap","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
 }
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;RANGE=b.getAttribute("data-r");[].forEach.call(this.children,function(x){x.classList.toggle("on",x==b)});render()});
 function setSort(k){SORT=k;try{localStorage.setItem("wl_sort",k)}catch(e){}render()}
 function observe(){
   var cards=document.querySelectorAll(".card");

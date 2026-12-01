@@ -232,6 +232,7 @@ var groups=[
   {id:"mouse",img:"mouse.jpg",t:"Mouse gaming inalámbrico 22K DPI",d:"Ligero, con 2.4 GHz, USB-C y Bluetooth 5.3. Color negro, con diseño calado y luces RGB.",price:"$34.404",tag:"Gaming",links:[["Buscar",ML+"mouse-gaming-inalambrico-22k-dpi-ligero"]]},
   {id:"redragon",img:"redragon.jpg",t:"Mouse Redragon King Ultra M999",d:"Mouse inalámbrico negro con base de carga RGB. Tienda oficial Redragon.",price:"$55.633",tag:"Gaming",links:[["Buscar",ML+"mouse-redragon-king-ultra-m999"]]},
   {id:"mousepad",img:"mousepad.jpg",t:"Mousepad de cuero reversible 60×30 cm",d:"Impermeable y de dos colores. Lo importante es la medida: 60×30 cm.",price:"$5.839",tag:"Setup",links:[["Buscar",ML+"mousepad-cuero-reversible-60x30"]]},
+  {id:"gta6",ic:"🌴",t:"GTA VI para Xbox Series S",d:"Grand Theft Auto VI, edición estándar para Xbox Series X|S (tengo la Series S). Salió el 19 de noviembre de 2026. Física o digital, da igual.",price:"~$79.990",tag:"Gaming",dream:true,links:[["Buscar",ML+"gta-6-xbox-series"]]},
   {id:"control",ic:"🎮",t:"Controles para Xbox Series S",d:"Controles extra para la consola.",tag:"Gaming",links:[["Buscar",ML+"control-xbox-series-s"]]}
  ]},
  {name:"Estilo",items:[
@@ -328,7 +329,7 @@ function moveFloaty(){
   var tilt=Math.max(-25,Math.min(25,scrollV*1.5));
   fl.style.transform="translate("+cur.x+"px,"+cur.y+"px) rotate("+tilt+"deg)";
 }
-var HOS=["Ho ho ho! 🎅","¡Regálame algo! 🎁","Feliz Navidad 🖤","Ojo con el Coolray 😎","Brasil me espera 🏖️","Un cafecito de especialidad ☕","Negro combina con todo 🦇","El monitor no se compra solo 🖥️","Este año me porté bien… más o menos 😇","Wishlist 2026 oficial ✨","Usa la ruleta si no sabes qué darme 🎰","El carrusel tiene lo más top 🔥","Calcetines NO, por favor 🧦❌","Con cariño vale doble 💝","Modo cyberpunk activado ⚡","Gótico pero navideño 🎄","¿Un mouse nuevo? Sí, por favor 🖱️","Las zapatillas blancas no se ensucian solas 👟","Gracias por pasar por mi lista 🙌","Simón aprueba este regalo 👍","Jojojo, ¿y mi regalo? 👀","Que no falten los jeans negros 👖","Una polera de Hokori y quedo feliz 🖤","Huele a Rayhaan Lion 🦁","Con la almohada nueva duermo como rey 😴","Neumáticos inflados, viaje seguro 🚗"],order=[],hi=0,bt;
+var HOS=["Ho ho ho! 🎅","¡Regálame algo! 🎁","Feliz Navidad 🖤","Ojo con el Coolray 😎","Brasil me espera 🏖️","Un cafecito de especialidad ☕","Negro combina con todo 🦇","El monitor no se compra solo 🖥️","Este año me porté bien… más o menos 😇","Wishlist 2026 oficial ✨","Usa la ruleta si no sabes qué darme 🎰","El carrusel tiene lo más top 🔥","Calcetines NO, por favor 🧦❌","¿GTA VI? Sí, por favor 🌴","Con cariño vale doble 💝","Modo cyberpunk activado ⚡","Gótico pero navideño 🎄","¿Un mouse nuevo? Sí, por favor 🖱️","Las zapatillas blancas no se ensucian solas 👟","Gracias por pasar por mi lista 🙌","Simón aprueba este regalo 👍","Jojojo, ¿y mi regalo? 👀","Que no falten los jeans negros 👖","Una polera de Hokori y quedo feliz 🖤","Huele a Rayhaan Lion 🦁","Con la almohada nueva duermo como rey 😴","Neumáticos inflados, viaje seguro 🚗"],order=[],hi=0,bt;
 function nextMsg(){if(!order.length){order=HOS.map(function(_,i){return i}).sort(function(){return Math.random()-.5})}return HOS[order.pop()]}
 function hohoho(el){bub.textContent=nextMsg();var r=el.getBoundingClientRect(),bw=Math.min(250,W-20);bub.style.maxWidth=bw+"px";var w=bub.offsetWidth,cx=r.left+r.width/2,x=Math.max(10,Math.min(W-w-10,cx-w/2));bub.style.left=x+"px";bub.style.top=(r.bottom+14)+"px";bub.style.setProperty("--ax",(cx-x)+"px");bub.classList.remove("show");void bub.offsetWidth;bub.classList.add("show");clearTimeout(bt);bt=setTimeout(function(){bub.classList.remove("show")},3200);var r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90)}
 fl.addEventListener("click",function(){hohoho(fl)});
@@ -361,9 +362,10 @@ var JOKES={
  compresor1:"Para no pasar vergüenza en la bencinera nunca más.",
  compresor2:"También infla balones. Plan de domingo resuelto ⚽",
  brasil:"Se aceptan regalos grupales. Yo pongo la buena onda 🏖️",
+ gta6:"13 años esperándolo. No me hagan esperar hasta 2027 🌴🚗",
  coolray:"Regalo grupal. Muy grupal. Como de 400 personas 😂"
 };
-var NEED={monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
+var NEED={gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
 groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
 function needLine(n){var w=["","Si se da, se da","Estaría bueno","Lo quiero harto","Lo NECESITO","Sin esto no soy feliz"];return '<p class="need">Nivel de necesidad: <em>'+"🔥".repeat(n)+"🖤".repeat(5-n)+'</em> '+w[n]+'</p>'}
 
@@ -378,7 +380,7 @@ function tickCD(){var t=new Date("2026-12-25T00:00:00-03:00")-new Date();var l=d
 tickCD();setInterval(tickCD,1000);
 
 /* carrusel infinito */
-var TOP=["lion","monitor","redragon","zapas","poleras","cafe","almohada","brasil","coolray","mochila"].map(function(id){return all.filter(function(i){return i.id==id})[0]}).filter(Boolean);
+var TOP=["gta6","lion","monitor","redragon","zapas","poleras","cafe","almohada","brasil","coolray","mochila"].map(function(id){return all.filter(function(i){return i.id==id})[0]}).filter(Boolean);
 var car=document.getElementById("car");
 function slideHTML(it,k){return '<div class="slide" data-go="'+it.id+'"><span class="rk">#'+(k+1)+'</span><div class="ph">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div><div class="cap"><b>'+it.t+'</b><i>'+(it.price?it.price+' · ':'')+"🔥".repeat(it.need)+'</i></div></div>'}
 var one=TOP.map(slideHTML).join("");car.innerHTML=one+one+one;

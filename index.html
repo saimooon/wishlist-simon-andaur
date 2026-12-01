@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist 2026 de Simón Andaur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Orbitron:wght@500;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060c;--card:#110f1b;--line:#2a2340;--tx:#f1eefb;--mut:#a39bbd;--neon:#ff2bd6;--cyan:#22e6ff;--red:#ff3b4e;--green:#2bff9a;--gold:#ffc94d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:
+ radial-gradient(60% 40% at 15% 0%,rgba(255,43,214,.18),transparent 70%),
+ radial-gradient(50% 40% at 100% 30%,rgba(34,230,255,.12),transparent 70%),
+ radial-gradient(60% 50% at 50% 110%,rgba(255,59,78,.15),transparent 70%);pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none;z-index:1}
+#snow{position:fixed;inset:0;z-index:2;pointer-events:none}
+.wrap{position:relative;z-index:3;max-width:1100px;margin:0 auto;padding:0 16px 80px}
+
+/* luces */
+.lights{position:relative;z-index:4;display:flex;justify-content:space-around;padding:0 6px;height:34px;overflow:hidden}
+.lights::before{content:"";position:absolute;left:0;right:0;top:6px;height:12px;border-bottom:2px solid #333;border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:relative;top:14px;width:10px;height:16px;border-radius:50% 50% 45% 45%;animation:blink 1.2s infinite alternate}
+.lights i:nth-child(4n+1){--c:var(--red)}.lights i:nth-child(4n+2){--c:var(--green);animation-delay:.3s}
+.lights i:nth-child(4n+3){--c:var(--cyan);animation-delay:.6s}.lights i:nth-child(4n){--c:var(--gold);animation-delay:.9s}
+.lights i{background:var(--c);box-shadow:0 0 12px 3px var(--c)}
+@keyframes blink{0%{opacity:.25;box-shadow:none}100%{opacity:1}}
+
+/* hero */
+.hero{text-align:center;padding:26px 0 18px}
+.avatar{position:relative;width:170px;height:170px;margin:34px auto 18px}
+.avatar .ring{position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(var(--neon),var(--cyan),var(--green),var(--red),var(--neon));animation:spin 4s linear infinite;filter:blur(1px)}
+.avatar .ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.avatar img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.hat{position:absolute;width:118%;left:4%;top:-50%;transform:rotate(14deg);transform-origin:30% 90%;pointer-events:none;animation:hatwiggle 3s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+@keyframes hatwiggle{0%,100%{transform:rotate(12deg)}50%{transform:rotate(20deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.35em;color:var(--cyan);text-transform:uppercase}
+h1{font-family:"Pirata One",serif;font-weight:400;font-size:clamp(44px,12vw,78px);line-height:.95;margin:8px 0 6px;position:relative;display:inline-block;text-shadow:0 0 18px rgba(255,43,214,.6)}
+h1.glitch::before,h1.glitch::after{content:attr(data-t);position:absolute;inset:0;opacity:.8}
+h1.glitch::before{color:var(--cyan);animation:g1 2.6s infinite steps(1);clip-path:inset(0 0 60% 0)}
+h1.glitch::after{color:var(--neon);animation:g2 2.6s infinite steps(1);clip-path:inset(55% 0 0 0)}
+@keyframes g1{0%,88%,100%{transform:none}90%{transform:translate(-4px,-2px)}94%{transform:translate(3px,1px)}}
+@keyframes g2{0%,88%,100%{transform:none}91%{transform:translate(4px,2px)}95%{transform:translate(-3px,0)}}
+.sub{color:var(--mut);max-width:440px;margin:6px auto 0}
+
+/* secciones */
+.sec{font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--neon);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--neon),transparent)}
+
+/* cards */
+.card{position:relative;background:linear-gradient(160deg,#151227,#0c0a14);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;overflow:hidden;
+ opacity:0;transform:translateY(40px) scale(.96) rotateX(12deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1.2,.3,1),border-color .3s}
+.card.in{opacity:1;transform:none}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:linear-gradient(120deg,transparent 30%,var(--neon),var(--cyan),transparent 70%);background-size:300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:sweep 5s linear infinite;opacity:.7;pointer-events:none}
+@keyframes sweep{to{background-position:-300% 0}}
+.thumb{flex:none;width:76px;height:76px;border-radius:14px;background:#000;display:grid;place-items:center;font-size:34px;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;background:#fff}
+.body{flex:1;min-width:0}
+h2{font-size:17px;margin:2px 0 3px}
+.desc{color:var(--mut);font-size:14px;margin:0 0 8px}
+.price{margin:-2px 0 8px;font-family:Orbitron,sans-serif;font-weight:800;font-size:15px;color:var(--gold)}
+.price span{font-family:Inter,sans-serif;font-weight:400;font-size:11px;color:var(--mut)}
+.tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--cyan)}
+.tag.dream{color:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(255,201,77,.3)}
+a.btn{display:inline-block;margin:4px 8px 0 0;padding:7px 13px;border-radius:10px;background:linear-gradient(90deg,var(--neon),#a52bff);color:#fff;text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 0 14px rgba(255,43,214,.35);transition:transform .15s}
+a.btn:active{transform:scale(.95)}
+a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);box-shadow:none}
+
+/* cuadro ejemplo */
+.art{margin:6px 0 10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 30px rgba(255,43,214,.25)}
+.art svg{display:block;width:100%;height:auto}
+.artcap{font-size:11px;color:var(--mut);margin:-4px 0 8px}
+
+/* avatar flotante */
+#floaty{position:fixed;z-index:20;width:64px;height:64px;left:0;top:0;cursor:pointer;will-change:transform;transition:opacity .4s;opacity:0}
+#floaty.on{opacity:1}
+#floaty .av{position:relative;width:100%;height:100%;animation:bob 2.2s ease-in-out infinite}
+#floaty img.face{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--neon);box-shadow:0 0 18px var(--neon),0 0 4px #fff inset}
+#floaty .hat{width:120%;left:2%;top:-52%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+#bubble{position:fixed;z-index:40;left:0;top:0;max-width:250px;background:#fff;color:#c4001a;font:700 16px/1.3 Inter,sans-serif;text-align:center;padding:10px 14px;border-radius:14px;box-shadow:0 0 0 3px var(--neon),0 8px 30px rgba(255,43,214,.5);opacity:0;transform:scale(.4);transform-origin:top center;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+#bubble::before{content:"";position:absolute;top:-8px;left:var(--ax,50%);margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+#bubble.show{opacity:1;transform:scale(1)}
+#fx{position:fixed;inset:0;z-index:30;pointer-events:none}
+
+
+/* ticker */
+.ticker{position:relative;z-index:4;overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(255,43,214,.12),rgba(34,230,255,.12));padding:7px 0;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.08em;color:var(--gold)}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* countdown */
+.cd{display:flex;justify-content:center;gap:8px;margin:18px 0 4px}
+.cd div{min-width:62px;background:#0d0b16;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;box-shadow:0 0 16px rgba(34,230,255,.15) inset}
+.cd b{display:block;font-family:Orbitron,sans-serif;font-size:22px;color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+.cd small{font-size:10px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
+.cdl{text-align:center;font-size:12px;color:var(--mut);margin-bottom:6px}
+/* carrusel */
+.car-wrap{position:relative;width:100vw;margin:8px 0 6px calc(50% - 50vw)}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 86%;min-width:0;scroll-snap-align:center;border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;gap:12px;height:96px;padding:10px 14px 10px 10px;background:linear-gradient(120deg,#1a1430,#0b0912);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .4s,box-shadow .4s;cursor:pointer}
+.slide.act{box-shadow:0 0 0 2px var(--neon),0 0 26px rgba(255,43,214,.45)}
+.slide .ph{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:radial-gradient(circle,#2a1840,#0b0912);display:grid;place-items:center;font-size:32px}
+.slide .ph img{display:block;width:64px;height:64px;object-fit:cover;background:#fff}
+.slide .cap{flex:1;min-width:0}
+.slide .cap b{display:block;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide .cap i{font-style:normal;font-size:12px;color:var(--gold)}
+.slide .rk{flex:none;font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;color:var(--neon);text-shadow:0 0 12px var(--neon);min-width:44px;text-align:center}
+.car-nav{display:flex;justify-content:center;gap:10px}
+.car-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--cyan);background:transparent;color:var(--cyan);font-size:18px;cursor:pointer}
+@media (min-width:700px){.slide{flex-basis:46%}}
+@media (min-width:1100px){.slide{flex-basis:31%}}
+@media (min-width:1600px){.slide{flex-basis:23%}}
+/* vista lista / cuadrícula */
+.viewbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:24px auto 0;max-width:720px;font-size:12px;color:var(--mut)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{background:transparent;color:var(--mut);border:0;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,var(--neon),#a52bff);color:#fff}
+#list.list{max-width:720px;margin:0 auto}
+#list.grid .gitems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#list.grid .card{flex-direction:column;margin:0;padding:12px;gap:10px}
+#list.grid .thumb{width:100%;height:120px;font-size:52px}
+#list.grid h2{font-size:15px}
+#list.grid .desc{font-size:12.5px}
+#list.grid .joke{font-size:11.5px}
+#list.grid a.btn{padding:6px 10px;font-size:12px}
+@media (min-width:760px){#list.grid .gitems{grid-template-columns:repeat(3,minmax(0,1fr))}#list.grid .thumb{height:160px}}
+@media (min-width:1050px){#list.grid .gitems{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.roulette{max-width:720px;margin-left:auto;margin-right:auto}
+/* ruleta */
+.roulette{margin:26px 0 6px;text-align:center}
+.roulette button{font-family:Orbitron,sans-serif;font-weight:800;font-size:14px;letter-spacing:.06em;padding:16px 22px;border:0;border-radius:16px;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--red),var(--neon),var(--cyan));background-size:200% 100%;animation:sweep 3s linear infinite;box-shadow:0 0 24px rgba(255,43,214,.55)}
+.roulette button:active{transform:scale(.96)}
+.roulette p{font-size:12px;color:var(--mut);margin:8px 0 0}
+#slot{height:30px;margin-top:10px;font-weight:700;font-size:16px;color:var(--gold);text-shadow:0 0 10px rgba(255,201,77,.6)}
+.card.pick{animation:pick 1.4s ease 2}
+@keyframes pick{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px var(--gold),0 0 40px var(--gold)}}
+/* excusas + necesidad */
+.joke{font-size:12.5px;color:#d9c8ff;background:rgba(255,43,214,.08);border-left:3px solid var(--neon);padding:6px 9px;border-radius:0 8px 8px 0;margin:0 0 8px}
+.need{font-size:11px;color:var(--mut);margin:0 0 8px;letter-spacing:.04em}
+.need em{font-style:normal;letter-spacing:1px}
+
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
+footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
+<div id="bubble"></div>
+
+<div class="lights" id="lights"></div>
+<div class="ticker"><span id="tick"></span></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="avatar" id="heroAv">
+      <div class="ring"></div>
+      <img src="simon.jpg" alt="Simón Andaur">
+      <svg class="hat" viewBox="0 0 200 150" aria-hidden="true"><use href="#santahat"/></svg>
+    </div>
+    <div class="kicker">Wishlist 2026</div>
+    <h1 class="glitch" data-t="Simón Andaur">Simón Andaur</h1>
+    <p class="sub">Mi lista de deseos 2026: oscura, gótica y con harto neón. Si me vas a regalar algo, acá hay ideas 🎄🖤</p>
+  </header>
+  <div class="cd" id="cd"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
+  <div class="cdl" id="cdl">para Navidad: todavía hay tiempo de comprar 🎁</div>
+
+  <div class="viewbar"><span>Ver como</span><div class="seg"><button id="vList" class="on">☰ Lista</button><button id="vGrid">▦ Cuadrícula</button></div></div>
+  <div id="list"></div>
+
+  <div class="roulette"><button id="spin">🎰 NO SÉ QUÉ REGALARLE</button><p>Tranqui, la ruleta elige por ti.</p><div id="slot"></div></div>
+
+  <div class="sec">Lo más deseado 🔥</div>
+  <div class="car-wrap"><div class="car" id="car"></div></div>
+  <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+
+  <footer><b>Ho ho ho 🎅</b>Los precios son referenciales y pueden cambiar. Los links de “Buscar” abren Mercado Libre Chile.</footer>
+</div>
+
+<div id="floaty" aria-label="Simón con gorro navideño">
+  <div class="av">
+        <img class="face" src="simon.jpg" alt="">
+    <svg class="hat" viewBox="0 0 200 150" aria-hidden="true"><use href="#santahat"/></svg>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="santahat" viewBox="0 0 200 150">
+      <path d="M30 112 C40 60 80 18 140 22 C170 24 188 48 182 82 C178 70 168 60 156 62 C150 80 150 100 154 112 Z" fill="#d6142c"/>
+      <path d="M60 104 C70 64 100 34 140 30 C120 46 108 76 108 106 Z" fill="#ff3b4e" opacity=".55"/>
+      <rect x="18" y="100" width="148" height="34" rx="17" fill="#fff"/>
+      <rect x="18" y="100" width="148" height="34" rx="17" fill="url(#fur)" opacity=".12"/>
+      <circle cx="176" cy="92" r="20" fill="#fff"/>
+      <circle cx="171" cy="86" r="7" fill="#eef" opacity=".7"/>
+      <pattern id="fur" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="#c9c9d6"/><circle cx="8" cy="8" r="2" fill="#c9c9d6"/></pattern>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+var ML="https://listado.mercadolibre.cl/";
+var ART='<div class="art"><svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">'+
+'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05030b"/><stop offset=".6" stop-color="#1b0630"/><stop offset="1" stop-color="#3a0a3f"/></linearGradient>'+
+'<radialGradient id="moon"><stop offset="0" stop-color="#ff7ae6"/><stop offset=".6" stop-color="#ff2bd6"/><stop offset="1" stop-color="#ff2bd6" stop-opacity="0"/></radialGradient>'+
+'<linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22e6ff" stop-opacity=".7"/><stop offset="1" stop-color="#22e6ff" stop-opacity="0"/></linearGradient>'+
+'<filter id="gl"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+'<rect width="400" height="260" fill="url(#sky)"/>'+
+'<circle cx="200" cy="92" r="70" fill="url(#moon)" opacity=".85"/><circle cx="200" cy="92" r="38" fill="#ff9cf0" opacity=".9"/>'+
+'<g fill="#08050f" stroke="#22e6ff" stroke-width="1.2" filter="url(#gl)">'+
+'<path d="M60 200 V120 L72 70 L84 120 V200 Z"/><path d="M316 200 V120 L328 70 L340 120 V200 Z"/>'+
+'<path d="M110 200 V110 L125 50 L140 110 V200 Z"/><path d="M260 200 V110 L275 50 L290 110 V200 Z"/>'+
+'<path d="M150 200 V100 Q200 30 250 100 V200 Z"/><path d="M190 60 L200 10 L210 60 Z"/></g>'+
+'<g fill="none" stroke="#ff2bd6" stroke-width="1.6" filter="url(#gl)"><path d="M178 200 V140 Q200 105 222 140 V200"/>'+
+'<circle cx="200" cy="120" r="12"/><path d="M200 108 V132 M188 120 H212"/>'+
+'<path d="M118 180 V140 Q125 125 132 140 V180 M268 180 V140 Q275 125 282 140 V180"/></g>'+
+'<g stroke="#2bff9a" stroke-width="1" opacity=".8" filter="url(#gl)"><path d="M66 150 H78 M66 165 H78 M322 150 H334 M322 165 H334"/></g>'+
+'<rect y="200" width="400" height="60" fill="#05030b"/>'+
+'<g stroke="url(#flr)" stroke-width="1"><path d="M0 210 H400 M0 222 H400 M0 238 H400 M0 258 H400"/>'+
+'<path d="M200 200 L-100 260 M200 200 L0 260 M200 200 L100 260 M200 200 L200 260 M200 200 L300 260 M200 200 L400 260 M200 200 L500 260"/></g>'+
+'<g stroke="#9be9ff" stroke-width=".7" opacity=".35"><path d="M20 10 l-6 30 M70 40 l-6 30 M130 5 l-6 30 M240 20 l-6 30 M300 0 l-6 30 M360 30 l-6 30 M390 90 l-6 30 M30 120 l-6 30 M350 140 l-6 30"/></g>'+
+'<text x="200" y="250" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="9" letter-spacing="4" fill="#ff2bd6" opacity=".8">NEON · CATHEDRAL · 2077</text>'+
+'</svg></div><p class="artcap">Ejemplo ilustrativo del estilo: catedral gótica con neón, lluvia y luna magenta.</p>';
+
+var groups=[
+ {name:"Tecnología & Gaming",items:[
+  {id:"monitor",ic:"🖥️",t:"Monitor 27\" Master G",d:"Monitor de 27 pulgadas, marca Master G.",tag:"Tecnología",links:[["Buscar",ML+"monitor-27-master-g"]]},
+  {id:"mouse",img:"mouse.jpg",t:"Mouse gaming inalámbrico 22K DPI",d:"Ligero, con 2.4 GHz, USB-C y Bluetooth 5.3. Color negro, con diseño calado y luces RGB.",price:"$34.404",tag:"Gaming",links:[["Buscar",ML+"mouse-gaming-inalambrico-22k-dpi-ligero"]]},
+  {id:"redragon",img:"redragon.jpg",t:"Mouse Redragon King Ultra M999",d:"Mouse inalámbrico negro con base de carga RGB. Tienda oficial Redragon.",price:"$55.633",tag:"Gaming",links:[["Buscar",ML+"mouse-redragon-king-ultra-m999"]]},
+  {id:"mousepad",img:"mousepad.jpg",t:"Mousepad de cuero reversible 60×30 cm",d:"Impermeable y de dos colores. Lo importante es la medida: 60×30 cm.",price:"$5.839",tag:"Setup",links:[["Buscar",ML+"mousepad-cuero-reversible-60x30"]]},
+  {id:"control",ic:"🎮",t:"Controles para Xbox Series S",d:"Controles extra para la consola.",tag:"Gaming",links:[["Buscar",ML+"control-xbox-series-s"]]}
+ ]},
+ {name:"Estilo",items:[
+  {id:"zapas",ic:"👟",t:"Zapatillas blancas",d:"De vestir o sport, con cápsula de aire. Por ejemplo: Air Force 1 blancas, Skechers Air blancas de hombre, o negras con suela blanca.",tag:"Calzado",links:[["Buscar AF1",ML+"nike-air-force-1-blancas-hombre"],["Buscar Skechers",ML+"skechers-air-blancas-hombre"]]},
+  {id:"poleras",ic:"🦇",t:"Poleras negras góticas o de serigrafía",d:"Estilo gótico o con serigrafía, en negro. Me gusta la tienda Hokori como referencia.",tag:"Ropa",links:[["Ver Hokori","https://share.google/lSaQ2vsyGS6czx1rU"]]},
+  {id:"jeans",ic:"👖",t:"Pantalones jeans negros",d:"Jeans negros.",tag:"Ropa",links:[["Buscar",ML+"jeans-negros-hombre"]]},
+  {id:"oficina",ic:"👔",t:"Ropa de oficina y casual de verano",d:"Prendas livianas para la oficina y para el día a día en verano.",tag:"Ropa",links:[["Buscar",ML+"ropa-oficina-verano-hombre"]]},
+  {id:"traje",ic:"🕴️",t:"Traje negro ajustado",d:"Traje negro, corte ajustado (slim fit).",tag:"Ropa",links:[["Buscar",ML+"traje-negro-slim-fit-hombre"]]}
+ ]},
+ {name:"Para el día a día",items:[
+  {id:"mochila",img:"mochila.jpg",t:"Mochila Prime Backpack Xclusive",d:"Mochila de hombre, urbana y de oficina, para notebook de 16\". Color negro.",price:"$33.990",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/292hL65"]]},
+  {id:"funda",img:"funda.jpg",t:"Funda Smart Work Station Xclusive",d:"Funda para notebook de 13 a 14\" con plataforma que sirve de soporte. Color negro.",price:"$17.993",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/29S3akE"]]},
+  {id:"pesa",img:"pesa.jpg",t:"Pesa inteligente Eufy C20 (Anker)",d:"Mide la composición corporal por bioimpedancia: grasa, músculo, hueso y más (16 métricas). Se conecta con Google Fit y Apple Health. Color negro.",price:"$34.990",tag:"Referencia",links:[["Buscar",ML+"anker-eufy-bascula-inteligente-c20"]]},
+  {id:"pesa2",ic:"⚖️",t:"Alternativa: Xiaomi Body Composition Scale S400",d:"Sugerencia más económica. Mide grasa, masa muscular, masa ósea, agua, proteína, grasa visceral y frecuencia cardíaca (25 indicadores). Cualquiera de las dos me sirve.",price:"~$24.990",tag:"Alternativa",links:[["Ver en Falabella","https://www.falabella.com/falabella-cl/product/136631704/balanza-pesa-smart-xiaomi-s400/136631705"],["Buscar en ML",ML+"xiaomi-s400-balanza"]]},
+  {id:"almohada",img:"almohada.jpg",t:"Almohada ortopédica cervical de memory foam",d:"Almohada para el cuello, de memory foam, color blanco. Está muy buena.",price:"$27.990",tag:"Descanso",links:[["Buscar",ML+"almohada-ortopedica-cervical-memory-foam"]]},
+  {id:"cafe",ic:"☕",t:"Café de grano de especialidad",d:"Cualquier café de grano de especialidad. Lo que elijas con cariño va a estar bien.",tag:"Detallito",links:[["Buscar",ML+"cafe-grano-especialidad"]]},
+  {id:"cuadro",ic:"🖼️",t:"Cuadro cyberpunk gótico",d:"Grande y exótico, de estilo futurista cyberpunk, con tonos oscuros y un toque gótico. Que tenga su flow.",tag:"Deco",art:true,links:[["Buscar",ML+"cuadro-cyberpunk-grande"]]}
+ ]},
+  {name:"Perfumes 🖤",items:[
+  {id:"lion",img:"lion.jpg",t:"Rayhaan Lion EDP 100 ml",d:"Mi favorito en relación precio-calidad. Frasco negro con león dorado.",price:"$24.990",tag:"Mejor precio-calidad",dream:true,links:[["Buscar",ML+"perfume-rayhaan-lion-edp-100ml"]]},
+  {id:"jomilano",img:"jomilano.jpg",t:"Jo Milano Paris Game of Spades No Limit 100 ml",d:"El de alta gama: amaderado y especiado (parfum).",price:"$77.493",tag:"Alta gama",links:[["Buscar",ML+"perfume-jo-milano-game-of-spades-no-limit-100ml"]]},
+  {id:"golden",img:"golden.jpg",t:"Antonio Banderas The Golden Secret EDT 100 ml",d:"Línea Antonio Banderas.",price:"$27.990",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-golden-secret-antonio-banderas-100ml"]]},
+  {id:"kingseduction",img:"king.jpg",t:"Antonio Banderas King of Seduction EDT 100 ml",d:"Línea Antonio Banderas. También viene en 200 ml.",price:"$17.490",tag:"Antonio Banderas",links:[["Buscar",ML+"king-of-seduction-antonio-banderas-100ml"]]},
+  {id:"icon",img:"icon.jpg",t:"Banderas The Icon EDT 200 ml",d:"Línea Antonio Banderas. También viene en 50 y 100 ml.",price:"$26.690",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-the-icon-banderas-200ml"]]}
+ ]},
+ {name:"Para el auto 🚗",items:[
+  {id:"compresor1",img:"compresor1.jpg",t:"Compresor de aire Calgary",d:"Para el auto: se enchufa al encendedor de 12 V, tiene pantalla digital y presión preajustable. Color negro con amarillo.",price:"$14.990",tag:"Auto",links:[["Buscar",ML+"compresor-aire-calgary-vehiculos"]]},
+  {id:"compresor2",img:"compresor2.jpg",t:"Compresor portátil recargable",d:"Más portable: tiene batería recargable, sirve de powerbank y linterna, y sirve para auto, moto, bici y balones.",price:"$14.788",tag:"Auto",links:[["Buscar",ML+"compresor-portatil-12v-neumaticos-powerbank-linterna"]]}
+ ]},
+ {name:"Sueños 🌠",items:[
+  {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Playa, sol y caipirinhas, jejeje.",tag:"Sueño",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
+  {id:"coolray",ic:"🚙",t:"Geely Coolray",d:"El sueño del auto propio, jejeje.",tag:"Sueño",dream:true,links:[["Ver Geely Coolray","https://www.google.com/search?q=Geely+Coolray+Chile"]]}
+ ]}
+];
+var all=[];groups.forEach(function(g){all=all.concat(g.items)});
+
+function card(it){
+    return '<div class="card" data-card="'+it.id+'"><div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div><div class="body">'+
+   '<span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span><h2>'+it.t+'</h2><p class="desc">'+it.d+'</p>'+(it.joke?'<p class="joke">'+it.joke+'</p>':'')+needLine(it.need)+
+   (it.art?ART:'')+
+   (it.price?'<p class="price">'+it.price+' <span>precio de referencia, puede variar</span></p>':'')+
+   it.links.map(function(l,i){return '<a class="btn'+(i>0?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join("")+
+   '</div></div>';
+}
+function render(){
+  var h="";groups.forEach(function(g){h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+g.items.map(card).join("")+'</div></div>'});
+  document.getElementById("list").innerHTML=h;observe();
+}
+function observe(){
+  var cards=document.querySelectorAll(".card");
+  if(!("IntersectionObserver" in window)){cards.forEach(function(c){c.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  cards.forEach(function(c){io.observe(c)});
+}
+
+/* luces */
+(function(){var l=document.getElementById("lights"),n=Math.max(12,Math.round(innerWidth/34));for(var i=0;i<n;i++)l.appendChild(document.createElement("i"))})();
+
+/* nieve neón */
+var sc=document.getElementById("snow"),sx=sc.getContext("2d"),flakes=[],W,H,dpr=Math.min(devicePixelRatio||1,2);
+var COLS=["#ffffff","#ffffff","#ffffff","#22e6ff","#ff2bd6","#2bff9a"];
+function size(){W=innerWidth;H=innerHeight;[sc,fc].forEach(function(c){c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px"});sx.setTransform(dpr,0,0,dpr,0,0);fx.setTransform(dpr,0,0,dpr,0,0)}
+var fc=document.getElementById("fx"),fx=fc.getContext("2d");size();addEventListener("resize",size);
+for(var i=0;i<90;i++)flakes.push(newFlake(true));
+function newFlake(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,r:Math.random()*2.4+.6,s:Math.random()*.8+.3,w:Math.random()*Math.PI*2,c:COLS[Math.random()*COLS.length|0],star:Math.random()<.12}}
+var parts=[];
+function burst(x,y,n){var C=["#ff3b4e","#2bff9a","#ffc94d","#22e6ff","#ff2bd6","#fff"];for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=Math.random()*7+2;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,life:1,c:C[i%C.length],r:Math.random()*4+2,rot:Math.random()*6,sq:Math.random()<.5})}}
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){
+  sx.clearRect(0,0,W,H);
+  flakes.forEach(function(f,i){f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.4+scrollV*.02;
+    sx.fillStyle=f.c;sx.shadowColor=f.c;sx.shadowBlur=f.c=="#ffffff"?4:10;
+    if(f.star){sx.font=(f.r*6)+"px serif";sx.fillText("❄",f.x,f.y)}else{sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}
+    if(f.y>H+10)flakes[i]=newFlake(false)});
+  fx.clearRect(0,0,W,H);
+  parts=parts.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.98;p.life-=.015;p.rot+=.2;
+    fx.globalAlpha=Math.max(p.life,0);fx.fillStyle=p.c;fx.save();fx.translate(p.x,p.y);fx.rotate(p.rot);
+    if(p.sq)fx.fillRect(-p.r,-p.r/2,p.r*2,p.r);else{fx.beginPath();fx.arc(0,0,p.r/1.5,0,7);fx.fill()}fx.restore();return p.life>0});
+  fx.globalAlpha=1;
+  moveFloaty();
+  if(!reduce)requestAnimationFrame(loop);
+}
+
+/* avatar que baja con el scroll */
+var fl=document.getElementById("floaty"),hero=document.getElementById("heroAv"),bub=document.getElementById("bubble");
+var lastY=scrollY,scrollV=0,cur={x:0,y:0};
+function moveFloaty(){
+  var y=scrollY;scrollV+=((y-lastY)-scrollV)*.2;lastY=y;
+  var max=Math.max(1,document.documentElement.scrollHeight-H),p=y/max;
+  var heroBottom=hero.getBoundingClientRect().bottom;
+  fl.classList.toggle("on",heroBottom<40);
+  var size=64,tx=8+(1-Math.cos(p*Math.PI*6))/2*(W-size-16),ty=34;
+  cur.x+=(tx-cur.x)*.08;cur.y+=(ty-cur.y)*.08;
+  var tilt=Math.max(-25,Math.min(25,scrollV*1.5));
+  fl.style.transform="translate("+cur.x+"px,"+cur.y+"px) rotate("+tilt+"deg)";
+}
+var HOS=["Ho ho ho! 🎅","¡Regálame algo! 🎁","Feliz Navidad 🖤","Ojo con el Coolray 😎","Brasil me espera 🏖️","Un cafecito de especialidad ☕","Negro combina con todo 🦇","El monitor no se compra solo 🖥️","Este año me porté bien… más o menos 😇","Wishlist 2026 oficial ✨","Usa la ruleta si no sabes qué darme 🎰","El carrusel tiene lo más top 🔥","Calcetines NO, por favor 🧦❌","Con cariño vale doble 💝","Modo cyberpunk activado ⚡","Gótico pero navideño 🎄","¿Un mouse nuevo? Sí, por favor 🖱️","Las zapatillas blancas no se ensucian solas 👟","Gracias por pasar por mi lista 🙌","Simón aprueba este regalo 👍","Jojojo, ¿y mi regalo? 👀","Que no falten los jeans negros 👖","Una polera de Hokori y quedo feliz 🖤","Huele a Rayhaan Lion 🦁","Con la almohada nueva duermo como rey 😴","Neumáticos inflados, viaje seguro 🚗"],order=[],hi=0,bt;
+function nextMsg(){if(!order.length){order=HOS.map(function(_,i){return i}).sort(function(){return Math.random()-.5})}return HOS[order.pop()]}
+function hohoho(el){bub.textContent=nextMsg();var r=el.getBoundingClientRect(),bw=Math.min(250,W-20);bub.style.maxWidth=bw+"px";var w=bub.offsetWidth,cx=r.left+r.width/2,x=Math.max(10,Math.min(W-w-10,cx-w/2));bub.style.left=x+"px";bub.style.top=(r.bottom+14)+"px";bub.style.setProperty("--ax",(cx-x)+"px");bub.classList.remove("show");void bub.offsetWidth;bub.classList.add("show");clearTimeout(bt);bt=setTimeout(function(){bub.classList.remove("show")},3200);var r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90)}
+fl.addEventListener("click",function(){hohoho(fl)});
+hero.addEventListener("click",function(){hohoho(hero)});
+
+/* ===== humor ===== */
+var JOKES={
+ monitor:"Excusa oficial: con 27\" veo mejor los Excel… y el Xbox 👀",
+ mouse:"Con 22K DPI apunto tan rápido que ni yo me veo.",
+ redragon:"Tiene base con luces. Mi escritorio va a parecer nave espacial 🚀",
+ mousepad:"Mi mouse actual patina en la mesa como en pista de hielo ⛸️",
+ control:"Para que mis amigos no tengan excusa de que \"el control estaba malo\".",
+ zapas:"Blancas. Prometo cuidarlas más que a mi propia vida 🙏",
+ poleras:"Nunca son suficientes poleras negras. Nunca.",
+ jeans:"Ver ítem anterior. El negro es un estilo de vida 🖤",
+ oficina:"Para que en la pega crean que tengo la vida resuelta.",
+ traje:"Para entrar a los lugares caminando en cámara lenta 🕶️",
+ mochila:"Mi mochila actual está pidiendo jubilación.",
+ funda:"Mi notebook merece una casa digna.",
+ pesa:"Para saber cuánto de mí es músculo y cuánto es completo italiano 🌭",
+ pesa2:"Misma misión, menos lucas 💸",
+ almohada:"Mi cuello te lo va a agradecer en persona.",
+ cafe:"Sin café no hay Simón. Así de simple ☕",
+ cuadro:"Para que mi pieza parezca cuartel general de hacker 😈",
+ lion:"Para oler a rey de la selva 🦁",
+ jomilano:"El de las ocasiones especiales (o sea, todos los días).",
+ golden:"El secreto es que no hay secreto, solo huele bien.",
+ kingseduction:"El nombre lo dice todo 😏",
+ icon:"200 ml de pura iconicidad.",
+ compresor1:"Para no pasar vergüenza en la bencinera nunca más.",
+ compresor2:"También infla balones. Plan de domingo resuelto ⚽",
+ brasil:"Se aceptan regalos grupales. Yo pongo la buena onda 🏖️",
+ coolray:"Regalo grupal. Muy grupal. Como de 400 personas 😂"
+};
+var NEED={monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
+groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
+function needLine(n){var w=["","Si se da, se da","Estaría bueno","Lo quiero harto","Lo NECESITO","Sin esto no soy feliz"];return '<p class="need">Nivel de necesidad: <em>'+"🔥".repeat(n)+"🖤".repeat(5-n)+'</em> '+w[n]+'</p>'}
+
+/* ticker */
+document.getElementById("tick").textContent=["🎄 WISHLIST 2026 DE SIMÓN ANDAUR","⚠️ Alerta: Simón también acepta transferencias 💸","📢 El Geely Coolray sigue disponible para regalo grupal","☕ Dato: un café de especialidad nunca falla","🦇 Las poleras negras nunca sobran","🎁 Si no sabes qué regalar, usa la ruleta","🚫 No se aceptan calcetines (salvo que sean negros y góticos)","🎅 El Viejito Pascuero ya vio esta lista"].join("   ✦   ");
+
+/* countdown */
+function tickCD(){var t=new Date("2026-12-25T00:00:00-03:00")-new Date();var l=document.getElementById("cdl");
+ if(t<=0){["cdD","cdH","cdM","cdS"].forEach(function(i){document.getElementById(i).textContent="0"});l.textContent="¡Llegó la Navidad! Igual se aceptan regalos atrasados 😅";return}
+ document.getElementById("cdD").textContent=Math.floor(t/864e5);document.getElementById("cdH").textContent=Math.floor(t/36e5)%24;
+ document.getElementById("cdM").textContent=Math.floor(t/6e4)%60;document.getElementById("cdS").textContent=Math.floor(t/1e3)%60}
+tickCD();setInterval(tickCD,1000);
+
+/* carrusel infinito */
+var TOP=["lion","monitor","redragon","zapas","poleras","cafe","almohada","brasil","coolray","mochila"].map(function(id){return all.filter(function(i){return i.id==id})[0]}).filter(Boolean);
+var car=document.getElementById("car");
+function slideHTML(it,k){return '<div class="slide" data-go="'+it.id+'"><span class="rk">#'+(k+1)+'</span><div class="ph">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div><div class="cap"><b>'+it.t+'</b><i>'+(it.price?it.price+' · ':'')+"🔥".repeat(it.need)+'</i></div></div>'}
+var one=TOP.map(slideHTML).join("");car.innerHTML=one+one+one;
+var slides=car.children,N=TOP.length;
+function step(){return slides[1].offsetLeft-slides[0].offsetLeft}
+function centerOf(i){var s=slides[i];return s.offsetLeft-(car.clientWidth-s.offsetWidth)/2}
+function curIdx(){var c=car.scrollLeft+car.clientWidth/2,best=0,bd=1e9;for(var i=0;i<slides.length;i++){var m=slides[i].offsetLeft+slides[i].offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i}}return best}
+function jump(i){car.style.scrollSnapType="none";car.scrollLeft=centerOf(i);void car.offsetWidth;car.style.scrollSnapType=""}
+requestAnimationFrame(function(){jump(N)});
+var st,rq;function mark(){rq=0;var i=curIdx();for(var k=0;k<slides.length;k++)slides[k].classList.toggle("act",k==i)}
+car.addEventListener("scroll",function(){if(!rq)rq=requestAnimationFrame(mark);clearTimeout(st);st=setTimeout(function(){var i=curIdx();
+ if(i<N)jump(i+N);else if(i>=2*N)jump(i-N);mark()},140)},{passive:true});
+function go(d){car.scrollTo({left:centerOf(curIdx()+d),behavior:"smooth"})}
+document.getElementById("prev").onclick=function(){go(-1);hold()};document.getElementById("next").onclick=function(){go(1);hold()};
+addEventListener("keydown",function(e){if(e.key=="ArrowLeft")go(-1);if(e.key=="ArrowRight")go(1)});
+var auto=setInterval(function(){if(!paused)go(1)},3200),paused=false,ht;
+function hold(){paused=true;clearTimeout(ht);ht=setTimeout(function(){paused=false},6000)}
+car.addEventListener("touchstart",hold,{passive:true});car.addEventListener("mousedown",hold);
+car.addEventListener("click",function(e){var s=e.target.closest(".slide");if(s)scrollToCard(s.getAttribute("data-go"))});
+function scrollToCard(id){var c=document.querySelector('[data-card="'+id+'"]');if(!c)return;c.classList.add("in");
+ c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("pick");void c.offsetWidth;c.classList.add("pick")}
+
+/* ruleta */
+var spinning=false;document.getElementById("spin").onclick=function(){if(spinning)return;spinning=true;
+ var slot=document.getElementById("slot"),n=0,total=22+Math.floor(Math.random()*8),pick;
+ (function roll(){pick=all[Math.floor(Math.random()*all.length)];slot.textContent=(pick.ic||"🎁")+" "+pick.t;n++;
+  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎉 ¡Regálale: "+pick.t+"!";spinning=false;
+   var r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top,140);setTimeout(function(){scrollToCard(pick.id)},900)}})()};
+
+render();
+/* vista */
+var VIEW="list";try{VIEW=localStorage.getItem("wl_view")||"list"}catch(e){}
+function setView(v){VIEW=v;var l=document.getElementById("list");l.className=v;document.getElementById("vList").classList.toggle("on",v=="list");document.getElementById("vGrid").classList.toggle("on",v=="grid");try{localStorage.setItem("wl_view",v)}catch(e){}}
+document.getElementById("vList").onclick=function(){setView("list")};document.getElementById("vGrid").onclick=function(){setView("grid")};
+setView(VIEW);
+if(reduce){loop()}else{requestAnimationFrame(loop);setTimeout(function(){var r=hero.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,120)},700)}
+</script>
+</body>
+</html>

@@ -206,7 +206,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
   <div class="car-wrap"><div class="car" id="car"></div></div>
   <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
 
-  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 01-12-2026 · 64 ideas</small></footer>
+  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 01-12-2026 · 65 ideas</small></footer>
 </div>
 
 <div id="floaty" aria-label="Simón con gorro navideño">
@@ -288,7 +288,7 @@ var groups=[
   {id:"pesa2",ic:"⚖️",t:"Alternativa: Xiaomi Body Composition Scale S400",d:"Sugerencia más económica. Mide grasa, masa muscular, masa ósea, agua, proteína, grasa visceral y frecuencia cardíaca (25 indicadores). Cualquiera de las dos me sirve.",tag:"Alternativa",links:[["Ver en Falabella","https://www.falabella.com/falabella-cl/product/136631704/balanza-pesa-smart-xiaomi-s400/136631705"],["Buscar en ML",ML+"xiaomi-s400-balanza"]]},
   {id:"almohada",img:"almohada.jpg",t:"Almohada ortopédica cervical de memory foam",d:"Almohada para el cuello, de memory foam, color blanco. Muy cómoda.",tag:"Descanso",links:[["Buscar",ML+"almohada-ortopedica-cervical-memory-foam"]]},
   {id:"outin",ic:"☕",t:"Cafetera espresso portátil OutIn Nano",d:"Espresso de 20 bar donde sea: calienta el agua sola, tiene batería y se carga por USB-C. Usa café molido o cápsulas.",tag:"Café",links:[["Buscar",ML+"cafetera-portatil-outin-nano"]]},
-  {id:"aeropress",ic:"🫖",t:"AeroPress",d:"Cafetera manual clásica para preparar café de especialidad.",tag:"Café",links:[["Buscar",ML+"aeropress"]]},
+  {id:"aeropress",ic:"🫖",t:"AeroPress o una alternativa similar",d:"Cafetera manual de presión para café de especialidad. Sirve la original o una versión tipo AeroPress con buena relación calidad-precio.",tag:"Café",links:[["AeroPress",ML+"aeropress"],["Alternativas",ML+"cafetera-prensa-manual-tipo-aeropress"]]},
   {id:"cafe",ic:"☕",t:"Café de grano de especialidad",d:"Cualquier café de grano de especialidad. Lo que elijas con cariño va a estar bien.",tag:"Detallito",links:[["Buscar",ML+"cafe-grano-especialidad"]]},
   {id:"cuadro",ic:"🖼️",t:"Cuadro estilo cyberpunk",d:"Grande y exótico, de estilo futurista cyberpunk, en tonos oscuros. Algo con personalidad.",tag:"Deco",art:true,links:[["Buscar",ML+"cuadro-cyberpunk-grande"]]}
  ]},
@@ -318,6 +318,7 @@ var groups=[
   {id:"linterna",ic:"🔦",t:"Linterna recargable potente",d:"Linterna LED con zoom que se carga por USB.",tag:"Gadget",links:[["Buscar",ML+"linterna-led-recargable-potente"]]},
   {id:"tracker",ic:"📍",t:"Llavero con tracker",d:"Tipo AirTag, para ubicar las llaves o la mochila desde el celular.",tag:"Gadget",links:[["Buscar",ML+"tag-rastreador-llaves-bluetooth"]]},
   {id:"encendedor",ic:"🔥",t:"Encendedor tipo soplete",d:"Encendedor de llama tipo soplete (jet flame), recargable.",tag:"Gadget",links:[["Buscar",ML+"encendedor-soplete-jet"]]},
+  {id:"mycocos",ic:"🪒",t:"Rasuradora MyCOCOS®",d:"Rasuradora eléctrica inalámbrica para hombre, de la marca chilena MyCOCOS. Cualquier kit de su tienda oficial sirve.",tag:"Cuidado personal",links:[["Ver tienda MyCOCOS",'https://www.mercadolibre.cl/tienda/mycocos']]},
   {id:"giftcard",ic:"🎟️",t:"Gift card",d:"Una tarjeta de regalo, por ejemplo de Mercado Libre, de cualquier monto.",tag:"Detallito",links:[["Buscar",ML+"gift-card-mercado-libre"]]}
  ]},
  {name:"Deporte 🥊",items:[
@@ -342,9 +343,9 @@ var groups=[
 ];
 var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
-var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard","boxers","vendas","cuerda","guantes","longboard","bombin","bolsopelota","botella","toalla","jockey","powerbank","pendrive","botella2l","cena","karts","hoodie","banano","pulsera","capturadora","encendedor","ventilador","proyector","linterna","tracker","outin","aeropress"];
+var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard","boxers","vendas","cuerda","guantes","longboard","bombin","bolsopelota","botella","toalla","jockey","powerbank","pendrive","botella2l","cena","karts","hoodie","banano","pulsera","capturadora","encendedor","ventilador","proyector","linterna","tracker","outin","aeropress","mycocos"];
 all.forEach(function(it){var i=ORDER.indexOf(it.id);it.add=i<0?ORDER.length:i});
-var PRICE={aeropress:45,outin:160,encendedor:6,ventilador:8,capturadora:10,linterna:12,proyector:15,tracker:15,pendrive:6,botella2l:10,banano:12,powerbank:18,hoodie:20,pulsera:25,cena:30,karts:30,bombin:6,bolsopelota:8,toalla:8,jockey:12,botella:15,vendas:6,cuerda:8,boxers:15,guantes:18,longboard:45,mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
+var PRICE={mycocos:70,aeropress:45,outin:160,encendedor:6,ventilador:8,capturadora:10,linterna:12,proyector:15,tracker:15,pendrive:6,botella2l:10,banano:12,powerbank:18,hoodie:20,pulsera:25,cena:30,karts:30,bombin:6,bolsopelota:8,toalla:8,jockey:12,botella:15,vendas:6,cuerda:8,boxers:15,guantes:18,longboard:45,mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
 all.forEach(function(it){it.pr=PRICE[it.id]||50});
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div>'}
@@ -487,10 +488,11 @@ var JOKES={
  encendedor:"Más práctico que uno normal, sobre todo con viento.",
  outin:"Para tener un buen espresso en la pega o de viaje.",
  aeropress:"Para preparar el café de grano en casa.",
+ mycocos:"La quiero hace rato.",
  giftcard:"Si no sabes qué elegir, esta nunca falla.",
  coolray:"Un sueño a largo plazo 😄"
 };
-var NEED={outin:4,aeropress:3,capturadora:4,proyector:3,ventilador:3,linterna:2,tracker:3,encendedor:3,powerbank:3,pendrive:2,hoodie:4,banano:3,pulsera:3,botella2l:3,cena:4,karts:4,bombin:3,bolsopelota:2,botella:3,toalla:2,jockey:3,longboard:4,guantes:4,vendas:3,cuerda:3,boxers:3,barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
+var NEED={mycocos:4,outin:4,aeropress:3,capturadora:4,proyector:3,ventilador:3,linterna:2,tracker:3,encendedor:3,powerbank:3,pendrive:2,hoodie:4,banano:3,pulsera:3,botella2l:3,cena:4,karts:4,bombin:3,bolsopelota:2,botella:3,toalla:2,jockey:3,longboard:4,guantes:4,vendas:3,cuerda:3,boxers:3,barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
 groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
 function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="need">Prioridad: <em>'+"●".repeat(n)+"○".repeat(5-n)+'</em> '+l+'</p>'}
 

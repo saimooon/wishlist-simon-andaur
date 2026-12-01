@@ -142,6 +142,29 @@ a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);
 .need{font-size:11px;color:var(--mut);margin:0 0 8px;letter-spacing:.04em}
 .need em{font-style:normal;letter-spacing:1px}
 
+
+/* tamaño uniforme */
+.viewbar{justify-content:space-between;flex-wrap:wrap}
+.disc{max-width:720px;margin:10px auto 0;font-size:12px;color:var(--mut);background:rgba(34,230,255,.06);border:1px dashed rgba(34,230,255,.35);border-radius:10px;padding:8px 12px}
+#list.grid ~ .disc{max-width:none}
+.tags{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}.tags .tag{white-space:nowrap;flex:none}
+.tag.new{color:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(43,255,154,.3)}
+.body{display:flex;flex-direction:column;min-height:0;height:100%}
+.card h2,.card .desc,.card .joke{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.card h2{-webkit-line-clamp:2;min-height:2.5em;line-height:1.25}
+.card .desc{-webkit-line-clamp:2;min-height:2.9em;line-height:1.45}
+.card .joke{-webkit-line-clamp:2}
+.card .need{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{margin-top:auto;display:flex;gap:8px;flex-wrap:nowrap;overflow:hidden}
+.links a.btn{margin:0;white-space:nowrap}
+#list.list .card{height:250px}
+#list.list .joke{min-height:0}
+#list.grid .card{height:440px;min-width:0;width:100%}
+#list.grid .body{height:auto;flex:1;width:100%;min-width:0;overflow:hidden}
+.art-thumb svg{width:100%;height:100%;display:block}
+#list.list .art-thumb svg{width:76px;height:76px}
+.thumb.art-thumb{background:#05030b}
+@media (min-width:760px){#list.grid .card{height:480px}}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
 footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -164,21 +187,25 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
     </div>
     <div class="kicker">Wishlist 2026</div>
     <h1 class="glitch" data-t="Simón Andaur">Simón Andaur</h1>
-    <p class="sub">Mi lista de deseos 2026: raver, techno y con harto neón. Si me vas a regalar algo, acá hay ideas 🎄🎧</p>
+    <p class="sub">Algunas ideas por si quieres regalarme algo esta Navidad. Lo que elijas, con cariño, se agradece de verdad 🎄</p>
   </header>
   <div class="cd" id="cd"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
-  <div class="cdl" id="cdl">para Navidad: todavía hay tiempo de comprar 🎁</div>
+  <div class="cdl" id="cdl">para Navidad 🎄</div>
 
-  <div class="viewbar"><span>Ver como</span><div class="seg"><button id="vList" class="on">☰ Lista</button><button id="vGrid">▦ Cuadrícula</button></div></div>
+  <div class="viewbar">
+    <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
+    <div class="seg" role="group" aria-label="Vista"><button id="vList" class="on" aria-label="Lista">☰</button><button id="vGrid" aria-label="Cuadrícula">▦</button></div>
+  </div>
+  <p class="disc">🔗 Los enlaces son solo sugerencias: revisa precio, modelo y disponibilidad directamente en la tienda.</p>
   <div id="list"></div>
 
-  <div class="roulette"><button id="spin">🎰 NO SÉ QUÉ REGALARLE</button><p>Tranqui, la ruleta elige por ti.</p><div id="slot"></div></div>
+  <div class="roulette"><button id="spin">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot"></div></div>
 
   <div class="sec">Lo más deseado 🔥</div>
   <div class="car-wrap"><div class="car" id="car"></div></div>
   <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
 
-  <footer><b>Ho ho ho 🎅</b>Los precios son referenciales y pueden cambiar. Los links de “Buscar” abren Mercado Libre Chile.</footer>
+  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.</footer>
 </div>
 
 <div id="floaty" aria-label="Simón con gorro navideño">
@@ -223,64 +250,76 @@ var ART='<div class="art"><svg viewBox="0 0 400 260" xmlns="http://www.w3.org/20
 '<g stroke="url(#flr)" stroke-width="1"><path d="M0 210 H400 M0 222 H400 M0 238 H400 M0 258 H400"/>'+
 '<path d="M200 200 L-100 260 M200 200 L0 260 M200 200 L100 260 M200 200 L200 260 M200 200 L300 260 M200 200 L400 260 M200 200 L500 260"/></g>'+
 '<g stroke="#9be9ff" stroke-width=".7" opacity=".35"><path d="M20 10 l-6 30 M70 40 l-6 30 M130 5 l-6 30 M240 20 l-6 30 M300 0 l-6 30 M360 30 l-6 30 M390 90 l-6 30 M30 120 l-6 30 M350 140 l-6 30"/></g>'+
-'<text x="200" y="250" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="9" letter-spacing="4" fill="#ff2bd6" opacity=".8">NEON · RAVE · 2077</text>'+
+'<text x="200" y="250" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="9" letter-spacing="4" fill="#ff2bd6" opacity=".8">NEON · CITY · 2077</text>'+
 '</svg></div><p class="artcap">Ejemplo ilustrativo del estilo: ciudad cyberpunk con neón, lluvia y luna magenta.</p>';
 
 var groups=[
  {name:"Tecnología & Gaming",items:[
   {id:"monitor",ic:"🖥️",t:"Monitor 27\" Master G",d:"Monitor de 27 pulgadas, marca Master G.",tag:"Tecnología",links:[["Buscar",ML+"monitor-27-master-g"]]},
-  {id:"mouse",img:"mouse.jpg",t:"Mouse gaming inalámbrico 22K DPI",d:"Ligero, con 2.4 GHz, USB-C y Bluetooth 5.3. Color negro, con diseño calado y luces RGB.",price:"$34.404",tag:"Gaming",links:[["Buscar",ML+"mouse-gaming-inalambrico-22k-dpi-ligero"]]},
-  {id:"redragon",img:"redragon.jpg",t:"Mouse Redragon King Ultra M999",d:"Mouse inalámbrico negro con base de carga RGB. Tienda oficial Redragon.",price:"$55.633",tag:"Gaming",links:[["Buscar",ML+"mouse-redragon-king-ultra-m999"]]},
-  {id:"mousepad",img:"mousepad.jpg",t:"Mousepad de cuero reversible 60×30 cm",d:"Impermeable y de dos colores. Lo importante es la medida: 60×30 cm.",price:"$5.839",tag:"Setup",links:[["Buscar",ML+"mousepad-cuero-reversible-60x30"]]},
-  {id:"gta6",ic:"🌴",t:"GTA VI para Xbox Series S",d:"Grand Theft Auto VI, edición estándar para Xbox Series X|S (tengo la Series S). Salió el 19 de noviembre de 2026. Física o digital, da igual.",price:"~$79.990",tag:"Gaming",dream:true,links:[["Buscar",ML+"gta-6-xbox-series"]]},
+  {id:"mouse",img:"mouse.jpg",t:"Mouse gaming inalámbrico 22K DPI",d:"Ligero, con 2.4 GHz, USB-C y Bluetooth 5.3. Color negro, con diseño calado y luces RGB.",tag:"Gaming",links:[["Buscar",ML+"mouse-gaming-inalambrico-22k-dpi-ligero"]]},
+  {id:"redragon",img:"redragon.jpg",t:"Mouse Redragon King Ultra M999",d:"Mouse inalámbrico negro con base de carga RGB. Tienda oficial Redragon.",tag:"Gaming",links:[["Buscar",ML+"mouse-redragon-king-ultra-m999"]]},
+  {id:"mousepad",img:"mousepad.jpg",t:"Mousepad de cuero reversible 60×30 cm",d:"Impermeable y de dos colores. Lo importante es la medida: 60×30 cm.",tag:"Setup",links:[["Buscar",ML+"mousepad-cuero-reversible-60x30"]]},
+  {id:"gta6",ic:"🌴",t:"GTA VI para Xbox Series S",d:"Grand Theft Auto VI, edición estándar para Xbox Series X|S (tengo la Series S). Salió el 19 de noviembre de 2026. Física o digital, da igual.",tag:"Gaming",dream:true,links:[["Buscar",ML+"gta-6-xbox-series"]]},
   {id:"control",ic:"🎮",t:"Controles para Xbox Series S",d:"Controles extra para la consola.",tag:"Gaming",links:[["Buscar",ML+"control-xbox-series-s"]]}
  ]},
  {name:"Estilo",items:[
   {id:"zapas",ic:"👟",t:"Zapatillas blancas",d:"De vestir o sport, con cápsula de aire. Por ejemplo: Air Force 1 blancas, Skechers Air blancas de hombre, o negras con suela blanca.",tag:"Calzado",links:[["Buscar AF1",ML+"nike-air-force-1-blancas-hombre"],["Buscar Skechers",ML+"skechers-air-blancas-hombre"]]},
-  {id:"poleras",ic:"🎧",t:"Poleras negras raver o de serigrafía",d:"Para los carretes de hard techno: negras, estilo raver o con serigrafía. Me gusta la tienda Hokori como referencia.",tag:"Ropa",links:[["Ver Hokori","https://share.google/lSaQ2vsyGS6czx1rU"]]},
+  {id:"poleras",ic:"🎧",t:"Poleras negras de serigrafía",d:"Negras, con diseños de serigrafía. Me gusta la tienda Hokori como referencia.",tag:"Ropa",links:[["Ver Hokori","https://share.google/lSaQ2vsyGS6czx1rU"]]},
   {id:"jeans",ic:"👖",t:"Pantalones jeans negros",d:"Jeans negros.",tag:"Ropa",links:[["Buscar",ML+"jeans-negros-hombre"]]},
   {id:"oficina",ic:"👔",t:"Ropa de oficina y casual de verano",d:"Prendas livianas para la oficina y para el día a día en verano.",tag:"Ropa",links:[["Buscar",ML+"ropa-oficina-verano-hombre"]]},
   {id:"traje",ic:"🕴️",t:"Traje negro ajustado",d:"Traje negro, corte ajustado (slim fit).",tag:"Ropa",links:[["Buscar",ML+"traje-negro-slim-fit-hombre"]]}
  ]},
  {name:"Para el día a día",items:[
-  {id:"mochila",img:"mochila.jpg",t:"Mochila Prime Backpack Xclusive",d:"Mochila de hombre, urbana y de oficina, para notebook de 16\". Color negro.",price:"$33.990",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/292hL65"]]},
-  {id:"funda",img:"funda.jpg",t:"Funda Smart Work Station Xclusive",d:"Funda para notebook de 13 a 14\" con plataforma que sirve de soporte. Color negro.",price:"$17.993",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/29S3akE"]]},
-  {id:"pesa",img:"pesa.jpg",t:"Pesa inteligente Eufy C20 (Anker)",d:"Mide la composición corporal por bioimpedancia: grasa, músculo, hueso y más (16 métricas). Se conecta con Google Fit y Apple Health. Color negro.",price:"$34.990",tag:"Referencia",links:[["Buscar",ML+"anker-eufy-bascula-inteligente-c20"]]},
-  {id:"pesa2",ic:"⚖️",t:"Alternativa: Xiaomi Body Composition Scale S400",d:"Sugerencia más económica. Mide grasa, masa muscular, masa ósea, agua, proteína, grasa visceral y frecuencia cardíaca (25 indicadores). Cualquiera de las dos me sirve.",price:"~$24.990",tag:"Alternativa",links:[["Ver en Falabella","https://www.falabella.com/falabella-cl/product/136631704/balanza-pesa-smart-xiaomi-s400/136631705"],["Buscar en ML",ML+"xiaomi-s400-balanza"]]},
-  {id:"almohada",img:"almohada.jpg",t:"Almohada ortopédica cervical de memory foam",d:"Almohada para el cuello, de memory foam, color blanco. Está muy buena.",price:"$27.990",tag:"Descanso",links:[["Buscar",ML+"almohada-ortopedica-cervical-memory-foam"]]},
+  {id:"mochila",img:"mochila.jpg",t:"Mochila Prime Backpack Xclusive",d:"Mochila de hombre, urbana y de oficina, para notebook de 16\". Color negro.",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/292hL65"]]},
+  {id:"funda",img:"funda.jpg",t:"Funda Smart Work Station Xclusive",d:"Funda para notebook de 13 a 14\" con plataforma que sirve de soporte. Color negro.",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/29S3akE"]]},
+  {id:"pesa",img:"pesa.jpg",t:"Pesa inteligente Eufy C20 (Anker)",d:"Mide la composición corporal por bioimpedancia: grasa, músculo, hueso y más (16 métricas). Se conecta con Google Fit y Apple Health. Color negro.",tag:"Referencia",links:[["Buscar",ML+"anker-eufy-bascula-inteligente-c20"]]},
+  {id:"pesa2",ic:"⚖️",t:"Alternativa: Xiaomi Body Composition Scale S400",d:"Sugerencia más económica. Mide grasa, masa muscular, masa ósea, agua, proteína, grasa visceral y frecuencia cardíaca (25 indicadores). Cualquiera de las dos me sirve.",tag:"Alternativa",links:[["Ver en Falabella","https://www.falabella.com/falabella-cl/product/136631704/balanza-pesa-smart-xiaomi-s400/136631705"],["Buscar en ML",ML+"xiaomi-s400-balanza"]]},
+  {id:"almohada",img:"almohada.jpg",t:"Almohada ortopédica cervical de memory foam",d:"Almohada para el cuello, de memory foam, color blanco. Muy cómoda.",tag:"Descanso",links:[["Buscar",ML+"almohada-ortopedica-cervical-memory-foam"]]},
   {id:"cafe",ic:"☕",t:"Café de grano de especialidad",d:"Cualquier café de grano de especialidad. Lo que elijas con cariño va a estar bien.",tag:"Detallito",links:[["Buscar",ML+"cafe-grano-especialidad"]]},
-  {id:"cuadro",ic:"🖼️",t:"Cuadro cyberpunk rave",d:"Grande y exótico, de estilo futurista cyberpunk, con tonos oscuros y vibra rave/techno. Que tenga su flow.",tag:"Deco",art:true,links:[["Buscar",ML+"cuadro-cyberpunk-grande"]]}
+  {id:"cuadro",ic:"🖼️",t:"Cuadro estilo cyberpunk",d:"Grande y exótico, de estilo futurista cyberpunk, en tonos oscuros. Algo con personalidad.",tag:"Deco",art:true,links:[["Buscar",ML+"cuadro-cyberpunk-grande"]]}
  ]},
   {name:"Perfumes 🖤",items:[
-  {id:"lion",img:"lion.jpg",t:"Rayhaan Lion EDP 100 ml",d:"Mi favorito en relación precio-calidad. Frasco negro con león dorado.",price:"$24.990",tag:"Mejor precio-calidad",dream:true,links:[["Buscar",ML+"perfume-rayhaan-lion-edp-100ml"]]},
-  {id:"jomilano",img:"jomilano.jpg",t:"Jo Milano Paris Game of Spades No Limit 100 ml",d:"El de alta gama: amaderado y especiado (parfum).",price:"$77.493",tag:"Alta gama",links:[["Buscar",ML+"perfume-jo-milano-game-of-spades-no-limit-100ml"]]},
-  {id:"golden",img:"golden.jpg",t:"Antonio Banderas The Golden Secret EDT 100 ml",d:"Línea Antonio Banderas.",price:"$27.990",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-golden-secret-antonio-banderas-100ml"]]},
-  {id:"kingseduction",img:"king.jpg",t:"Antonio Banderas King of Seduction EDT 100 ml",d:"Línea Antonio Banderas. También viene en 200 ml.",price:"$17.490",tag:"Antonio Banderas",links:[["Buscar",ML+"king-of-seduction-antonio-banderas-100ml"]]},
-  {id:"icon",img:"icon.jpg",t:"Banderas The Icon EDT 200 ml",d:"Línea Antonio Banderas. También viene en 50 y 100 ml.",price:"$26.690",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-the-icon-banderas-200ml"]]}
+  {id:"lion",img:"lion.jpg",t:"Rayhaan Lion EDP 100 ml",d:"Mi favorito en relación precio-calidad. Frasco negro con león dorado.",tag:"Mejor precio-calidad",dream:true,links:[["Buscar",ML+"perfume-rayhaan-lion-edp-100ml"]]},
+  {id:"jomilano",img:"jomilano.jpg",t:"Jo Milano Paris Game of Spades No Limit 100 ml",d:"El de alta gama: amaderado y especiado (parfum).",tag:"Alta gama",links:[["Buscar",ML+"perfume-jo-milano-game-of-spades-no-limit-100ml"]]},
+  {id:"golden",img:"golden.jpg",t:"Antonio Banderas The Golden Secret EDT 100 ml",d:"Línea Antonio Banderas.",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-golden-secret-antonio-banderas-100ml"]]},
+  {id:"kingseduction",img:"king.jpg",t:"Antonio Banderas King of Seduction EDT 100 ml",d:"Línea Antonio Banderas. También viene en 200 ml.",tag:"Antonio Banderas",links:[["Buscar",ML+"king-of-seduction-antonio-banderas-100ml"]]},
+  {id:"icon",img:"icon.jpg",t:"Banderas The Icon EDT 200 ml",d:"Línea Antonio Banderas. También viene en 50 y 100 ml.",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-the-icon-banderas-200ml"]]}
  ]},
  {name:"Para el auto 🚗",items:[
-  {id:"compresor1",img:"compresor1.jpg",t:"Compresor de aire Calgary",d:"Para el auto: se enchufa al encendedor de 12 V, tiene pantalla digital y presión preajustable. Color negro con amarillo.",price:"$14.990",tag:"Auto",links:[["Buscar",ML+"compresor-aire-calgary-vehiculos"]]},
-  {id:"compresor2",img:"compresor2.jpg",t:"Compresor portátil recargable",d:"Más portable: tiene batería recargable, sirve de powerbank y linterna, y sirve para auto, moto, bici y balones.",price:"$14.788",tag:"Auto",links:[["Buscar",ML+"compresor-portatil-12v-neumaticos-powerbank-linterna"]]}
+  {id:"compresor1",img:"compresor1.jpg",t:"Compresor de aire Calgary",d:"Para el auto: se enchufa al encendedor de 12 V, tiene pantalla digital y presión preajustable. Color negro con amarillo.",tag:"Auto",links:[["Buscar",ML+"compresor-aire-calgary-vehiculos"]]},
+  {id:"compresor2",img:"compresor2.jpg",t:"Compresor portátil recargable",d:"Más portable: tiene batería recargable, sirve de powerbank y linterna, y sirve para auto, moto, bici y balones.",tag:"Auto",links:[["Buscar",ML+"compresor-portatil-12v-neumaticos-powerbank-linterna"]]}
  ]},
  {name:"Sueños 🌠",items:[
-  {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Playa, sol y caipirinhas, jejeje.",tag:"Sueño",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
-  {id:"coolray",ic:"🚙",t:"Geely Coolray",d:"El sueño del auto propio, jejeje.",tag:"Sueño",dream:true,links:[["Ver Geely Coolray","https://www.google.com/search?q=Geely+Coolray+Chile"]]}
+  {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Conocer sus playas es un viaje pendiente.",tag:"Sueño",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
+  {id:"coolray",ic:"🚙",t:"Geely Coolray",d:"El auto que me gustaría tener algún día.",tag:"Sueño",dream:true,links:[["Ver Geely Coolray","https://www.google.com/search?q=Geely+Coolray+Chile"]]}
  ]}
 ];
 var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
+var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6"];
+all.forEach(function(it){var i=ORDER.indexOf(it.id);it.add=i<0?ORDER.length:i});
+var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
+function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div>'}
 function card(it){
-    return '<div class="card" data-card="'+it.id+'"><div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div><div class="body">'+
-   '<span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span><h2>'+it.t+'</h2><p class="desc">'+it.d+'</p>'+(it.joke?'<p class="joke">'+it.joke+'</p>':'')+needLine(it.need)+
-   (it.art?ART:'')+
-   (it.price?'<p class="price">'+it.price+' <span>precio de referencia, puede variar</span></p>':'')+
-   it.links.map(function(l,i){return '<a class="btn'+(i>0?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join("")+
+  var isNew=NEWEST.indexOf(it.id)>=0;
+  return '<div class="card" data-card="'+it.id+'">'+thumb(it)+'<div class="body">'+
+   '<div class="tags"><span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span>'+(isNew?'<span class="tag new">🆕 Nuevo</span>':'')+'</div>'+
+   '<h2>'+it.t+'</h2><p class="desc">'+it.d+'</p>'+(it.joke?'<p class="joke">'+it.joke+'</p>':'')+needLine(it.need)+
+   '<div class="links">'+it.links.map(function(l,i){return '<a class="btn'+(i>0?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>'}).join("")+'</div>'+
    '</div></div>';
 }
+var SORT="recent";try{SORT=localStorage.getItem("wl_sort")||"recent"}catch(e){}
 function render(){
-  var h="";groups.forEach(function(g){h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+g.items.map(card).join("")+'</div></div>'});
+  var h="";
+  if(SORT=="cat"){groups.forEach(function(g){h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+g.items.map(card).join("")+'</div></div>'})}
+  else{var arr=all.slice(),title;
+    if(SORT=="recent"){arr.sort(function(a,b){return b.add-a.add});title="Agregados recientemente 🆕"}
+    else{arr.sort(function(a,b){return (b.need-a.need)||(b.add-a.add)});title="Más populares y en tendencia 🔥"}
+    h='<div class="grp"><div class="sec">'+title+'</div><div class="gitems">'+arr.map(card).join("")+'</div></div>'}
   document.getElementById("list").innerHTML=h;observe();
+  ["recent","popular","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
 }
+function setSort(k){SORT=k;try{localStorage.setItem("wl_sort",k)}catch(e){}render()}
 function observe(){
   var cards=document.querySelectorAll(".card");
   if(!("IntersectionObserver" in window)){cards.forEach(function(c){c.classList.add("in")});return}
@@ -329,7 +368,7 @@ function moveFloaty(){
   var tilt=Math.max(-25,Math.min(25,scrollV*1.5));
   fl.style.transform="translate("+cur.x+"px,"+cur.y+"px) rotate("+tilt+"deg)";
 }
-var HOS=["Ho ho ho! 🎅","¡Regálame algo! 🎁","Feliz Navidad 🖤","Ojo con el Coolray 😎","Brasil me espera 🏖️","Un cafecito de especialidad ☕","Hard techno hasta que amanezca 🔊","El monitor no se compra solo 🖥️","Este año me porté bien… más o menos 😇","Wishlist 2026 oficial ✨","Usa la ruleta si no sabes qué darme 🎰","El carrusel tiene lo más top 🔥","Calcetines NO, por favor 🧦❌","¿GTA VI? Sí, por favor 🌴","Con cariño vale doble 💝","Modo cyberpunk activado ⚡","Raver pero navideño 🎄🪩","¿Un mouse nuevo? Sí, por favor 🖱️","Las zapatillas blancas no se ensucian solas 👟","Gracias por pasar por mi lista 🙌","Simón aprueba este regalo 👍","Jojojo, ¿y mi regalo? 👀","Que no falten los jeans negros 👖","Una polera de Hokori y quedo feliz 🖤","Huele a Rayhaan Lion 🦁","Con la almohada nueva duermo como rey 😴","Neumáticos inflados, viaje seguro 🚗"],order=[],hi=0,bt;
+var HOS=["¡Feliz Navidad! 🎄","Gracias por pasar 🙌","Cualquier detalle se agradece 🎁","¿No sabes qué elegir? Al final hay un botón de ideas","Los enlaces son solo de referencia 🔗","Un café de especialidad nunca falla ☕","Que tengas unas lindas fiestas ✨","Lo que elijas, con cariño, vale doble 💝","Gracias por acordarte de mí 🖤","Nos vemos en las fiestas 🥂"],order=[],hi=0,bt;
 function nextMsg(){if(!order.length){order=HOS.map(function(_,i){return i}).sort(function(){return Math.random()-.5})}return HOS[order.pop()]}
 function hohoho(el){bub.textContent=nextMsg();var r=el.getBoundingClientRect(),bw=Math.min(250,W-20);bub.style.maxWidth=bw+"px";var w=bub.offsetWidth,cx=r.left+r.width/2,x=Math.max(10,Math.min(W-w-10,cx-w/2));bub.style.left=x+"px";bub.style.top=(r.bottom+14)+"px";bub.style.setProperty("--ax",(cx-x)+"px");bub.classList.remove("show");void bub.offsetWidth;bub.classList.add("show");clearTimeout(bt);bt=setTimeout(function(){bub.classList.remove("show")},3200);var r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90)}
 fl.addEventListener("click",function(){hohoho(fl)});
@@ -337,40 +376,40 @@ hero.addEventListener("click",function(){hohoho(hero)});
 
 /* ===== humor ===== */
 var JOKES={
- monitor:"Excusa oficial: con 27\" veo mejor los Excel… y el Xbox 👀",
- mouse:"Con 22K DPI apunto tan rápido que ni yo me veo.",
- redragon:"Tiene base con luces. Mi escritorio va a parecer nave espacial 🚀",
- mousepad:"Mi mouse actual patina en la mesa como en pista de hielo ⛸️",
- control:"Para que mis amigos no tengan excusa de que \"el control estaba malo\".",
- zapas:"Blancas. Prometo cuidarlas más que a mi propia vida 🙏",
- poleras:"Uniforme oficial para el hard techno a 150 BPM 🔊",
- jeans:"Combinan con todo, sobre todo con un bajo que retumba 🔊",
- oficina:"Para que en la pega crean que tengo la vida resuelta.",
- traje:"Para entrar a los lugares caminando en cámara lenta 🕶️",
- mochila:"Mi mochila actual está pidiendo jubilación.",
- funda:"Mi notebook merece una casa digna.",
- pesa:"Para saber cuánto de mí es músculo y cuánto es completo italiano 🌭",
- pesa2:"Misma misión, menos lucas 💸",
- almohada:"Mi cuello te lo va a agradecer en persona.",
- cafe:"Sin café no hay Simón. Así de simple ☕",
- cuadro:"Para que mi pieza parezca club de techno a las 5 AM 🪩",
- lion:"Para oler a rey de la selva 🦁",
- jomilano:"El de las ocasiones especiales (o sea, todos los días).",
- golden:"El secreto es que no hay secreto, solo huele bien.",
- kingseduction:"El nombre lo dice todo 😏",
- icon:"200 ml de pura iconicidad.",
- compresor1:"Para no pasar vergüenza en la bencinera nunca más.",
- compresor2:"También infla balones. Plan de domingo resuelto ⚽",
- brasil:"Se aceptan regalos grupales. Yo pongo la buena onda 🏖️",
- gta6:"13 años esperándolo. No me hagan esperar hasta 2027 🌴🚗",
- coolray:"Regalo grupal. Muy grupal. Como de 400 personas 😂"
+ monitor:"Para trabajar más cómodo y, de vez en cuando, jugar.",
+ mouse:"Liviano e inalámbrico, ideal para el escritorio.",
+ redragon:"Me gusta que tenga base de carga: siempre listo para usar.",
+ mousepad:"La medida de 60×30 cm es justo la que necesito.",
+ control:"Para jugar con amigos cuando vienen a la casa.",
+ zapas:"Unas zapatillas blancas siempre combinan con todo.",
+ poleras:"Es el estilo que más uso para salir y para eventos de música electrónica.",
+ jeans:"Un básico que siempre se usa.",
+ oficina:"Para el día a día en la oficina ahora que llega el calor.",
+ traje:"Para matrimonios, eventos y ocasiones especiales.",
+ mochila:"La mía ya cumplió su ciclo; esta me sirve para la pega.",
+ funda:"Protege el notebook y además sirve de soporte para trabajar.",
+ pesa:"Quiero llevar un mejor registro de mi progreso físico.",
+ pesa2:"Cumple la misma función a un precio más conveniente.",
+ almohada:"Dormir bien es una inversión.",
+ cafe:"Me encanta probar cafés de distintos orígenes.",
+ cuadro:"Me gustaría darle más personalidad a mi pieza.",
+ lion:"Mi favorito: muy buena relación calidad-precio.",
+ jomilano:"Para ocasiones especiales.",
+ golden:"Me gustan los perfumes de esta línea.",
+ kingseduction:"Un clásico de Antonio Banderas.",
+ icon:"Fresco y versátil para el día a día.",
+ compresor1:"Práctico para tener siempre en el auto.",
+ compresor2:"Fácil de llevar y sirve para varias cosas.",
+ brasil:"Un viaje pendiente. Si alguien se quiere sumar, bienvenido.",
+ gta6:"Llevo años esperándolo.",
+ coolray:"Un sueño a largo plazo 😄"
 };
 var NEED={gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
 groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
-function needLine(n){var w=["","Si se da, bacán","Estaría bueno","Me tinca harto","Me encantaría","Top de la lista"];return '<p class="need">Nivel de ganas: <em>'+"🔥".repeat(n)+"·".repeat(5-n)+'</em> '+w[n]+'</p>'}
+function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="need">Prioridad: <em>'+"●".repeat(n)+"○".repeat(5-n)+'</em> '+l+'</p>'}
 
 /* ticker */
-document.getElementById("tick").textContent=["🎄 WISHLIST 2026 DE SIMÓN ANDAUR","⚠️ Alerta: Simón también acepta transferencias 💸","📢 El Geely Coolray sigue disponible para regalo grupal","☕ Dato: un café de especialidad nunca falla","🎧 Las poleras para el hard techno nunca sobran","🎁 Si no sabes qué regalar, usa la ruleta","🚫 No se aceptan calcetines (salvo que sean negros y para el rave)","🎅 El Viejito Pascuero ya vio esta lista"].join("   ✦   ");
+document.getElementById("tick").textContent=["🎄 WISHLIST 2026 · SIMÓN ANDAUR","🎁 Cualquier detalle se agradece","🔗 Los enlaces son solo sugerencias de referencia","☕ Un buen café nunca falla","🎲 ¿Indeciso? Al final hay un botón de ideas","🙌 Gracias por darte el tiempo de mirar"].join("   ✦   ");
 
 /* countdown */
 function tickCD(){var t=new Date("2026-12-25T00:00:00-03:00")-new Date();var l=document.getElementById("cdl");
@@ -382,7 +421,7 @@ tickCD();setInterval(tickCD,1000);
 /* carrusel infinito */
 var TOP=["gta6","lion","monitor","redragon","zapas","poleras","cafe","almohada","brasil","coolray","mochila"].map(function(id){return all.filter(function(i){return i.id==id})[0]}).filter(Boolean);
 var car=document.getElementById("car");
-function slideHTML(it,k){return '<div class="slide" data-go="'+it.id+'"><span class="rk">#'+(k+1)+'</span><div class="ph">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div><div class="cap"><b>'+it.t+'</b><i>'+(it.price?it.price+' · ':'')+"🔥".repeat(it.need)+'</i></div></div>'}
+function slideHTML(it,k){return '<div class="slide" data-go="'+it.id+'"><span class="rk">#'+(k+1)+'</span><div class="ph">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div><div class="cap"><b>'+it.t+'</b><i>'+"🔥".repeat(it.need)+'</i></div></div>'}
 var one=TOP.map(slideHTML).join("");car.innerHTML=one+one+one;
 var slides=car.children,N=TOP.length;
 function step(){return slides[1].offsetLeft-slides[0].offsetLeft}
@@ -407,7 +446,7 @@ function scrollToCard(id){var c=document.querySelector('[data-card="'+id+'"]');i
 var spinning=false;document.getElementById("spin").onclick=function(){if(spinning)return;spinning=true;
  var slot=document.getElementById("slot"),n=0,total=22+Math.floor(Math.random()*8),pick;
  (function roll(){pick=all[Math.floor(Math.random()*all.length)];slot.textContent=(pick.ic||"🎁")+" "+pick.t;n++;
-  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎉 ¡Regálale: "+pick.t+"!";spinning=false;
+  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎁 Idea: "+pick.t;spinning=false;
    var r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top,140);setTimeout(function(){scrollToCard(pick.id)},900)}})()};
 
 render();

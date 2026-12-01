@@ -263,6 +263,8 @@ var groups=[
   {id:"barraluz",ic:"💡",t:"Barra de luz para monitor",d:"Lámpara que va sobre el monitor e ilumina el escritorio sin reflejos en la pantalla.",tag:"Setup",links:[["Buscar",ML+"barra-luz-monitor"]]},
   {id:"hub",ic:"🔌",t:"Hub USB-C multipuerto",d:"Adaptador con HDMI, puertos USB y lector de tarjetas en uno.",tag:"Setup",links:[["Buscar",ML+"hub-usb-c-multipuerto-hdmi"]]},
   {id:"soportenb",ic:"💻",t:"Soporte para notebook",d:"De aluminio, plegable y con altura ajustable.",tag:"Setup",links:[["Buscar",ML+"soporte-notebook-aluminio-plegable"]]},
+  {id:"powerbank",ic:"🔋",t:"Power bank 20.000 mAh",d:"Batería externa con carga rápida para el celular.",tag:"Tecnología",links:[["Buscar",ML+"power-bank-20000-mah-carga-rapida"]]},
+  {id:"pendrive",ic:"💾",t:"Pendrive de 16 GB o más",d:"Siempre útil para llevar archivos.",tag:"Tecnología",links:[["Buscar",ML+"pendrive-usb"]]},
   {id:"control",ic:"🎮",t:"Controles para Xbox Series S",d:"Controles extra para la consola.",tag:"Gaming",links:[["Buscar",ML+"control-xbox-series-s"]]}
  ]},
  {name:"Estilo",items:[
@@ -271,6 +273,9 @@ var groups=[
   {id:"jeans",ic:"👖",t:"Pantalones jeans negros",d:"Jeans negros.",tag:"Ropa",links:[["Buscar",ML+"jeans-negros-hombre"]]},
   {id:"boxers",ic:"🩲",t:"Boxers negros",d:"Un pack de boxers negros. Siempre vienen bien.",tag:"Ropa",links:[["Buscar",ML+"boxer-negro-hombre-pack"]]},
   {id:"jockey",ic:"🧢",t:"Jockey o gorro negro",d:"Un básico negro que combina con todo.",tag:"Ropa",links:[["Buscar",ML+"jockey-negro-hombre"]]},
+  {id:"hoodie",ic:"🧥",t:"Polerón o hoodie negro",d:"Un básico negro, oversize o regular.",tag:"Ropa",links:[["Buscar",ML+"poleron-hoodie-negro-hombre"]]},
+  {id:"banano",ic:"👝",t:"Banano negro",d:"Riñonera o banano negro para salir.",tag:"Accesorios",links:[["Buscar",ML+"banano-rinonera-negro"]]},
+  {id:"pulsera",ic:"⛓️",t:"Pulseras de plata 925",d:"Pulsera de plata 925, estilo simple.",tag:"Accesorios",links:[["Buscar",ML+"pulsera-plata-925-hombre"]]},
   {id:"oficina",ic:"👔",t:"Ropa de oficina y casual de verano",d:"Prendas livianas para la oficina y para el día a día en verano.",tag:"Ropa",links:[["Buscar",ML+"ropa-oficina-verano-hombre"]]},
   {id:"traje",ic:"🕴️",t:"Traje negro ajustado",d:"Traje negro, corte ajustado (slim fit).",tag:"Ropa",links:[["Buscar",ML+"traje-negro-slim-fit-hombre"]]}
  ]},
@@ -314,7 +319,12 @@ var groups=[
   {id:"bolsopelota",ic:"🎒",t:"Bolso o malla para la pelota",d:"Para llevar la pelota de básquetbol a la cancha.",tag:"Básquetbol",links:[["Buscar",ML+"bolso-malla-pelota-basquetbol"]]},
   {id:"botella",ic:"🧊",t:"Botella térmica",d:"De acero inoxidable, mantiene frío o caliente.",tag:"Deporte",links:[["Buscar",ML+"botella-termica-acero"]]},
   {id:"toalla",ic:"🧺",t:"Toalla de microfibra",d:"Liviana y de secado rápido.",tag:"Deporte",links:[["Buscar",ML+"toalla-microfibra-deportiva"]]},
+  {id:"botella2l",ic:"🚰",t:"Botella grande de 2 litros negra",d:"Para tomar más agua durante el día y en el gym.",tag:"Deporte",links:[["Buscar",ML+"botella-2-litros-negra"]]},
   {id:"cuerda",ic:"🪢",t:"Cuerda para saltar de velocidad",d:"Speed rope liviana, con rodamientos, para entrenar.",tag:"Deporte",links:[["Buscar",ML+"cuerda-saltar-velocidad"]]}
+ ]},
+ {name:"Experiencias 🎟️",items:[
+  {id:"cena",ic:"🍽️",t:"Una cena o salida juntos",d:"Un plan compartido también es un gran regalo.",tag:"Experiencia",links:[["Ideas",ML.replace("listado.mercadolibre.cl/","www.google.com/search?q=")+"restaurantes+santiago"]]},
+  {id:"karts",ic:"🏎️",t:"Ida a los go karts",d:"Un plan entretenido para ir en grupo.",tag:"Experiencia",links:[["Buscar",ML.replace("listado.mercadolibre.cl/","www.google.com/search?q=")+"karting+santiago"]]}
  ]},
  {name:"Soñados 🌠",items:[
   {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Conocer sus playas es un viaje pendiente.",tag:"Soñado",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
@@ -323,9 +333,9 @@ var groups=[
 ];
 var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
-var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard","boxers","vendas","cuerda","guantes","longboard","bombin","bolsopelota","botella","toalla","jockey"];
+var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard","boxers","vendas","cuerda","guantes","longboard","bombin","bolsopelota","botella","toalla","jockey","powerbank","pendrive","botella2l","cena","karts","hoodie","banano","pulsera"];
 all.forEach(function(it){var i=ORDER.indexOf(it.id);it.add=i<0?ORDER.length:i});
-var PRICE={bombin:6,bolsopelota:8,toalla:8,jockey:12,botella:15,vendas:6,cuerda:8,boxers:15,guantes:18,longboard:45,mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
+var PRICE={pendrive:6,botella2l:10,banano:12,powerbank:18,hoodie:20,pulsera:25,cena:30,karts:30,bombin:6,bolsopelota:8,toalla:8,jockey:12,botella:15,vendas:6,cuerda:8,boxers:15,guantes:18,longboard:45,mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
 all.forEach(function(it){it.pr=PRICE[it.id]||50});
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.ic)+'</div>'}
@@ -452,10 +462,18 @@ var JOKES={
  botella:"Para el gym, la bici o la pega.",
  toalla:"Práctica para el gym y los viajes.",
  jockey:"Un accesorio que siempre se usa.",
+ powerbank:"Para que el celular no me deje botado.",
+ pendrive:"Nunca está de más tener uno a mano.",
+ hoodie:"Para las noches frescas y los viajes.",
+ banano:"Práctico para salir con lo justo.",
+ pulsera:"Un accesorio simple que uso harto.",
+ botella2l:"Para mantenerme hidratado.",
+ cena:"Lo mejor es compartir un buen rato.",
+ karts:"Siempre es buena idea una carrera con amigos.",
  giftcard:"Si no sabes qué elegir, esta nunca falla.",
  coolray:"Un sueño a largo plazo 😄"
 };
-var NEED={bombin:3,bolsopelota:2,botella:3,toalla:2,jockey:3,longboard:4,guantes:4,vendas:3,cuerda:3,boxers:3,barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
+var NEED={powerbank:3,pendrive:2,hoodie:4,banano:3,pulsera:3,botella2l:3,cena:4,karts:4,bombin:3,bolsopelota:2,botella:3,toalla:2,jockey:3,longboard:4,guantes:4,vendas:3,cuerda:3,boxers:3,barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
 groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
 function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="need">Prioridad: <em>'+"●".repeat(n)+"○".repeat(5-n)+'</em> '+l+'</p>'}
 

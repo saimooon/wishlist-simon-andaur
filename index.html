@@ -171,6 +171,11 @@ a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);
 .chips button{flex:none;white-space:nowrap;border:1px solid var(--line);background:#0d0b16;color:var(--mut);border-radius:99px;padding:7px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
 .chips button.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(34,230,255,.35)}
 .empty{text-align:center;color:var(--mut);padding:30px 0}
+.navbtns{position:fixed;right:14px;bottom:18px;z-index:25;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+.navbtns.on{opacity:1;transform:none;pointer-events:auto}
+.navbtns button{width:46px;height:46px;border-radius:50%;border:1px solid var(--neon);background:rgba(13,11,22,.85);backdrop-filter:blur(6px);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 0 14px rgba(255,43,214,.45)}
+.navbtns button:active{transform:scale(.92)}
+.roulette{margin-top:22px}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
 footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -198,6 +203,8 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
   <div class="cd" id="cd"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
   <div class="cdl" id="cdl">para Navidad 🎄</div>
 
+  <div class="roulette"><button id="spin">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot"></div></div>
+
   <div class="viewbar">
     <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cheap" onclick="setSort('cheap')">💸 Precio</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
     <div class="seg" role="group" aria-label="Vista"><button id="vList" class="on" aria-label="Lista">☰</button><button id="vGrid" aria-label="Cuadrícula">▦</button></div>
@@ -206,15 +213,15 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
   <p class="disc">🔗 Los enlaces son solo sugerencias: revisa precio, modelo y disponibilidad directamente en la tienda.</p>
   <div id="list"></div>
 
-  <div class="roulette"><button id="spin">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot"></div></div>
 
   <div class="sec">Lo más deseado 🔥</div>
   <div class="car-wrap"><div class="car" id="car"></div></div>
   <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
 
-  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 01-12-2026 04:04 (hora de Chile) · 88 ideas</small></footer>
+  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 02-12-2026 02:12 (hora de Chile) · 88 ideas</small></footer>
 </div>
 
+<div class="navbtns" id="navbtns"><button id="goTop" aria-label="Volver arriba">↑</button><button id="goBottom" aria-label="Ir al final">↓</button></div>
 <div id="floaty" aria-label="Simón con gorro navideño">
   <div class="av">
         <img class="face" src="simon.jpg?v=3" alt="">
@@ -593,6 +600,10 @@ var spinning=false;document.getElementById("spin").onclick=function(){if(spinnin
   if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎁 Idea: "+pick.t;spinning=false;
    var r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top,140);setTimeout(function(){scrollToCard(pick.id)},900)}})()};
 
+/* navegación */
+document.getElementById("goTop").onclick=function(){scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("goBottom").onclick=function(){scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})};
+addEventListener("scroll",function(){document.getElementById("navbtns").classList.toggle("on",scrollY>500)},{passive:true});
 render();
 /* vista */
 var VIEW="list";try{VIEW=localStorage.getItem("wl_view")||"list"}catch(e){}

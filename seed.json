@@ -1,0 +1,1878 @@
+{
+ "groups": [
+  "Tecnología & Gaming",
+  "Estilo",
+  "Para el día a día",
+  "Perfumes 🖤",
+  "Para el auto 🚗",
+  "Bici 🚲",
+  "Gadgets y detalles ✨",
+  "Deporte 🥊",
+  "Experiencias 🎟️",
+  "Soñados 🌠"
+ ],
+ "items": [
+  {
+   "id": "monitor",
+   "cat": "Tecnología & Gaming",
+   "ic": "🖥️",
+   "img": "",
+   "t": "Monitor 27\" Master G",
+   "d": "Monitor de 27 pulgadas, marca Master G.",
+   "note": "Para trabajar más cómodo y, de vez en cuando, jugar.",
+   "tag": "Tecnología",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/monitor-27-master-g"
+    ]
+   ],
+   "need": 5,
+   "price": 150,
+   "added": 0
+  },
+  {
+   "id": "mouse",
+   "cat": "Tecnología & Gaming",
+   "ic": "",
+   "img": "mouse.jpg",
+   "t": "Mouse gaming inalámbrico 22K DPI",
+   "d": "Ligero, con 2.4 GHz, USB-C y Bluetooth 5.3. Color negro, con diseño calado y luces RGB.",
+   "note": "Liviano e inalámbrico, ideal para el escritorio.",
+   "tag": "Gaming",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/mouse-gaming-inalambrico-22k-dpi-ligero"
+    ]
+   ],
+   "need": 4,
+   "price": 34,
+   "added": 11
+  },
+  {
+   "id": "redragon",
+   "cat": "Tecnología & Gaming",
+   "ic": "",
+   "img": "redragon.jpg",
+   "t": "Mouse Redragon King Ultra M999",
+   "d": "Mouse inalámbrico negro con base de carga RGB. Tienda oficial Redragon.",
+   "note": "Me gusta que tenga base de carga: siempre listo para usar.",
+   "tag": "Gaming",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/mouse-redragon-king-ultra-m999"
+    ]
+   ],
+   "need": 4,
+   "price": 56,
+   "added": 14
+  },
+  {
+   "id": "mousepad",
+   "cat": "Tecnología & Gaming",
+   "ic": "",
+   "img": "mousepad.jpg",
+   "t": "Mousepad de cuero reversible 60×30 cm",
+   "d": "Impermeable y de dos colores. Lo importante es la medida: 60×30 cm.",
+   "note": "La medida de 60×30 cm es justo la que necesito.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/mousepad-cuero-reversible-60x30"
+    ]
+   ],
+   "need": 3,
+   "price": 6,
+   "added": 25
+  },
+  {
+   "id": "gta6",
+   "cat": "Tecnología & Gaming",
+   "ic": "🌴",
+   "img": "",
+   "t": "GTA VI para Xbox Series S",
+   "d": "Grand Theft Auto VI, edición estándar para Xbox Series X|S (tengo la Series S). Salió el 19 de noviembre de 2026. Física o digital, da igual.",
+   "note": "Llevo años esperándolo, tenía que estar en la lista.",
+   "tag": "Gaming",
+   "dream": true,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/gta-6-xbox-series"
+    ]
+   ],
+   "need": 5,
+   "price": 80,
+   "added": 26
+  },
+  {
+   "id": "barraluz",
+   "cat": "Tecnología & Gaming",
+   "ic": "💡",
+   "img": "",
+   "t": "Barra de luz para monitor",
+   "d": "Lámpara que va sobre el monitor e ilumina el escritorio sin reflejos en la pantalla.",
+   "note": "Para trabajar de noche sin cansar la vista.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/barra-luz-monitor"
+    ]
+   ],
+   "need": 3,
+   "price": 25,
+   "added": 31
+  },
+  {
+   "id": "hub",
+   "cat": "Tecnología & Gaming",
+   "ic": "🔌",
+   "img": "",
+   "t": "Hub USB-C multipuerto",
+   "d": "Adaptador con HDMI, puertos USB y lector de tarjetas en uno.",
+   "note": "Mi notebook tiene pocos puertos.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/hub-usb-c-multipuerto-hdmi"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 32
+  },
+  {
+   "id": "soportenb",
+   "cat": "Tecnología & Gaming",
+   "ic": "💻",
+   "img": "",
+   "t": "Soporte para notebook",
+   "d": "De aluminio, plegable y con altura ajustable.",
+   "note": "Para trabajar con mejor postura.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/soporte-notebook-aluminio-plegable"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 33
+  },
+  {
+   "id": "powerbank",
+   "cat": "Tecnología & Gaming",
+   "ic": "🔋",
+   "img": "",
+   "t": "Power bank 20.000 mAh",
+   "d": "Batería externa con carga rápida para el celular.",
+   "note": "Para que el celular no me deje botado.",
+   "tag": "Tecnología",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/power-bank-20000-mah-carga-rapida"
+    ]
+   ],
+   "need": 3,
+   "price": 18,
+   "added": 48
+  },
+  {
+   "id": "pendrive",
+   "cat": "Tecnología & Gaming",
+   "ic": "💾",
+   "img": "",
+   "t": "Pendrive de 16 GB o más",
+   "d": "Siempre útil para llevar archivos.",
+   "note": "Nunca está de más tener uno a mano.",
+   "tag": "Tecnología",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/pendrive-usb"
+    ]
+   ],
+   "need": 2,
+   "price": 6,
+   "added": 49
+  },
+  {
+   "id": "capturadora",
+   "cat": "Tecnología & Gaming",
+   "ic": "🎥",
+   "img": "",
+   "t": "Capturadora HDMI",
+   "d": "Capturadora USB por HDMI para grabar o transmitir la consola. Una económica sirve.",
+   "note": "Para grabar mis partidas de la Xbox.",
+   "tag": "Tecnología",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/capturadora-video-hdmi-usb"
+    ]
+   ],
+   "need": 4,
+   "price": 10,
+   "added": 56
+  },
+  {
+   "id": "bateriactrl",
+   "cat": "Tecnología & Gaming",
+   "ic": "🔋",
+   "img": "",
+   "t": "Batería recargable para control de Xbox",
+   "d": "Kit de batería recargable para el control, para no usar más pilas.",
+   "note": "Uso harto el control y siempre se acaban las pilas.",
+   "tag": "Gaming",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/bateria-recargable-control-xbox-series"
+    ]
+   ],
+   "need": 4,
+   "price": 10,
+   "added": 65
+  },
+  {
+   "id": "grips",
+   "cat": "Tecnología & Gaming",
+   "ic": "🎮",
+   "img": "",
+   "t": "Grips o funda de silicona para control Xbox",
+   "d": "Funda de silicona con mejor agarre para el control.",
+   "note": "Para jugar más cómodo.",
+   "tag": "Gaming",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/funda-silicona-control-xbox-series"
+    ]
+   ],
+   "need": 3,
+   "price": 8,
+   "added": 67
+  },
+  {
+   "id": "soporteaud",
+   "cat": "Tecnología & Gaming",
+   "ic": "🎧",
+   "img": "",
+   "t": "Soporte para audífonos",
+   "d": "Para dejar los audífonos colgados en el escritorio.",
+   "note": "Para tener el escritorio más ordenado.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/soporte-audifonos-escritorio"
+    ]
+   ],
+   "need": 3,
+   "price": 10,
+   "added": 66
+  },
+  {
+   "id": "soportecel",
+   "cat": "Tecnología & Gaming",
+   "ic": "📱",
+   "img": "",
+   "t": "Soporte de celular para escritorio",
+   "d": "Soporte ajustable para tener el celular a la vista.",
+   "note": "Para ver el celular sin tomarlo.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/soporte-celular-escritorio"
+    ]
+   ],
+   "need": 3,
+   "price": 6,
+   "added": 68
+  },
+  {
+   "id": "limpieza",
+   "cat": "Tecnología & Gaming",
+   "ic": "🧽",
+   "img": "",
+   "t": "Kit de limpieza para pantalla y teclado",
+   "d": "Spray, paño de microfibra y cepillo para el setup.",
+   "note": "Para mantener el setup impecable.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/kit-limpieza-pantalla-teclado"
+    ]
+   ],
+   "need": 2,
+   "price": 6,
+   "added": 69
+  },
+  {
+   "id": "cable",
+   "cat": "Tecnología & Gaming",
+   "ic": "🔌",
+   "img": "",
+   "t": "Cable USB-C trenzado de 2 metros",
+   "d": "Cable largo y resistente para cargar con comodidad.",
+   "note": "Los cables cortos no alcanzan nunca.",
+   "tag": "Tecnología",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cable-usb-c-trenzado-2-metros"
+    ]
+   ],
+   "need": 3,
+   "price": 6,
+   "added": 70
+  },
+  {
+   "id": "lampara",
+   "cat": "Tecnología & Gaming",
+   "ic": "💡",
+   "img": "",
+   "t": "Lámpara de escritorio LED",
+   "d": "Lámpara LED con brillo ajustable para el escritorio.",
+   "note": "Para tener buena luz al trabajar de noche.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/lampara-escritorio-led"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 81
+  },
+  {
+   "id": "gpusoporte",
+   "cat": "Tecnología & Gaming",
+   "ic": "🖥️",
+   "img": "",
+   "t": "Soporte para tarjeta gráfica",
+   "d": "Soporte anti-pandeo para que la tarjeta de video no se doble.",
+   "note": "Para cuidar la tarjeta de video.",
+   "tag": "PC",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/soporte-tarjeta-grafica-antipandeo"
+    ]
+   ],
+   "need": 3,
+   "price": 8,
+   "added": 82
+  },
+  {
+   "id": "pasta",
+   "cat": "Tecnología & Gaming",
+   "ic": "🧪",
+   "img": "",
+   "t": "Pasta térmica",
+   "d": "Pasta térmica de buena calidad para el procesador o la tarjeta de video.",
+   "note": "Para mantener el PC fresco.",
+   "tag": "PC",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/pasta-termica"
+    ]
+   ],
+   "need": 3,
+   "price": 7,
+   "added": 83
+  },
+  {
+   "id": "disco",
+   "cat": "Tecnología & Gaming",
+   "ic": "💽",
+   "img": "",
+   "t": "Disco duro externo",
+   "d": "Disco duro o SSD externo por USB para guardar archivos y juegos.",
+   "note": "Nunca sobra espacio.",
+   "tag": "Tecnología",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/disco-duro-externo"
+    ]
+   ],
+   "need": 4,
+   "price": 45,
+   "added": 84
+  },
+  {
+   "id": "control",
+   "cat": "Tecnología & Gaming",
+   "ic": "🎮",
+   "img": "",
+   "t": "Controles para Xbox Series S",
+   "d": "Controles extra para la consola.",
+   "note": "Para jugar con amigos cuando vienen a la casa.",
+   "tag": "Gaming",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/control-xbox-series-s"
+    ]
+   ],
+   "need": 4,
+   "price": 50,
+   "added": 5
+  },
+  {
+   "id": "zapas",
+   "cat": "Estilo",
+   "ic": "👟",
+   "img": "",
+   "t": "Zapatillas blancas",
+   "d": "De vestir o sport, con cápsula de aire. Por ejemplo: Air Force 1 blancas, Skechers Air blancas de hombre, o negras con suela blanca.",
+   "note": "Unas zapatillas blancas siempre combinan con todo.",
+   "tag": "Calzado",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar AF1",
+     "https://listado.mercadolibre.cl/nike-air-force-1-blancas-hombre"
+    ],
+    [
+     "Buscar Skechers",
+     "https://listado.mercadolibre.cl/skechers-air-blancas-hombre"
+    ]
+   ],
+   "need": 5,
+   "price": 70,
+   "added": 1
+  },
+  {
+   "id": "poleras",
+   "cat": "Estilo",
+   "ic": "🎧",
+   "img": "",
+   "t": "Poleras negras de serigrafía",
+   "d": "Negras, con diseños de serigrafía. Me gusta la tienda Hokori como referencia.",
+   "note": "Es el estilo que más uso para salir y para eventos de música electrónica.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Ver Hokori",
+     "https://share.google/lSaQ2vsyGS6czx1rU"
+    ]
+   ],
+   "need": 5,
+   "price": 15,
+   "added": 3
+  },
+  {
+   "id": "jeans",
+   "cat": "Estilo",
+   "ic": "👖",
+   "img": "",
+   "t": "Pantalones jeans negros",
+   "d": "Jeans negros.",
+   "note": "Un básico que siempre se usa.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/jeans-negros-hombre"
+    ]
+   ],
+   "need": 4,
+   "price": 20,
+   "added": 4
+  },
+  {
+   "id": "boxers",
+   "cat": "Estilo",
+   "ic": "🩲",
+   "img": "",
+   "t": "Boxers negros",
+   "d": "Un pack de boxers negros. Siempre vienen bien.",
+   "note": "Un regalo práctico que siempre se usa.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/boxer-negro-hombre-pack"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 38
+  },
+  {
+   "id": "jockey",
+   "cat": "Estilo",
+   "ic": "🧢",
+   "img": "",
+   "t": "Jockey o gorro negro",
+   "d": "Un básico negro que combina con todo.",
+   "note": "Un accesorio que siempre se usa.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/jockey-negro-hombre"
+    ]
+   ],
+   "need": 3,
+   "price": 12,
+   "added": 47
+  },
+  {
+   "id": "hoodie",
+   "cat": "Estilo",
+   "ic": "🧥",
+   "img": "",
+   "t": "Polerón o hoodie negro",
+   "d": "Un básico negro, oversize o regular.",
+   "note": "Para las noches frescas y los viajes.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/poleron-hoodie-negro-hombre"
+    ]
+   ],
+   "need": 4,
+   "price": 20,
+   "added": 53
+  },
+  {
+   "id": "banano",
+   "cat": "Estilo",
+   "ic": "👝",
+   "img": "",
+   "t": "Banano negro",
+   "d": "Riñonera o banano negro para salir.",
+   "note": "Práctico para salir con lo justo.",
+   "tag": "Accesorios",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/banano-rinonera-negro"
+    ]
+   ],
+   "need": 3,
+   "price": 12,
+   "added": 54
+  },
+  {
+   "id": "pulsera",
+   "cat": "Estilo",
+   "ic": "⛓️",
+   "img": "",
+   "t": "Pulseras de plata 925",
+   "d": "Pulsera de plata 925, estilo simple.",
+   "note": "Un accesorio simple que uso harto.",
+   "tag": "Accesorios",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/pulsera-plata-925-hombre"
+    ]
+   ],
+   "need": 3,
+   "price": 25,
+   "added": 55
+  },
+  {
+   "id": "cinturon",
+   "cat": "Estilo",
+   "ic": "🪢",
+   "img": "",
+   "t": "Cinturón negro sin hebilla tradicional",
+   "d": "Cinturón negro de cuero o similar, ajustable y sin hebilla tradicional (tipo trinquete o elástico).",
+   "note": "Más cómodo y con mejor ajuste.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cinturon-negro-sin-hebilla-ajustable"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 73
+  },
+  {
+   "id": "oficina",
+   "cat": "Estilo",
+   "ic": "👔",
+   "img": "",
+   "t": "Ropa de oficina y casual de verano",
+   "d": "Prendas livianas para la oficina y para el día a día en verano.",
+   "note": "Para el día a día en la oficina ahora que llega el calor.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/ropa-oficina-verano-hombre"
+    ]
+   ],
+   "need": 3,
+   "price": 25,
+   "added": 2
+  },
+  {
+   "id": "traje",
+   "cat": "Estilo",
+   "ic": "🕴️",
+   "img": "",
+   "t": "Traje negro ajustado",
+   "d": "Traje negro, corte ajustado (slim fit).",
+   "note": "Para matrimonios, eventos y ocasiones especiales.",
+   "tag": "Ropa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/traje-negro-slim-fit-hombre"
+    ]
+   ],
+   "need": 4,
+   "price": 100,
+   "added": 8
+  },
+  {
+   "id": "mochila",
+   "cat": "Para el día a día",
+   "ic": "",
+   "img": "mochila.jpg",
+   "t": "Mochila Prime Backpack Xclusive",
+   "d": "Mochila de hombre, urbana y de oficina, para notebook de 16\". Color negro.",
+   "note": "La mía ya cumplió su ciclo; esta me sirve para la pega.",
+   "tag": "Accesorios",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Ver en Mercado Libre",
+     "https://meli.la/292hL65"
+    ]
+   ],
+   "need": 4,
+   "price": 34,
+   "added": 6
+  },
+  {
+   "id": "funda",
+   "cat": "Para el día a día",
+   "ic": "",
+   "img": "funda.jpg",
+   "t": "Funda Smart Work Station Xclusive",
+   "d": "Funda para notebook de 13 a 14\" con plataforma que sirve de soporte. Color negro.",
+   "note": "Protege el notebook y además sirve de soporte para trabajar.",
+   "tag": "Accesorios",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Ver en Mercado Libre",
+     "https://meli.la/29S3akE"
+    ]
+   ],
+   "need": 3,
+   "price": 18,
+   "added": 7
+  },
+  {
+   "id": "pesa",
+   "cat": "Para el día a día",
+   "ic": "",
+   "img": "pesa.jpg",
+   "t": "Pesa inteligente Eufy C20 (Anker)",
+   "d": "Mide la composición corporal por bioimpedancia: grasa, músculo, hueso y más (16 métricas). Se conecta con Google Fit y Apple Health. Color negro.",
+   "note": "Quiero llevar un mejor registro de mi progreso físico.",
+   "tag": "Referencia",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/anker-eufy-bascula-inteligente-c20"
+    ]
+   ],
+   "need": 4,
+   "price": 35,
+   "added": 15
+  },
+  {
+   "id": "pesa2",
+   "cat": "Para el día a día",
+   "ic": "⚖️",
+   "img": "",
+   "t": "Alternativa: Xiaomi Body Composition Scale S400",
+   "d": "Sugerencia más económica. Mide grasa, masa muscular, masa ósea, agua, proteína, grasa visceral y frecuencia cardíaca (25 indicadores). Cualquiera de las dos me sirve.",
+   "note": "Cumple la misma función a un precio más conveniente.",
+   "tag": "Alternativa",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Ver en Falabella",
+     "https://www.falabella.com/falabella-cl/product/136631704/balanza-pesa-smart-xiaomi-s400/136631705"
+    ],
+    [
+     "Buscar en ML",
+     "https://listado.mercadolibre.cl/xiaomi-s400-balanza"
+    ]
+   ],
+   "need": 4,
+   "price": 25,
+   "added": 16
+  },
+  {
+   "id": "almohada",
+   "cat": "Para el día a día",
+   "ic": "",
+   "img": "almohada.jpg",
+   "t": "Almohada ortopédica cervical de memory foam",
+   "d": "Almohada para el cuello, de memory foam, color blanco. Muy cómoda.",
+   "note": "Dormir bien es una inversión.",
+   "tag": "Descanso",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/almohada-ortopedica-cervical-memory-foam"
+    ]
+   ],
+   "need": 5,
+   "price": 28,
+   "added": 22
+  },
+  {
+   "id": "outin",
+   "cat": "Para el día a día",
+   "ic": "☕",
+   "img": "",
+   "t": "Cafetera espresso portátil OutIn Nano",
+   "d": "Espresso de 20 bar donde sea: calienta el agua sola, tiene batería y se carga por USB-C. Usa café molido o cápsulas.",
+   "note": "Para tener un buen espresso en la pega o de viaje.",
+   "tag": "Café",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cafetera-portatil-outin-nano"
+    ]
+   ],
+   "need": 4,
+   "price": 160,
+   "added": 62
+  },
+  {
+   "id": "aeropress",
+   "cat": "Para el día a día",
+   "ic": "🫖",
+   "img": "",
+   "t": "AeroPress o una alternativa similar",
+   "d": "Cafetera manual de presión para café de especialidad. Sirve la original o una versión tipo AeroPress con buena relación calidad-precio.",
+   "note": "Para preparar el café de grano en casa.",
+   "tag": "Café",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "AeroPress",
+     "https://listado.mercadolibre.cl/aeropress"
+    ],
+    [
+     "Alternativas",
+     "https://listado.mercadolibre.cl/cafetera-prensa-manual-tipo-aeropress"
+    ]
+   ],
+   "need": 3,
+   "price": 45,
+   "added": 63
+  },
+  {
+   "id": "mug",
+   "cat": "Para el día a día",
+   "ic": "🥤",
+   "img": "",
+   "t": "Taza o mug térmico",
+   "d": "Para llevar el café caliente a la pega.",
+   "note": "Para el café de camino a la pega.",
+   "tag": "Café",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/mug-termico-cafe"
+    ]
+   ],
+   "need": 3,
+   "price": 10,
+   "added": 71
+  },
+  {
+   "id": "prensa",
+   "cat": "Para el día a día",
+   "ic": "🫗",
+   "img": "",
+   "t": "Prensa francesa pequeña",
+   "d": "Para preparar café de grano en casa, de forma simple.",
+   "note": "Otra forma fácil de preparar café en casa.",
+   "tag": "Café",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/prensa-francesa-pequena"
+    ]
+   ],
+   "need": 3,
+   "price": 12,
+   "added": 72
+  },
+  {
+   "id": "unas",
+   "cat": "Para el día a día",
+   "ic": "✂️",
+   "img": "",
+   "t": "Set de cuidado de uñas para hombre",
+   "d": "Kit con cortaúñas, lima y accesorios en estuche.",
+   "note": "Un básico que siempre sirve.",
+   "tag": "Cuidado personal",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/set-manicure-hombre"
+    ]
+   ],
+   "need": 2,
+   "price": 10,
+   "added": 74
+  },
+  {
+   "id": "bascula",
+   "cat": "Para el día a día",
+   "ic": "⚖️",
+   "img": "",
+   "t": "Báscula digital para café",
+   "d": "Pesa el grano y el agua para preparar el café con precisión.",
+   "note": "Para que el café quede siempre igual de bueno.",
+   "tag": "Café",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/bascula-cafe-digital-temporizador"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 80
+  },
+  {
+   "id": "multitool",
+   "cat": "Para el día a día",
+   "ic": "🗝️",
+   "img": "",
+   "t": "Multiherramienta tipo tarjeta",
+   "d": "Herramienta del tamaño de una tarjeta, cabe en la billetera.",
+   "note": "Útil para salir del paso en cualquier momento.",
+   "tag": "Gadget",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/multiherramienta-tarjeta-billetera"
+    ]
+   ],
+   "need": 2,
+   "price": 6,
+   "added": 86
+  },
+  {
+   "id": "cafe",
+   "cat": "Para el día a día",
+   "ic": "☕",
+   "img": "",
+   "t": "Café de grano de especialidad",
+   "d": "Cualquier café de grano de especialidad. Lo que elijas con cariño va a estar bien.",
+   "note": "Me encanta probar cafés de distintos orígenes.",
+   "tag": "Detallito",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cafe-grano-especialidad"
+    ]
+   ],
+   "need": 5,
+   "price": 12,
+   "added": 12
+  },
+  {
+   "id": "cuadro",
+   "cat": "Para el día a día",
+   "ic": "🖼️",
+   "img": "",
+   "t": "Cuadro estilo cyberpunk",
+   "d": "Grande y exótico, de estilo futurista cyberpunk, en tonos oscuros. Algo con personalidad.",
+   "note": "Me gustaría darle más personalidad a mi pieza.",
+   "tag": "Deco",
+   "dream": false,
+   "art": true,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cuadro-cyberpunk-grande"
+    ]
+   ],
+   "need": 4,
+   "price": 40,
+   "added": 13
+  },
+  {
+   "id": "lion",
+   "cat": "Perfumes 🖤",
+   "ic": "",
+   "img": "lion.jpg",
+   "t": "Rayhaan Lion EDP 100 ml",
+   "d": "Mi favorito en relación precio-calidad. Frasco negro con león dorado.",
+   "note": "Mi favorito: muy buena relación calidad-precio.",
+   "tag": "Mejor precio-calidad",
+   "dream": true,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/perfume-rayhaan-lion-edp-100ml"
+    ]
+   ],
+   "need": 5,
+   "price": 25,
+   "added": 17
+  },
+  {
+   "id": "jomilano",
+   "cat": "Perfumes 🖤",
+   "ic": "",
+   "img": "jomilano.jpg",
+   "t": "Jo Milano Paris Game of Spades No Limit 100 ml",
+   "d": "El de alta gama: amaderado y especiado (parfum).",
+   "note": "Para ocasiones especiales.",
+   "tag": "Alta gama",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/perfume-jo-milano-game-of-spades-no-limit-100ml"
+    ]
+   ],
+   "need": 4,
+   "price": 77,
+   "added": 18
+  },
+  {
+   "id": "golden",
+   "cat": "Perfumes 🖤",
+   "ic": "",
+   "img": "golden.jpg",
+   "t": "Antonio Banderas The Golden Secret EDT 100 ml",
+   "d": "Línea Antonio Banderas.",
+   "note": "Me gustan los perfumes de esta línea.",
+   "tag": "Antonio Banderas",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/perfume-golden-secret-antonio-banderas-100ml"
+    ]
+   ],
+   "need": 3,
+   "price": 28,
+   "added": 19
+  },
+  {
+   "id": "kingseduction",
+   "cat": "Perfumes 🖤",
+   "ic": "",
+   "img": "king.jpg",
+   "t": "Antonio Banderas King of Seduction EDT 100 ml",
+   "d": "Línea Antonio Banderas. También viene en 200 ml.",
+   "note": "Un clásico de Antonio Banderas.",
+   "tag": "Antonio Banderas",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/king-of-seduction-antonio-banderas-100ml"
+    ]
+   ],
+   "need": 3,
+   "price": 17,
+   "added": 20
+  },
+  {
+   "id": "icon",
+   "cat": "Perfumes 🖤",
+   "ic": "",
+   "img": "icon.jpg",
+   "t": "Banderas The Icon EDT 200 ml",
+   "d": "Línea Antonio Banderas. También viene en 50 y 100 ml.",
+   "note": "Fresco y versátil para el día a día.",
+   "tag": "Antonio Banderas",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/perfume-the-icon-banderas-200ml"
+    ]
+   ],
+   "need": 3,
+   "price": 27,
+   "added": 21
+  },
+  {
+   "id": "compresor1",
+   "cat": "Para el auto 🚗",
+   "ic": "",
+   "img": "compresor1.jpg",
+   "t": "Compresor de aire Calgary",
+   "d": "Para el auto: se enchufa al encendedor de 12 V, tiene pantalla digital y presión preajustable. Color negro con amarillo.",
+   "note": "Práctico para tener siempre en el auto.",
+   "tag": "Auto",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/compresor-aire-calgary-vehiculos"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 23
+  },
+  {
+   "id": "compresor2",
+   "cat": "Para el auto 🚗",
+   "ic": "",
+   "img": "compresor2.jpg",
+   "t": "Compresor portátil recargable",
+   "d": "Más portable: tiene batería recargable, sirve de powerbank y linterna, y sirve para auto, moto, bici y balones.",
+   "note": "Fácil de llevar y sirve para varias cosas.",
+   "tag": "Auto",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/compresor-portatil-12v-neumaticos-powerbank-linterna"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 24
+  },
+  {
+   "id": "soporteauto",
+   "cat": "Para el auto 🚗",
+   "ic": "📱",
+   "img": "",
+   "t": "Soporte de celular para el auto",
+   "d": "Para usar el GPS del celular mientras manejo.",
+   "note": "Para tener el GPS siempre a la vista.",
+   "tag": "Auto",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/soporte-celular-auto"
+    ]
+   ],
+   "need": 3,
+   "price": 10,
+   "added": 30
+  },
+  {
+   "id": "ciclo",
+   "cat": "Bici 🚲",
+   "ic": "🚴",
+   "img": "",
+   "t": "Ciclocomputador GPS",
+   "d": "Mide velocidad, distancia y ruta. Por ejemplo iGPSPORT, Magene o XOSS.",
+   "note": "Para registrar mis rutas en bici.",
+   "tag": "Bici",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/ciclocomputador-gps"
+    ]
+   ],
+   "need": 4,
+   "price": 50,
+   "added": 27
+  },
+  {
+   "id": "velo",
+   "cat": "Bici 🚲",
+   "ic": "⏱️",
+   "img": "",
+   "t": "Velocímetro para bicicleta",
+   "d": "Pantalla simple con sensor para ver velocidad y kilómetros recorridos.",
+   "note": "Una opción más simple para ver la velocidad.",
+   "tag": "Bici",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/velocimetro-bicicleta"
+    ]
+   ],
+   "need": 3,
+   "price": 12,
+   "added": 28
+  },
+  {
+   "id": "candado",
+   "cat": "Bici 🚲",
+   "ic": "🔒",
+   "img": "",
+   "t": "Candado para bicicleta",
+   "d": "Candado resistente para dejar la bici segura.",
+   "note": "Para andar tranquilo en bici.",
+   "tag": "Bici",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/candado-bicicleta"
+    ]
+   ],
+   "need": 3,
+   "price": 10,
+   "added": 78
+  },
+  {
+   "id": "portabotella",
+   "cat": "Bici 🚲",
+   "ic": "🍶",
+   "img": "",
+   "t": "Portabotella para bici",
+   "d": "Soporte para llevar la botella en el cuadro de la bici.",
+   "note": "Para hidratarme en las rutas.",
+   "tag": "Bici",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/portabotella-bicicleta"
+    ]
+   ],
+   "need": 2,
+   "price": 5,
+   "added": 79
+  },
+  {
+   "id": "luces",
+   "cat": "Bici 🚲",
+   "ic": "🔦",
+   "img": "",
+   "t": "Luces LED recargables para bici",
+   "d": "Set de luz delantera y trasera que se carga por USB.",
+   "note": "Para andar seguro cuando oscurece.",
+   "tag": "Bici",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/luces-led-bicicleta-recargables-usb"
+    ]
+   ],
+   "need": 3,
+   "price": 10,
+   "added": 29
+  },
+  {
+   "id": "cubo",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🧩",
+   "img": "",
+   "t": "Cubo Rubik 3x3 magnético",
+   "d": "Speedcube con imanes, por ejemplo GAN o MoYu. Gira más suave y rápido.",
+   "note": "Me gustan los cubos Rubik y quiero mejorar mis tiempos.",
+   "tag": "Puzzle",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cubo-rubik-3x3-magnetico"
+    ]
+   ],
+   "need": 4,
+   "price": 15,
+   "added": 36
+  },
+  {
+   "id": "tiraled",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🌈",
+   "img": "",
+   "t": "Tira LED para el escritorio",
+   "d": "Luz ambiente RGB que se controla desde una app.",
+   "note": "Para darle mejor ambiente al escritorio.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/tira-led-rgb-escritorio"
+    ]
+   ],
+   "need": 2,
+   "price": 10,
+   "added": 34
+  },
+  {
+   "id": "cargador",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "⚡",
+   "img": "",
+   "t": "Cargador de carga rápida GaN 65 W",
+   "d": "Compacto, sirve para el celular y el notebook.",
+   "note": "Uno solo para cargar todo.",
+   "tag": "Tecnología",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cargador-gan-65w"
+    ]
+   ],
+   "need": 3,
+   "price": 20,
+   "added": 35
+  },
+  {
+   "id": "proyector",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🌌",
+   "img": "",
+   "t": "Proyector LED de galaxia para el techo",
+   "d": "Lámpara que proyecta estrellas y nebulosas de colores en el techo.",
+   "note": "Para darle otro ambiente a la pieza de noche.",
+   "tag": "Deco",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/proyector-galaxia-led-techo"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 59
+  },
+  {
+   "id": "ventilador",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🌀",
+   "img": "",
+   "t": "Ventilador USB mini",
+   "d": "Ventilador chico para el escritorio, se conecta por USB.",
+   "note": "Para sobrevivir al calor en el escritorio.",
+   "tag": "Setup",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/ventilador-usb-escritorio"
+    ]
+   ],
+   "need": 3,
+   "price": 8,
+   "added": 58
+  },
+  {
+   "id": "linterna",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🔦",
+   "img": "",
+   "t": "Linterna recargable potente",
+   "d": "Linterna LED con zoom que se carga por USB.",
+   "note": "Siempre útil en la casa o en el auto.",
+   "tag": "Gadget",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/linterna-led-recargable-potente"
+    ]
+   ],
+   "need": 2,
+   "price": 12,
+   "added": 60
+  },
+  {
+   "id": "tracker",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "📍",
+   "img": "",
+   "t": "Llavero con tracker",
+   "d": "Tipo AirTag, para ubicar las llaves o la mochila desde el celular.",
+   "note": "Para no perder más las llaves.",
+   "tag": "Gadget",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/tag-rastreador-llaves-bluetooth"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 61
+  },
+  {
+   "id": "encendedor",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🔥",
+   "img": "",
+   "t": "Encendedor tipo soplete",
+   "d": "Encendedor de llama tipo soplete (jet flame), recargable.",
+   "note": "Más práctico que uno normal, sobre todo con viento.",
+   "tag": "Gadget",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/encendedor-soplete-jet"
+    ]
+   ],
+   "need": 3,
+   "price": 6,
+   "added": 57
+  },
+  {
+   "id": "mycocos",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🪒",
+   "img": "",
+   "t": "Rasuradora MyCOCOS®",
+   "d": "Rasuradora eléctrica inalámbrica para hombre, de la marca chilena MyCOCOS. Cualquier kit de su tienda oficial sirve.",
+   "note": "La quiero hace rato.",
+   "tag": "Cuidado personal",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Ver tienda MyCOCOS",
+     "https://www.mercadolibre.cl/tienda/mycocos"
+    ]
+   ],
+   "need": 4,
+   "price": 70,
+   "added": 64
+  },
+  {
+   "id": "giftcard",
+   "cat": "Gadgets y detalles ✨",
+   "ic": "🎟️",
+   "img": "",
+   "t": "Gift card",
+   "d": "Una tarjeta de regalo, por ejemplo de Mercado Libre, de cualquier monto.",
+   "note": "Si no sabes qué elegir, esta nunca falla.",
+   "tag": "Detallito",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/gift-card-mercado-libre"
+    ]
+   ],
+   "need": 3,
+   "price": 20,
+   "added": 37
+  },
+  {
+   "id": "longboard",
+   "cat": "Deporte 🥊",
+   "ic": "🛹",
+   "img": "",
+   "t": "Longboard",
+   "d": "Para andar por la ciudad y salir a pasear.",
+   "note": "Para moverme y pasarlo bien al aire libre.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/longboard"
+    ]
+   ],
+   "need": 4,
+   "price": 45,
+   "added": 42
+  },
+  {
+   "id": "guantes",
+   "cat": "Deporte 🥊",
+   "ic": "🥊",
+   "img": "",
+   "t": "Guantes de boxeo livianos sin dedos",
+   "d": "Guantes livianos tipo saco o MMA, con los dedos libres.",
+   "note": "Para entrenar con el saco.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/guantes-boxeo-sin-dedos"
+    ]
+   ],
+   "need": 4,
+   "price": 18,
+   "added": 41
+  },
+  {
+   "id": "vendas",
+   "cat": "Deporte 🥊",
+   "ic": "🩹",
+   "img": "",
+   "t": "Vendas para boxeo",
+   "d": "Vendas para las manos, para usar bajo los guantes.",
+   "note": "Complemento infaltable para los guantes.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/vendas-boxeo"
+    ]
+   ],
+   "need": 3,
+   "price": 6,
+   "added": 39
+  },
+  {
+   "id": "bombin",
+   "cat": "Deporte 🥊",
+   "ic": "🏀",
+   "img": "",
+   "t": "Bombín con agujas para pelota",
+   "d": "Para mantener la pelota de básquetbol siempre inflada.",
+   "note": "Ya tengo pelota; esto es para que siempre esté lista.",
+   "tag": "Básquetbol",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/bombin-inflador-pelota-agujas"
+    ]
+   ],
+   "need": 3,
+   "price": 6,
+   "added": 43
+  },
+  {
+   "id": "bolsopelota",
+   "cat": "Deporte 🥊",
+   "ic": "🎒",
+   "img": "",
+   "t": "Bolso o malla para la pelota",
+   "d": "Para llevar la pelota de básquetbol a la cancha.",
+   "note": "Para llevar la pelota cómodo a la cancha.",
+   "tag": "Básquetbol",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/bolso-malla-pelota-basquetbol"
+    ]
+   ],
+   "need": 2,
+   "price": 8,
+   "added": 44
+  },
+  {
+   "id": "botella",
+   "cat": "Deporte 🥊",
+   "ic": "🧊",
+   "img": "",
+   "t": "Botella térmica",
+   "d": "De acero inoxidable, mantiene frío o caliente.",
+   "note": "Para el gym, la bici o la pega.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/botella-termica-acero"
+    ]
+   ],
+   "need": 3,
+   "price": 15,
+   "added": 45
+  },
+  {
+   "id": "toalla",
+   "cat": "Deporte 🥊",
+   "ic": "🧺",
+   "img": "",
+   "t": "Toalla de microfibra",
+   "d": "Liviana y de secado rápido.",
+   "note": "Práctica para el gym y los viajes.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/toalla-microfibra-deportiva"
+    ]
+   ],
+   "need": 2,
+   "price": 8,
+   "added": 46
+  },
+  {
+   "id": "botella2l",
+   "cat": "Deporte 🥊",
+   "ic": "🚰",
+   "img": "",
+   "t": "Botella negra de 1 a 2 litros",
+   "d": "Una botella grande, de 1 o 2 litros, para tomar más agua durante el día y en el gym.",
+   "note": "Para mantenerme hidratado.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/botella-agua-negra-1-litro"
+    ]
+   ],
+   "need": 3,
+   "price": 10,
+   "added": 50
+  },
+  {
+   "id": "shaker",
+   "cat": "Deporte 🥊",
+   "ic": "🥛",
+   "img": "",
+   "t": "Shaker para proteína",
+   "d": "Vaso mezclador para batidos.",
+   "note": "Para los batidos después de entrenar.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/shaker-proteina"
+    ]
+   ],
+   "need": 3,
+   "price": 6,
+   "added": 75
+  },
+  {
+   "id": "proteina",
+   "cat": "Deporte 🥊",
+   "ic": "💪",
+   "img": "",
+   "t": "Proteína en polvo",
+   "d": "Proteína whey, de cualquier sabor.",
+   "note": "Para complementar el entrenamiento.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/proteina-whey"
+    ]
+   ],
+   "need": 4,
+   "price": 35,
+   "added": 76
+  },
+  {
+   "id": "creatina",
+   "cat": "Deporte 🥊",
+   "ic": "⚡",
+   "img": "",
+   "t": "Creatina monohidratada",
+   "d": "Creatina monohidratada en polvo.",
+   "note": "Para complementar el entrenamiento.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/creatina-monohidratada"
+    ]
+   ],
+   "need": 4,
+   "price": 20,
+   "added": 77
+  },
+  {
+   "id": "cuerda",
+   "cat": "Deporte 🥊",
+   "ic": "🪢",
+   "img": "",
+   "t": "Cuerda para saltar de velocidad",
+   "d": "Speed rope liviana, con rodamientos, para entrenar.",
+   "note": "Un entrenamiento simple que se hace en cualquier parte.",
+   "tag": "Deporte",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/cuerda-saltar-velocidad"
+    ]
+   ],
+   "need": 3,
+   "price": 8,
+   "added": 40
+  },
+  {
+   "id": "cena",
+   "cat": "Experiencias 🎟️",
+   "ic": "🍽️",
+   "img": "",
+   "t": "Una cena o salida juntos",
+   "d": "Un plan compartido también es un gran regalo.",
+   "note": "Lo mejor es compartir un buen rato.",
+   "tag": "Experiencia",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Ideas",
+     "https://www.google.com/search?q=restaurantes+santiago"
+    ]
+   ],
+   "need": 4,
+   "price": 30,
+   "added": 51
+  },
+  {
+   "id": "karts",
+   "cat": "Experiencias 🎟️",
+   "ic": "🏎️",
+   "img": "",
+   "t": "Ida a los go karts",
+   "d": "Un plan entretenido para ir en grupo.",
+   "note": "Siempre es buena idea una carrera con amigos.",
+   "tag": "Experiencia",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://www.google.com/search?q=karting+santiago"
+    ]
+   ],
+   "need": 4,
+   "price": 30,
+   "added": 52
+  },
+  {
+   "id": "almviaje",
+   "cat": "Soñados 🌠",
+   "ic": "✈️",
+   "img": "",
+   "t": "Almohada de viaje",
+   "d": "Almohada para el cuello, para viajar cómodo en avión o bus.",
+   "note": "Para el viaje soñado y los que vengan.",
+   "tag": "Viaje",
+   "dream": false,
+   "art": false,
+   "links": [
+    [
+     "Buscar",
+     "https://listado.mercadolibre.cl/almohada-viaje-cuello"
+    ]
+   ],
+   "need": 3,
+   "price": 10,
+   "added": 85
+  },
+  {
+   "id": "puertovaras",
+   "cat": "Soñados 🌠",
+   "ic": "🌋",
+   "img": "",
+   "t": "Viaje a Puerto Varas",
+   "d": "Conocer el lago Llanquihue y los volcanes del sur de Chile.",
+   "note": "Un viaje al sur que tengo pendiente.",
+   "tag": "Soñado",
+   "dream": true,
+   "art": false,
+   "links": [
+    [
+     "Buscar pasajes",
+     "https://www.google.com/search?q=pasajes+a+Puerto+Montt+Puerto+Varas"
+    ]
+   ],
+   "need": 4,
+   "price": 300,
+   "added": 87
+  },
+  {
+   "id": "brasil",
+   "cat": "Soñados 🌠",
+   "ic": "🏖️",
+   "img": "",
+   "t": "Viaje a Brasil",
+   "d": "Conocer sus playas es un viaje pendiente.",
+   "note": "Un viaje pendiente. Si alguien se quiere sumar, bienvenido.",
+   "tag": "Soñado",
+   "dream": true,
+   "art": false,
+   "links": [
+    [
+     "Buscar vuelos",
+     "https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"
+    ]
+   ],
+   "need": 5,
+   "price": 800,
+   "added": 10
+  },
+  {
+   "id": "coolray",
+   "cat": "Soñados 🌠",
+   "ic": "🚙",
+   "img": "",
+   "t": "Geely Coolray",
+   "d": "El auto que me gustaría tener algún día.",
+   "note": "Un sueño a largo plazo 😄",
+   "tag": "Soñado",
+   "dream": true,
+   "art": false,
+   "links": [
+    [
+     "Ver Geely Coolray",
+     "https://www.google.com/search?q=Geely+Coolray+Chile"
+    ]
+   ],
+   "need": 5,
+   "price": 20000,
+   "added": 9
+  }
+ ],
+ "photo": "simon.jpg?v=3",
+ "updated": "2026-12-02T12:55:24Z"
+}

@@ -1,0 +1,7 @@
+name = "wishlist-simon-andaur"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "WL"
+id = "cd13198fb7bc4153b955b812b493c5ad"

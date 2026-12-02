@@ -189,6 +189,7 @@ a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);
 .share button,.share a{font:600 13px Inter,sans-serif;padding:9px 14px;border-radius:12px;border:1px solid var(--cyan);background:transparent;color:var(--cyan);cursor:pointer;text-decoration:none}
 .share a{border-color:#25d366;color:#25d366}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.adm{display:inline-block;margin-top:10px;font-size:11px;color:var(--mut);opacity:.5;text-decoration:none}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
 footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -232,7 +233,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
   <div class="car-wrap"><div class="car" id="car"></div></div>
   <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
 
-  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 02-12-2026 09:50 (hora de Chile) · 88 ideas</small></footer>
+  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 02-12-2026 09:50 (hora de Chile) · 88 ideas</small> <a href="admin.html" class="adm">Admin</a></footer>
 </div>
 
 <div class="navbtns" id="navbtns"><button id="goTop" aria-label="Volver arriba">↑</button><button id="goBottom" aria-label="Ir al final">↓</button></div>
@@ -258,6 +259,8 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 </svg>
 
 <script>
+function boot(D){
+
 var ML="https://listado.mercadolibre.cl/";
 var ART='<div class="art"><svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">'+
 '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05030b"/><stop offset=".6" stop-color="#1b0630"/><stop offset="1" stop-color="#3a0a3f"/></linearGradient>'+
@@ -281,122 +284,12 @@ var ART='<div class="art"><svg viewBox="0 0 400 260" xmlns="http://www.w3.org/20
 '<text x="200" y="250" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="9" letter-spacing="4" fill="#ff2bd6" opacity=".8">NEON · CITY · 2077</text>'+
 '</svg></div><p class="artcap">Ejemplo ilustrativo del estilo: ciudad cyberpunk con neón, lluvia y luna magenta.</p>';
 
-var groups=[
- {name:"Tecnología & Gaming",items:[
-  {id:"monitor",ic:"🖥️",t:"Monitor 27\" Master G",d:"Monitor de 27 pulgadas, marca Master G.",tag:"Tecnología",links:[["Buscar",ML+"monitor-27-master-g"]]},
-  {id:"mouse",img:"mouse.jpg",t:"Mouse gaming inalámbrico 22K DPI",d:"Ligero, con 2.4 GHz, USB-C y Bluetooth 5.3. Color negro, con diseño calado y luces RGB.",tag:"Gaming",links:[["Buscar",ML+"mouse-gaming-inalambrico-22k-dpi-ligero"]]},
-  {id:"redragon",img:"redragon.jpg",t:"Mouse Redragon King Ultra M999",d:"Mouse inalámbrico negro con base de carga RGB. Tienda oficial Redragon.",tag:"Gaming",links:[["Buscar",ML+"mouse-redragon-king-ultra-m999"]]},
-  {id:"mousepad",img:"mousepad.jpg",t:"Mousepad de cuero reversible 60×30 cm",d:"Impermeable y de dos colores. Lo importante es la medida: 60×30 cm.",tag:"Setup",links:[["Buscar",ML+"mousepad-cuero-reversible-60x30"]]},
-  {id:"gta6",ic:"🌴",t:"GTA VI para Xbox Series S",d:"Grand Theft Auto VI, edición estándar para Xbox Series X|S (tengo la Series S). Salió el 19 de noviembre de 2026. Física o digital, da igual.",tag:"Gaming",dream:true,links:[["Buscar",ML+"gta-6-xbox-series"]]},
-  {id:"barraluz",ic:"💡",t:"Barra de luz para monitor",d:"Lámpara que va sobre el monitor e ilumina el escritorio sin reflejos en la pantalla.",tag:"Setup",links:[["Buscar",ML+"barra-luz-monitor"]]},
-  {id:"hub",ic:"🔌",t:"Hub USB-C multipuerto",d:"Adaptador con HDMI, puertos USB y lector de tarjetas en uno.",tag:"Setup",links:[["Buscar",ML+"hub-usb-c-multipuerto-hdmi"]]},
-  {id:"soportenb",ic:"💻",t:"Soporte para notebook",d:"De aluminio, plegable y con altura ajustable.",tag:"Setup",links:[["Buscar",ML+"soporte-notebook-aluminio-plegable"]]},
-  {id:"powerbank",ic:"🔋",t:"Power bank 20.000 mAh",d:"Batería externa con carga rápida para el celular.",tag:"Tecnología",links:[["Buscar",ML+"power-bank-20000-mah-carga-rapida"]]},
-  {id:"pendrive",ic:"💾",t:"Pendrive de 16 GB o más",d:"Siempre útil para llevar archivos.",tag:"Tecnología",links:[["Buscar",ML+"pendrive-usb"]]},
-  {id:"capturadora",ic:"🎥",t:"Capturadora HDMI",d:"Capturadora USB por HDMI para grabar o transmitir la consola. Una económica sirve.",tag:"Tecnología",links:[["Buscar",ML+"capturadora-video-hdmi-usb"]]},
-  {id:"bateriactrl",ic:"🔋",t:"Batería recargable para control de Xbox",d:"Kit de batería recargable para el control, para no usar más pilas.",tag:"Gaming",links:[["Buscar",ML+"bateria-recargable-control-xbox-series"]]},
-  {id:"grips",ic:"🎮",t:"Grips o funda de silicona para control Xbox",d:"Funda de silicona con mejor agarre para el control.",tag:"Gaming",links:[["Buscar",ML+"funda-silicona-control-xbox-series"]]},
-  {id:"soporteaud",ic:"🎧",t:"Soporte para audífonos",d:"Para dejar los audífonos colgados en el escritorio.",tag:"Setup",links:[["Buscar",ML+"soporte-audifonos-escritorio"]]},
-  {id:"soportecel",ic:"📱",t:"Soporte de celular para escritorio",d:"Soporte ajustable para tener el celular a la vista.",tag:"Setup",links:[["Buscar",ML+"soporte-celular-escritorio"]]},
-  {id:"limpieza",ic:"🧽",t:"Kit de limpieza para pantalla y teclado",d:"Spray, paño de microfibra y cepillo para el setup.",tag:"Setup",links:[["Buscar",ML+"kit-limpieza-pantalla-teclado"]]},
-  {id:"cable",ic:"🔌",t:"Cable USB-C trenzado de 2 metros",d:"Cable largo y resistente para cargar con comodidad.",tag:"Tecnología",links:[["Buscar",ML+"cable-usb-c-trenzado-2-metros"]]},
-  {id:"lampara",ic:"💡",t:"Lámpara de escritorio LED",d:"Lámpara LED con brillo ajustable para el escritorio.",tag:"Setup",links:[["Buscar",ML+"lampara-escritorio-led"]]},
-  {id:"gpusoporte",ic:"🖥️",t:"Soporte para tarjeta gráfica",d:"Soporte anti-pandeo para que la tarjeta de video no se doble.",tag:"PC",links:[["Buscar",ML+"soporte-tarjeta-grafica-antipandeo"]]},
-  {id:"pasta",ic:"🧪",t:"Pasta térmica",d:"Pasta térmica de buena calidad para el procesador o la tarjeta de video.",tag:"PC",links:[["Buscar",ML+"pasta-termica"]]},
-  {id:"disco",ic:"💽",t:"Disco duro externo",d:"Disco duro o SSD externo por USB para guardar archivos y juegos.",tag:"Tecnología",links:[["Buscar",ML+"disco-duro-externo"]]},
-  {id:"control",ic:"🎮",t:"Controles para Xbox Series S",d:"Controles extra para la consola.",tag:"Gaming",links:[["Buscar",ML+"control-xbox-series-s"]]}
- ]},
- {name:"Estilo",items:[
-  {id:"zapas",ic:"👟",t:"Zapatillas blancas",d:"De vestir o sport, con cápsula de aire. Por ejemplo: Air Force 1 blancas, Skechers Air blancas de hombre, o negras con suela blanca.",tag:"Calzado",links:[["Buscar AF1",ML+"nike-air-force-1-blancas-hombre"],["Buscar Skechers",ML+"skechers-air-blancas-hombre"]]},
-  {id:"poleras",ic:"🎧",t:"Poleras negras de serigrafía",d:"Negras, con diseños de serigrafía. Me gusta la tienda Hokori como referencia.",tag:"Ropa",links:[["Ver Hokori","https://share.google/lSaQ2vsyGS6czx1rU"]]},
-  {id:"jeans",ic:"👖",t:"Pantalones jeans negros",d:"Jeans negros.",tag:"Ropa",links:[["Buscar",ML+"jeans-negros-hombre"]]},
-  {id:"boxers",ic:"🩲",t:"Boxers negros",d:"Un pack de boxers negros. Siempre vienen bien.",tag:"Ropa",links:[["Buscar",ML+"boxer-negro-hombre-pack"]]},
-  {id:"jockey",ic:"🧢",t:"Jockey o gorro negro",d:"Un básico negro que combina con todo.",tag:"Ropa",links:[["Buscar",ML+"jockey-negro-hombre"]]},
-  {id:"hoodie",ic:"🧥",t:"Polerón o hoodie negro",d:"Un básico negro, oversize o regular.",tag:"Ropa",links:[["Buscar",ML+"poleron-hoodie-negro-hombre"]]},
-  {id:"banano",ic:"👝",t:"Banano negro",d:"Riñonera o banano negro para salir.",tag:"Accesorios",links:[["Buscar",ML+"banano-rinonera-negro"]]},
-  {id:"pulsera",ic:"⛓️",t:"Pulseras de plata 925",d:"Pulsera de plata 925, estilo simple.",tag:"Accesorios",links:[["Buscar",ML+"pulsera-plata-925-hombre"]]},
-  {id:"cinturon",ic:"🪢",t:"Cinturón negro sin hebilla tradicional",d:"Cinturón negro de cuero o similar, ajustable y sin hebilla tradicional (tipo trinquete o elástico).",tag:"Ropa",links:[["Buscar",ML+"cinturon-negro-sin-hebilla-ajustable"]]},
-  {id:"oficina",ic:"👔",t:"Ropa de oficina y casual de verano",d:"Prendas livianas para la oficina y para el día a día en verano.",tag:"Ropa",links:[["Buscar",ML+"ropa-oficina-verano-hombre"]]},
-  {id:"traje",ic:"🕴️",t:"Traje negro ajustado",d:"Traje negro, corte ajustado (slim fit).",tag:"Ropa",links:[["Buscar",ML+"traje-negro-slim-fit-hombre"]]}
- ]},
- {name:"Para el día a día",items:[
-  {id:"mochila",img:"mochila.jpg",t:"Mochila Prime Backpack Xclusive",d:"Mochila de hombre, urbana y de oficina, para notebook de 16\". Color negro.",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/292hL65"]]},
-  {id:"funda",img:"funda.jpg",t:"Funda Smart Work Station Xclusive",d:"Funda para notebook de 13 a 14\" con plataforma que sirve de soporte. Color negro.",tag:"Accesorios",links:[["Ver en Mercado Libre","https://meli.la/29S3akE"]]},
-  {id:"pesa",img:"pesa.jpg",t:"Pesa inteligente Eufy C20 (Anker)",d:"Mide la composición corporal por bioimpedancia: grasa, músculo, hueso y más (16 métricas). Se conecta con Google Fit y Apple Health. Color negro.",tag:"Referencia",links:[["Buscar",ML+"anker-eufy-bascula-inteligente-c20"]]},
-  {id:"pesa2",ic:"⚖️",t:"Alternativa: Xiaomi Body Composition Scale S400",d:"Sugerencia más económica. Mide grasa, masa muscular, masa ósea, agua, proteína, grasa visceral y frecuencia cardíaca (25 indicadores). Cualquiera de las dos me sirve.",tag:"Alternativa",links:[["Ver en Falabella","https://www.falabella.com/falabella-cl/product/136631704/balanza-pesa-smart-xiaomi-s400/136631705"],["Buscar en ML",ML+"xiaomi-s400-balanza"]]},
-  {id:"almohada",img:"almohada.jpg",t:"Almohada ortopédica cervical de memory foam",d:"Almohada para el cuello, de memory foam, color blanco. Muy cómoda.",tag:"Descanso",links:[["Buscar",ML+"almohada-ortopedica-cervical-memory-foam"]]},
-  {id:"outin",ic:"☕",t:"Cafetera espresso portátil OutIn Nano",d:"Espresso de 20 bar donde sea: calienta el agua sola, tiene batería y se carga por USB-C. Usa café molido o cápsulas.",tag:"Café",links:[["Buscar",ML+"cafetera-portatil-outin-nano"]]},
-  {id:"aeropress",ic:"🫖",t:"AeroPress o una alternativa similar",d:"Cafetera manual de presión para café de especialidad. Sirve la original o una versión tipo AeroPress con buena relación calidad-precio.",tag:"Café",links:[["AeroPress",ML+"aeropress"],["Alternativas",ML+"cafetera-prensa-manual-tipo-aeropress"]]},
-  {id:"mug",ic:"🥤",t:"Taza o mug térmico",d:"Para llevar el café caliente a la pega.",tag:"Café",links:[["Buscar",ML+"mug-termico-cafe"]]},
-  {id:"prensa",ic:"🫗",t:"Prensa francesa pequeña",d:"Para preparar café de grano en casa, de forma simple.",tag:"Café",links:[["Buscar",ML+"prensa-francesa-pequena"]]},
-  {id:"unas",ic:"✂️",t:"Set de cuidado de uñas para hombre",d:"Kit con cortaúñas, lima y accesorios en estuche.",tag:"Cuidado personal",links:[["Buscar",ML+"set-manicure-hombre"]]},
-  {id:"bascula",ic:"⚖️",t:"Báscula digital para café",d:"Pesa el grano y el agua para preparar el café con precisión.",tag:"Café",links:[["Buscar",ML+"bascula-cafe-digital-temporizador"]]},
-  {id:"multitool",ic:"🗝️",t:"Multiherramienta tipo tarjeta",d:"Herramienta del tamaño de una tarjeta, cabe en la billetera.",tag:"Gadget",links:[["Buscar",ML+"multiherramienta-tarjeta-billetera"]]},
-  {id:"cafe",ic:"☕",t:"Café de grano de especialidad",d:"Cualquier café de grano de especialidad. Lo que elijas con cariño va a estar bien.",tag:"Detallito",links:[["Buscar",ML+"cafe-grano-especialidad"]]},
-  {id:"cuadro",ic:"🖼️",t:"Cuadro estilo cyberpunk",d:"Grande y exótico, de estilo futurista cyberpunk, en tonos oscuros. Algo con personalidad.",tag:"Deco",art:true,links:[["Buscar",ML+"cuadro-cyberpunk-grande"]]}
- ]},
-  {name:"Perfumes 🖤",items:[
-  {id:"lion",img:"lion.jpg",t:"Rayhaan Lion EDP 100 ml",d:"Mi favorito en relación precio-calidad. Frasco negro con león dorado.",tag:"Mejor precio-calidad",dream:true,links:[["Buscar",ML+"perfume-rayhaan-lion-edp-100ml"]]},
-  {id:"jomilano",img:"jomilano.jpg",t:"Jo Milano Paris Game of Spades No Limit 100 ml",d:"El de alta gama: amaderado y especiado (parfum).",tag:"Alta gama",links:[["Buscar",ML+"perfume-jo-milano-game-of-spades-no-limit-100ml"]]},
-  {id:"golden",img:"golden.jpg",t:"Antonio Banderas The Golden Secret EDT 100 ml",d:"Línea Antonio Banderas.",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-golden-secret-antonio-banderas-100ml"]]},
-  {id:"kingseduction",img:"king.jpg",t:"Antonio Banderas King of Seduction EDT 100 ml",d:"Línea Antonio Banderas. También viene en 200 ml.",tag:"Antonio Banderas",links:[["Buscar",ML+"king-of-seduction-antonio-banderas-100ml"]]},
-  {id:"icon",img:"icon.jpg",t:"Banderas The Icon EDT 200 ml",d:"Línea Antonio Banderas. También viene en 50 y 100 ml.",tag:"Antonio Banderas",links:[["Buscar",ML+"perfume-the-icon-banderas-200ml"]]}
- ]},
- {name:"Para el auto 🚗",items:[
-  {id:"compresor1",img:"compresor1.jpg",t:"Compresor de aire Calgary",d:"Para el auto: se enchufa al encendedor de 12 V, tiene pantalla digital y presión preajustable. Color negro con amarillo.",tag:"Auto",links:[["Buscar",ML+"compresor-aire-calgary-vehiculos"]]},
-  {id:"compresor2",img:"compresor2.jpg",t:"Compresor portátil recargable",d:"Más portable: tiene batería recargable, sirve de powerbank y linterna, y sirve para auto, moto, bici y balones.",tag:"Auto",links:[["Buscar",ML+"compresor-portatil-12v-neumaticos-powerbank-linterna"]]},
-  {id:"soporteauto",ic:"📱",t:"Soporte de celular para el auto",d:"Para usar el GPS del celular mientras manejo.",tag:"Auto",links:[["Buscar",ML+"soporte-celular-auto"]]}
- ]},
- {name:"Bici 🚲",items:[
-  {id:"ciclo",ic:"🚴",t:"Ciclocomputador GPS",d:"Mide velocidad, distancia y ruta. Por ejemplo iGPSPORT, Magene o XOSS.",tag:"Bici",links:[["Buscar",ML+"ciclocomputador-gps"]]},
-  {id:"velo",ic:"⏱️",t:"Velocímetro para bicicleta",d:"Pantalla simple con sensor para ver velocidad y kilómetros recorridos.",tag:"Bici",links:[["Buscar",ML+"velocimetro-bicicleta"]]},
-  {id:"candado",ic:"🔒",t:"Candado para bicicleta",d:"Candado resistente para dejar la bici segura.",tag:"Bici",links:[["Buscar",ML+"candado-bicicleta"]]},
-  {id:"portabotella",ic:"🍶",t:"Portabotella para bici",d:"Soporte para llevar la botella en el cuadro de la bici.",tag:"Bici",links:[["Buscar",ML+"portabotella-bicicleta"]]},
-  {id:"luces",ic:"🔦",t:"Luces LED recargables para bici",d:"Set de luz delantera y trasera que se carga por USB.",tag:"Bici",links:[["Buscar",ML+"luces-led-bicicleta-recargables-usb"]]}
- ]},
- {name:"Gadgets y detalles ✨",items:[
-  {id:"cubo",ic:"🧩",t:"Cubo Rubik 3x3 magnético",d:"Speedcube con imanes, por ejemplo GAN o MoYu. Gira más suave y rápido.",tag:"Puzzle",links:[["Buscar",ML+"cubo-rubik-3x3-magnetico"]]},
-  {id:"tiraled",ic:"🌈",t:"Tira LED para el escritorio",d:"Luz ambiente RGB que se controla desde una app.",tag:"Setup",links:[["Buscar",ML+"tira-led-rgb-escritorio"]]},
-  {id:"cargador",ic:"⚡",t:"Cargador de carga rápida GaN 65 W",d:"Compacto, sirve para el celular y el notebook.",tag:"Tecnología",links:[["Buscar",ML+"cargador-gan-65w"]]},
-  {id:"proyector",ic:"🌌",t:"Proyector LED de galaxia para el techo",d:"Lámpara que proyecta estrellas y nebulosas de colores en el techo.",tag:"Deco",links:[["Buscar",ML+"proyector-galaxia-led-techo"]]},
-  {id:"ventilador",ic:"🌀",t:"Ventilador USB mini",d:"Ventilador chico para el escritorio, se conecta por USB.",tag:"Setup",links:[["Buscar",ML+"ventilador-usb-escritorio"]]},
-  {id:"linterna",ic:"🔦",t:"Linterna recargable potente",d:"Linterna LED con zoom que se carga por USB.",tag:"Gadget",links:[["Buscar",ML+"linterna-led-recargable-potente"]]},
-  {id:"tracker",ic:"📍",t:"Llavero con tracker",d:"Tipo AirTag, para ubicar las llaves o la mochila desde el celular.",tag:"Gadget",links:[["Buscar",ML+"tag-rastreador-llaves-bluetooth"]]},
-  {id:"encendedor",ic:"🔥",t:"Encendedor tipo soplete",d:"Encendedor de llama tipo soplete (jet flame), recargable.",tag:"Gadget",links:[["Buscar",ML+"encendedor-soplete-jet"]]},
-  {id:"mycocos",ic:"🪒",t:"Rasuradora MyCOCOS®",d:"Rasuradora eléctrica inalámbrica para hombre, de la marca chilena MyCOCOS. Cualquier kit de su tienda oficial sirve.",tag:"Cuidado personal",links:[["Ver tienda MyCOCOS",'https://www.mercadolibre.cl/tienda/mycocos']]},
-  {id:"giftcard",ic:"🎟️",t:"Gift card",d:"Una tarjeta de regalo, por ejemplo de Mercado Libre, de cualquier monto.",tag:"Detallito",links:[["Buscar",ML+"gift-card-mercado-libre"]]}
- ]},
- {name:"Deporte 🥊",items:[
-  {id:"longboard",ic:"🛹",t:"Longboard",d:"Para andar por la ciudad y salir a pasear.",tag:"Deporte",links:[["Buscar",ML+"longboard"]]},
-  {id:"guantes",ic:"🥊",t:"Guantes de boxeo livianos sin dedos",d:"Guantes livianos tipo saco o MMA, con los dedos libres.",tag:"Deporte",links:[["Buscar",ML+"guantes-boxeo-sin-dedos"]]},
-  {id:"vendas",ic:"🩹",t:"Vendas para boxeo",d:"Vendas para las manos, para usar bajo los guantes.",tag:"Deporte",links:[["Buscar",ML+"vendas-boxeo"]]},
-  {id:"bombin",ic:"🏀",t:"Bombín con agujas para pelota",d:"Para mantener la pelota de básquetbol siempre inflada.",tag:"Básquetbol",links:[["Buscar",ML+"bombin-inflador-pelota-agujas"]]},
-  {id:"bolsopelota",ic:"🎒",t:"Bolso o malla para la pelota",d:"Para llevar la pelota de básquetbol a la cancha.",tag:"Básquetbol",links:[["Buscar",ML+"bolso-malla-pelota-basquetbol"]]},
-  {id:"botella",ic:"🧊",t:"Botella térmica",d:"De acero inoxidable, mantiene frío o caliente.",tag:"Deporte",links:[["Buscar",ML+"botella-termica-acero"]]},
-  {id:"toalla",ic:"🧺",t:"Toalla de microfibra",d:"Liviana y de secado rápido.",tag:"Deporte",links:[["Buscar",ML+"toalla-microfibra-deportiva"]]},
-  {id:"botella2l",ic:"🚰",t:"Botella negra de 1 a 2 litros",d:"Una botella grande, de 1 o 2 litros, para tomar más agua durante el día y en el gym.",tag:"Deporte",links:[["Buscar",ML+"botella-agua-negra-1-litro"]]},
-  {id:"shaker",ic:"🥛",t:"Shaker para proteína",d:"Vaso mezclador para batidos.",tag:"Deporte",links:[["Buscar",ML+"shaker-proteina"]]},
-  {id:"proteina",ic:"💪",t:"Proteína en polvo",d:"Proteína whey, de cualquier sabor.",tag:"Deporte",links:[["Buscar",ML+"proteina-whey"]]},
-  {id:"creatina",ic:"⚡",t:"Creatina monohidratada",d:"Creatina monohidratada en polvo.",tag:"Deporte",links:[["Buscar",ML+"creatina-monohidratada"]]},
-  {id:"cuerda",ic:"🪢",t:"Cuerda para saltar de velocidad",d:"Speed rope liviana, con rodamientos, para entrenar.",tag:"Deporte",links:[["Buscar",ML+"cuerda-saltar-velocidad"]]}
- ]},
- {name:"Experiencias 🎟️",items:[
-  {id:"cena",ic:"🍽️",t:"Una cena o salida juntos",d:"Un plan compartido también es un gran regalo.",tag:"Experiencia",links:[["Ideas",ML.replace("listado.mercadolibre.cl/","www.google.com/search?q=")+"restaurantes+santiago"]]},
-  {id:"karts",ic:"🏎️",t:"Ida a los go karts",d:"Un plan entretenido para ir en grupo.",tag:"Experiencia",links:[["Buscar",ML.replace("listado.mercadolibre.cl/","www.google.com/search?q=")+"karting+santiago"]]}
- ]},
- {name:"Soñados 🌠",items:[
-  {id:"almviaje",ic:"✈️",t:"Almohada de viaje",d:"Almohada para el cuello, para viajar cómodo en avión o bus.",tag:"Viaje",links:[["Buscar",ML+"almohada-viaje-cuello"]]},
-  {id:"puertovaras",ic:"🌋",t:"Viaje a Puerto Varas",d:"Conocer el lago Llanquihue y los volcanes del sur de Chile.",tag:"Soñado",dream:true,links:[["Buscar pasajes",ML.replace("listado.mercadolibre.cl/","www.google.com/search?q=")+"pasajes+a+Puerto+Montt+Puerto+Varas"]]},
-  {id:"brasil",ic:"🏖️",t:"Viaje a Brasil",d:"Conocer sus playas es un viaje pendiente.",tag:"Soñado",dream:true,links:[["Buscar vuelos","https://www.google.com/travel/flights?q=vuelos+Santiago+a+Brasil"]]},
-  {id:"coolray",ic:"🚙",t:"Geely Coolray",d:"El auto que me gustaría tener algún día.",tag:"Soñado",dream:true,links:[["Ver Geely Coolray","https://www.google.com/search?q=Geely+Coolray+Chile"]]}
- ]}
-];
+var groups=[];(D.groups||[]).forEach(function(n){groups.push({name:n,items:[]})});
+D.items.forEach(function(it){var g=groups.filter(function(x){return x.name==it.cat})[0];if(!g){g={name:it.cat||"Otros",items:[]};groups.push(g)}
+  g.items.push({id:it.id,ic:it.ic,img:it.img,t:it.t,d:it.d,tag:it.tag,dream:it.dream,art:it.art,links:it.links||[],joke:it.note,need:it.need||3,pr:it.price||50,add:it.added||0})});
+groups=groups.filter(function(g){return g.items.length});
 var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
-var ORDER=["monitor","zapas","oficina","poleras","jeans","control","mochila","funda","traje","coolray","brasil","mouse","cafe","cuadro","redragon","pesa","pesa2","lion","jomilano","golden","kingseduction","icon","almohada","compresor1","compresor2","mousepad","gta6","ciclo","velo","luces","soporteauto","barraluz","hub","soportenb","tiraled","cargador","cubo","giftcard","boxers","vendas","cuerda","guantes","longboard","bombin","bolsopelota","botella","toalla","jockey","powerbank","pendrive","botella2l","cena","karts","hoodie","banano","pulsera","capturadora","encendedor","ventilador","proyector","linterna","tracker","outin","aeropress","mycocos","bateriactrl","soporteaud","grips","soportecel","limpieza","cable","mug","prensa","cinturon","unas","shaker","proteina","creatina","candado","portabotella","bascula","lampara","gpusoporte","pasta","disco","almviaje","multitool","puertovaras"];
-all.forEach(function(it){var i=ORDER.indexOf(it.id);it.add=i<0?ORDER.length:i});
-var PRICE={puertovaras:300,lampara:15,gpusoporte:8,pasta:7,disco:45,bascula:15,multitool:6,almviaje:10,bateriactrl:10,grips:8,soporteaud:10,soportecel:6,limpieza:6,cable:6,mug:10,prensa:12,cinturon:15,unas:10,shaker:6,proteina:35,creatina:20,candado:10,portabotella:5,mycocos:70,aeropress:45,outin:160,encendedor:6,ventilador:8,capturadora:10,linterna:12,proyector:15,tracker:15,pendrive:6,botella2l:10,banano:12,powerbank:18,hoodie:20,pulsera:25,cena:30,karts:30,bombin:6,bolsopelota:8,toalla:8,jockey:12,botella:15,vendas:6,cuerda:8,boxers:15,guantes:18,longboard:45,mousepad:6,luces:10,soporteauto:10,tiraled:10,cafe:12,velo:12,hub:15,soportenb:15,cubo:15,compresor1:15,compresor2:15,poleras:15,kingseduction:17,funda:18,cargador:20,jeans:20,giftcard:20,lion:25,barraluz:25,oficina:25,pesa2:25,icon:27,golden:28,almohada:28,mouse:34,mochila:34,pesa:35,cuadro:40,ciclo:50,control:50,redragon:56,zapas:70,jomilano:77,gta6:80,traje:100,monitor:150,brasil:800,coolray:20000};
-all.forEach(function(it){it.pr=PRICE[it.id]||50});
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="'+it.t.replace(/"/g,'')+'" loading="lazy" decoding="async">':it.ic)+'</div>'}
 function card(it){
@@ -511,98 +404,7 @@ function hohoho(el){bub.textContent=nextMsg();var r=el.getBoundingClientRect(),b
 hero.addEventListener("click",function(){hohoho(hero)});
 
 /* ===== humor ===== */
-var JOKES={
- monitor:"Para trabajar más cómodo y, de vez en cuando, jugar.",
- mouse:"Liviano e inalámbrico, ideal para el escritorio.",
- redragon:"Me gusta que tenga base de carga: siempre listo para usar.",
- mousepad:"La medida de 60×30 cm es justo la que necesito.",
- control:"Para jugar con amigos cuando vienen a la casa.",
- zapas:"Unas zapatillas blancas siempre combinan con todo.",
- poleras:"Es el estilo que más uso para salir y para eventos de música electrónica.",
- jeans:"Un básico que siempre se usa.",
- oficina:"Para el día a día en la oficina ahora que llega el calor.",
- traje:"Para matrimonios, eventos y ocasiones especiales.",
- mochila:"La mía ya cumplió su ciclo; esta me sirve para la pega.",
- funda:"Protege el notebook y además sirve de soporte para trabajar.",
- pesa:"Quiero llevar un mejor registro de mi progreso físico.",
- pesa2:"Cumple la misma función a un precio más conveniente.",
- almohada:"Dormir bien es una inversión.",
- cafe:"Me encanta probar cafés de distintos orígenes.",
- cuadro:"Me gustaría darle más personalidad a mi pieza.",
- lion:"Mi favorito: muy buena relación calidad-precio.",
- jomilano:"Para ocasiones especiales.",
- golden:"Me gustan los perfumes de esta línea.",
- kingseduction:"Un clásico de Antonio Banderas.",
- icon:"Fresco y versátil para el día a día.",
- compresor1:"Práctico para tener siempre en el auto.",
- compresor2:"Fácil de llevar y sirve para varias cosas.",
- brasil:"Un viaje pendiente. Si alguien se quiere sumar, bienvenido.",
- gta6:"Llevo años esperándolo, tenía que estar en la lista.",
- barraluz:"Para trabajar de noche sin cansar la vista.",
- hub:"Mi notebook tiene pocos puertos.",
- soportenb:"Para trabajar con mejor postura.",
- soporteauto:"Para tener el GPS siempre a la vista.",
- ciclo:"Para registrar mis rutas en bici.",
- velo:"Una opción más simple para ver la velocidad.",
- luces:"Para andar seguro cuando oscurece.",
- cubo:"Me gustan los cubos Rubik y quiero mejorar mis tiempos.",
- tiraled:"Para darle mejor ambiente al escritorio.",
- cargador:"Uno solo para cargar todo.",
- longboard:"Para moverme y pasarlo bien al aire libre.",
- guantes:"Para entrenar con el saco.",
- vendas:"Complemento infaltable para los guantes.",
- cuerda:"Un entrenamiento simple que se hace en cualquier parte.",
- boxers:"Un regalo práctico que siempre se usa.",
- bombin:"Ya tengo pelota; esto es para que siempre esté lista.",
- bolsopelota:"Para llevar la pelota cómodo a la cancha.",
- botella:"Para el gym, la bici o la pega.",
- toalla:"Práctica para el gym y los viajes.",
- jockey:"Un accesorio que siempre se usa.",
- powerbank:"Para que el celular no me deje botado.",
- pendrive:"Nunca está de más tener uno a mano.",
- hoodie:"Para las noches frescas y los viajes.",
- banano:"Práctico para salir con lo justo.",
- pulsera:"Un accesorio simple que uso harto.",
- botella2l:"Para mantenerme hidratado.",
- cena:"Lo mejor es compartir un buen rato.",
- karts:"Siempre es buena idea una carrera con amigos.",
- capturadora:"Para grabar mis partidas de la Xbox.",
- proyector:"Para darle otro ambiente a la pieza de noche.",
- ventilador:"Para sobrevivir al calor en el escritorio.",
- linterna:"Siempre útil en la casa o en el auto.",
- tracker:"Para no perder más las llaves.",
- encendedor:"Más práctico que uno normal, sobre todo con viento.",
- outin:"Para tener un buen espresso en la pega o de viaje.",
- aeropress:"Para preparar el café de grano en casa.",
- mycocos:"La quiero hace rato.",
- bateriactrl:"Uso harto el control y siempre se acaban las pilas.",
- grips:"Para jugar más cómodo.",
- soporteaud:"Para tener el escritorio más ordenado.",
- soportecel:"Para ver el celular sin tomarlo.",
- limpieza:"Para mantener el setup impecable.",
- cable:"Los cables cortos no alcanzan nunca.",
- mug:"Para el café de camino a la pega.",
- prensa:"Otra forma fácil de preparar café en casa.",
- unas:"Un básico que siempre sirve.",
- cinturon:"Más cómodo y con mejor ajuste.",
- shaker:"Para los batidos después de entrenar.",
- proteina:"Para complementar el entrenamiento.",
- creatina:"Para complementar el entrenamiento.",
- candado:"Para andar tranquilo en bici.",
- portabotella:"Para hidratarme en las rutas.",
- lampara:"Para tener buena luz al trabajar de noche.",
- gpusoporte:"Para cuidar la tarjeta de video.",
- pasta:"Para mantener el PC fresco.",
- disco:"Nunca sobra espacio.",
- bascula:"Para que el café quede siempre igual de bueno.",
- multitool:"Útil para salir del paso en cualquier momento.",
- almviaje:"Para el viaje soñado y los que vengan.",
- puertovaras:"Un viaje al sur que tengo pendiente.",
- giftcard:"Si no sabes qué elegir, esta nunca falla.",
- coolray:"Un sueño a largo plazo 😄"
-};
-var NEED={puertovaras:4,lampara:3,gpusoporte:3,pasta:3,disco:4,bascula:3,multitool:2,almviaje:3,bateriactrl:4,grips:3,soporteaud:3,soportecel:3,limpieza:2,cable:3,mug:3,prensa:3,unas:2,cinturon:3,shaker:3,proteina:4,creatina:4,candado:3,portabotella:2,mycocos:4,outin:4,aeropress:3,capturadora:4,proyector:3,ventilador:3,linterna:2,tracker:3,encendedor:3,powerbank:3,pendrive:2,hoodie:4,banano:3,pulsera:3,botella2l:3,cena:4,karts:4,bombin:3,bolsopelota:2,botella:3,toalla:2,jockey:3,longboard:4,guantes:4,vendas:3,cuerda:3,boxers:3,barraluz:3,hub:3,soportenb:3,soporteauto:3,ciclo:4,velo:3,luces:3,cubo:4,tiraled:2,cargador:3,giftcard:3,gta6:5,monitor:5,redragon:4,mouse:4,mousepad:3,control:4,zapas:5,poleras:5,jeans:4,oficina:3,traje:4,mochila:4,funda:3,pesa:4,pesa2:4,almohada:5,cafe:5,cuadro:4,lion:5,jomilano:4,golden:3,kingseduction:3,icon:3,compresor1:3,compresor2:3,brasil:5,coolray:5};
-groups.forEach(function(g){g.items.forEach(function(it){it.joke=JOKES[it.id];it.need=NEED[it.id]||3})});
+
 function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="need">Prioridad: <em>'+"●".repeat(n)+"○".repeat(5-n)+'</em> '+l+'</p>'}
 
 /* ticker */
@@ -661,6 +463,16 @@ function setView(v){VIEW=v;var l=document.getElementById("list");l.className=v;d
 document.getElementById("vList").onclick=function(){setView("list")};document.getElementById("vGrid").onclick=function(){setView("grid")};
 setView(VIEW);
 if(reduce){loop()}else{requestAnimationFrame(loop);setTimeout(function(){var r=hero.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,120)},700)}
+
+if(D.photo){document.querySelectorAll('img[src^="simon.jpg"]').forEach(function(i){i.src=D.photo})}
+if(D.updated){try{var dt=new Date(D.updated),f=new Intl.DateTimeFormat("es-CL",{timeZone:"America/Santiago",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(dt),o={};f.forEach(function(p){o[p.type]=p.value});
+  document.querySelector(".upd").textContent="Última actualización: "+o.day+"-"+o.month+"-"+o.year+" "+o.hour+":"+o.minute+" (hora de Chile) · "+all.length+" ideas"}catch(e){}}
+window.setSort=setSort;
+
+}
+fetch("/api/items",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})
+ .catch(function(){return fetch("seed.json",{cache:"no-store"}).then(function(r){return r.json()})})
+ .then(boot).catch(function(e){console.error(e);document.getElementById("list").innerHTML='<p class="empty">No se pudo cargar la lista. Recarga la página.</p>'});
 </script>
 </body>
 </html>

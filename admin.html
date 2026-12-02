@@ -58,7 +58,7 @@ button:disabled{opacity:.5;cursor:default}
 <body>
 <div class="wrap">
   <div class="top"><div><h1>🛠️ Admin · Wishlist 2026</h1><p class="sub">Solo para Simón. Los cambios se ven en la página pública al guardar.</p></div>
-    <div id="sessBtns" class="hide"><a class="btn" href="/" target="_blank" rel="noopener" style="background:transparent;border:1px solid var(--cyan);color:var(--cyan)">Ver página ↗</a> <button class="sec" id="logout">Cerrar sesión</button></div></div>
+    <div id="sessBtns" class="hide"><a class="btn" href="/" target="_blank" rel="noopener" style="background:transparent;border:1px solid var(--cyan);color:var(--cyan)">Ver página ↗</a> <button class="sec" id="chgBtn">Cambiar contraseña</button> <button class="sec" id="logout">Cerrar sesión</button></div></div>
 
   <!-- LOGIN -->
   <form class="box" id="login">
@@ -66,6 +66,17 @@ button:disabled{opacity:.5;cursor:default}
     <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
     <div style="margin-top:14px"><button type="submit" id="lbtn">Entrar</button></div>
     <div class="msg" id="lmsg"></div>
+  </form>
+
+  <!-- CAMBIAR CONTRASEÑA -->
+  <form class="box hide" id="pwForm">
+    <b id="pwTitle">Cambia tu contraseña</b>
+    <p class="sub" id="pwSub" style="margin:6px 0 0">Estás usando una contraseña temporal. Elige una nueva para continuar (mínimo 10 caracteres).</p>
+    <label for="pc">Contraseña actual</label><input id="pc" type="password" autocomplete="current-password" required>
+    <label for="pn">Nueva contraseña</label><input id="pn" type="password" autocomplete="new-password" minlength="10" required>
+    <label for="pn2">Repite la nueva contraseña</label><input id="pn2" type="password" autocomplete="new-password" minlength="10" required>
+    <div class="top" style="margin-top:14px"><button type="button" class="sec" id="pwCancel">Cancelar</button><button type="submit" id="pwBtn">Guardar contraseña</button></div>
+    <div class="msg" id="pwMsg"></div>
   </form>
 
   <!-- PANEL -->
@@ -137,16 +148,26 @@ function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&
 function setDirty(v){dirty=v;$("bar").classList.toggle("hide",!v)}
 window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
 
-function showPanel(){$("login").classList.add("hide");$("panel").classList.remove("hide");$("sessBtns").classList.remove("hide");
+function showPw(forced){$("login").classList.add("hide");$("panel").classList.add("hide");$("pwForm").classList.remove("hide");$("sessBtns").classList.remove("hide");
+  $("pwCancel").classList.toggle("hide",!!forced);$("pwSub").classList.toggle("hide",!forced);$("pwMsg").textContent="";setTimeout(function(){$("pc").focus()},50)}
+function showPanel(){$("pwForm").classList.add("hide");$("login").classList.add("hide");$("panel").classList.remove("hide");$("sessBtns").classList.remove("hide");
   api("items").then(function(d){D=d;D.groups=D.groups||[];render()}).catch(function(e){alertMsg(e.message)})}
 function alertMsg(t){$("count").textContent=t}
 
-api("me").then(function(r){if(r.admin)showPanel();else if(!r.configured){$("lmsg").className="msg err";$("lmsg").textContent="El panel todavía no está configurado en Cloudflare (falta la contraseña o el almacenamiento)."}}).catch(function(){});
+api("me").then(function(r){if(r.admin){r.mustChange?showPw(true):showPanel()}else if(!r.configured){$("lmsg").className="msg err";$("lmsg").textContent="El panel todavía no está configurado en Cloudflare (falta la contraseña o el almacenamiento)."}}).catch(function(){});
 
 $("login").addEventListener("submit",function(e){e.preventDefault();$("lbtn").disabled=true;$("lmsg").textContent="";
   api("login",{method:"POST",headers:H,body:JSON.stringify({email:$("em").value,password:$("pw").value})})
-   .then(function(){$("pw").value="";showPanel()}).catch(function(err){$("lmsg").className="msg err";$("lmsg").textContent=err.message})
+   .then(function(r){var pw=$("pw").value;$("pw").value="";if(r.mustChange){showPw(true);$("pc").value=pw}else showPanel()}).catch(function(err){$("lmsg").className="msg err";$("lmsg").textContent=err.message})
    .finally(function(){$("lbtn").disabled=false})});
+$("chgBtn").onclick=function(){showPw(false)};
+$("pwCancel").onclick=function(){showPanel()};
+$("pwForm").addEventListener("submit",function(e){e.preventDefault();var m=$("pwMsg");
+  if($("pn").value!==$("pn2").value){m.className="msg err";m.textContent="Las contraseñas nuevas no coinciden.";return}
+  $("pwBtn").disabled=true;
+  api("password",{method:"POST",headers:H,body:JSON.stringify({current:$("pc").value,next:$("pn").value})})
+   .then(function(){$("pc").value=$("pn").value=$("pn2").value="";m.className="msg ok";m.textContent="✅ Contraseña actualizada";setTimeout(showPanel,900)})
+   .catch(function(err){m.className="msg err";m.textContent=err.message}).finally(function(){$("pwBtn").disabled=false})});
 $("logout").onclick=function(){api("logout",{method:"POST",headers:H}).finally(function(){location.reload()})};
 
 function render(){

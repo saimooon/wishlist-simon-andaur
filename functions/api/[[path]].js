@@ -10,13 +10,17 @@
 //
 // Configuración en Cloudflare:
 //   - Binding KV llamado WL (definido en wrangler.toml)
-//   - Secreto ADMIN_PASSWORD (Settings → Variables and Secrets)
-//   - Opcional: ADMIN_EMAIL (por defecto simon.andaurt@gmail.com)
+//   - Contraseña: se guarda como hash PBKDF2 en KV ("auth"). Mientras no exista, se usa una
+//     contraseña temporal (BOOT) que obliga a cambiarla en el primer ingreso.
+//   - Opcional: secreto ADMIN_PASSWORD (si existe, reemplaza todo lo anterior) y ADMIN_EMAIL.
 
 const DEFAULT_EMAIL = "simon.andaurt@gmail.com";
 const SESSION_DAYS = 7;
 const MAX_IMG = 4 * 1024 * 1024;
 const MAX_DATA = 1024 * 1024;
+const ITER = 100000;
+// Contraseña temporal (solo su hash). Se debe cambiar al primer ingreso.
+const BOOT = { salt: "DcNapccVCr/SNxbQ+X6QzQ==", hash: "URQWryvJGJRepNitHTqoZbSs2zWoMUylQzp44YQyZAQ=", mustChange: true };
 
 const json = (obj, status = 200, extra = {}) =>
   new Response(JSON.stringify(obj), {
@@ -38,7 +42,33 @@ async function safeEqual(a, b) {
   for (let i = 0; i < x.length; i++) r |= x.charCodeAt(i) ^ y.charCodeAt(i);
   return r === 0 && x.length === y.length;
 }
-const sessionKey = (env) => env.ADMIN_PASSWORD + ":wl-session";
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function pbkdf2(pw, saltB64) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64(saltB64), iterations: ITER }, key, 256);
+  return b64(bits);
+}
+async function getAuth(env) {
+  if (env.ADMIN_PASSWORD) return { env: true, mustChange: false };
+  return (env.WL && (await env.WL.get("auth", "json"))) || BOOT;
+}
+async function checkPassword(env, pw) {
+  const a = await getAuth(env);
+  if (a.env) return safeEqual(pw, env.ADMIN_PASSWORD);
+  return safeEqual(await pbkdf2(pw, a.salt), a.hash);
+}
+async function sessionKey(env) {
+  if (env.ADMIN_PASSWORD) return env.ADMIN_PASSWORD + ":wl-session";
+  let k = await env.WL.get("skey");
+  if (!k) { k = b64(crypto.getRandomValues(new Uint8Array(32))); await env.WL.put("skey", k); }
+  return k;
+}
+async function makeCookie(env) {
+  const exp = String(Date.now() + SESSION_DAYS * 864e5);
+  const tok = exp + "." + (await hmac(await sessionKey(env), exp));
+  return `wl_s=${tok}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}`;
+}
 
 function getCookie(req, name) {
   const c = req.headers.get("cookie") || "";
@@ -46,12 +76,12 @@ function getCookie(req, name) {
   return m ? m[1] : null;
 }
 async function isAdmin(req, env) {
-  if (!env.ADMIN_PASSWORD) return false;
+  if (!env.WL && !env.ADMIN_PASSWORD) return false;
   const tok = getCookie(req, "wl_s");
   if (!tok) return false;
   const [exp, sig] = tok.split(".");
   if (!exp || !sig || Date.now() > Number(exp)) return false;
-  return safeEqual(sig, await hmac(sessionKey(env), exp));
+  return safeEqual(sig, await hmac(await sessionKey(env), exp));
 }
 function sameOriginWrite(req) {
   // Protección CSRF: exige un header propio en peticiones que modifican datos
@@ -120,22 +150,39 @@ export async function onRequest({ request: req, env, params }) {
   try {
     if (path === "items" && m === "GET") return json(await loadData(req, env));
 
-    if (path === "me" && m === "GET") return json({ admin: await isAdmin(req, env), configured: !!env.ADMIN_PASSWORD && !!env.WL });
+    if (path === "me" && m === "GET") {
+      const admin = await isAdmin(req, env);
+      return json({ admin, configured: !!env.WL, mustChange: admin ? !!(await getAuth(env)).mustChange : undefined });
+    }
 
     if (path === "login" && m === "POST") {
-      if (!env.ADMIN_PASSWORD) return json({ error: "Falta configurar el secreto ADMIN_PASSWORD en Cloudflare." }, 503);
+      if (!env.WL && !env.ADMIN_PASSWORD) return json({ error: "Falta el almacenamiento KV (binding WL)." }, 503);
       const { email, password } = await req.json().catch(() => ({}));
       const okEmail = String(email || "").trim().toLowerCase() === (env.ADMIN_EMAIL || DEFAULT_EMAIL).toLowerCase();
-      const okPass = await safeEqual(String(password || ""), env.ADMIN_PASSWORD);
+      const okPass = await checkPassword(env, String(password || ""));
       if (!okEmail || !okPass) {
         await new Promise((r) => setTimeout(r, 800));
         return json({ error: "Correo o contraseña incorrectos." }, 401);
       }
-      const exp = String(Date.now() + SESSION_DAYS * 864e5);
-      const tok = exp + "." + (await hmac(sessionKey(env), exp));
-      return json({ ok: true }, 200, {
-        "set-cookie": `wl_s=${tok}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}`,
-      });
+      return json({ ok: true, mustChange: !!(await getAuth(env)).mustChange }, 200, { "set-cookie": await makeCookie(env) });
+    }
+
+    if (path === "password" && m === "POST") {
+      if (!env.WL) return json({ error: "Falta el almacenamiento KV (binding WL)." }, 503);
+      if (env.ADMIN_PASSWORD) return json({ error: "La contraseña está definida como secreto en Cloudflare; cámbiala allá." }, 409);
+      if (!sameOriginWrite(req)) return json({ error: "Petición no permitida." }, 403);
+      if (!(await isAdmin(req, env))) return json({ error: "Sesión no válida. Vuelve a iniciar sesión." }, 401);
+      const { current, next } = await req.json().catch(() => ({}));
+      if (!(await checkPassword(env, String(current || "")))) {
+        await new Promise((r) => setTimeout(r, 800));
+        return json({ error: "La contraseña actual no es correcta." }, 401);
+      }
+      const nx = String(next || "");
+      if (nx.length < 10) return json({ error: "La nueva contraseña debe tener al menos 10 caracteres." }, 400);
+      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+      await env.WL.put("auth", JSON.stringify({ salt, hash: await pbkdf2(nx, salt), mustChange: false, changed: new Date().toISOString() }));
+      await env.WL.delete("skey"); // cierra otras sesiones
+      return json({ ok: true }, 200, { "set-cookie": await makeCookie(env) });
     }
 
     if (path === "logout" && m === "POST")
@@ -156,6 +203,7 @@ export async function onRequest({ request: req, env, params }) {
       if (!env.WL) return json({ error: "Falta el almacenamiento KV (binding WL)." }, 503);
       if (!sameOriginWrite(req)) return json({ error: "Petición no permitida." }, 403);
       if (!(await isAdmin(req, env))) return json({ error: "Sesión no válida. Vuelve a iniciar sesión." }, 401);
+      if ((await getAuth(env)).mustChange) return json({ error: "Primero cambia la contraseña temporal." }, 403);
 
       if (path === "items") {
         const raw = await req.text();

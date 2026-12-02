@@ -184,7 +184,31 @@ a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);
 .navbtns.on{opacity:1;transform:none;pointer-events:auto}
 .navbtns button{width:46px;height:46px;border-radius:50%;border:1px solid var(--neon);background:rgba(13,11,22,.85);backdrop-filter:blur(6px);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 0 14px rgba(255,43,214,.45)}
 .navbtns button:active{transform:scale(.92)}
-.roulette{margin-top:22px}
+.roulette{margin:22px auto 6px!important;max-width:720px;text-align:center}
+.roulette button{position:relative;overflow:hidden;animation:sweep 3s linear infinite,pulse 2.4s ease-in-out infinite}
+.roulette button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.roulette button.spinning{animation:sweep .6s linear infinite,shake .25s linear infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 18px rgba(255,43,214,.45)}50%{box-shadow:0 0 34px rgba(255,43,214,.85),0 0 60px rgba(34,230,255,.25)}}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.slot{min-height:30px;margin-top:10px;font-weight:700;font-size:16px;color:var(--gold);text-shadow:0 0 10px rgba(255,201,77,.6)}
+.slot.tick{animation:tick .12s ease-out}
+.slot.won{animation:won .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tick{from{transform:translateY(-6px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes won{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.more{text-align:center;margin:18px auto 6px}
+.more button{font:700 14px Inter,sans-serif;padding:13px 22px;border-radius:14px;border:1px solid var(--cyan);background:rgba(34,230,255,.08);color:var(--cyan);cursor:pointer;transition:transform .15s,background .2s}
+.more button:hover{background:rgba(34,230,255,.16);transform:translateY(-2px)}
+.more button span{color:var(--mut);font-weight:500}
+.more small{display:block;margin-top:8px;color:var(--mut);font-size:12px}
+.card.noanim{transition:none}
+@media (hover:hover){.card.in:hover{transform:translateY(-4px);border-color:rgba(255,43,214,.55);box-shadow:0 14px 34px rgba(255,43,214,.18)}
+ .card .thumb{transition:transform .35s}.card.in:hover .thumb{transform:scale(1.06) rotate(-2deg)}}
+.cd b{display:inline-block}.cd b.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
+h1{background-size:200% 100%}
+.share a.wame{border-color:var(--gold);color:var(--gold)}
+footer a.wame.foot{display:block;margin:10px auto 6px;color:#25d366;text-decoration:none;font-weight:600}
 .share{display:flex;justify-content:center;gap:10px;margin:14px 0 2px}
 .share button,.share a{font:600 13px Inter,sans-serif;padding:9px 14px;border-radius:12px;border:1px solid var(--cyan);background:transparent;color:var(--cyan);cursor:pointer;text-decoration:none}
 .share a{border-color:#25d366;color:#25d366}
@@ -194,6 +218,7 @@ a.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);
 .search input{width:100%;background:#0d0b16;border:1px solid var(--line);border-radius:14px;color:var(--tx);padding:13px 90px 13px 14px;font:500 15px Inter,sans-serif;-webkit-appearance:none;appearance:none}
 .search input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,230,255,.18)}
 .search span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mut);pointer-events:none}
+@media (max-width:699px){#floaty{width:52px;height:52px}}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
 footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -218,11 +243,11 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
     <h1 class="glitch" data-t="Simón Andaur">Simón Andaur</h1>
     <p class="sub">Algunas ideas por si quieres regalarme algo esta Navidad. Lo que elijas, con cariño, se agradece de verdad 🎄</p>
   </header>
-  <div class="share"><button id="shareBtn">📤 Compartir lista</button><a id="waBtn" href="https://wa.me/?text=Wishlist%202026%20de%20Sim%C3%B3n%20%F0%9F%8E%84%20https%3A%2F%2Fwishlist-simon-andaur.pages.dev" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="share"><a class="wame" href="https://wa.me/56935743805?text=Hola%20Sim%C3%B3n%2C%20vi%20tu%20wishlist%20%F0%9F%8E%84" target="_blank" rel="noopener">💬 Escríbeme</a><button id="shareBtn">📤 Compartir lista</button><a id="waBtn" href="https://wa.me/?text=Wishlist%202026%20de%20Sim%C3%B3n%20%F0%9F%8E%84%20https%3A%2F%2Fwishlist-simon-andaur.pages.dev" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
   <div class="cd" id="cd"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
   <div class="cdl" id="cdl">para Navidad 🎄</div>
 
-  <div class="roulette"><button id="spin">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot"></div></div>
+  <div class="roulette"><button id="spin" class="spinBtn" data-slot="slot">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot" class="slot" aria-live="polite"></div></div>
 
   <div class="search"><input id="search" type="search" placeholder="🔎 Buscar ideas (ej: café, Xbox, bici…)" aria-label="Buscar ideas" autocomplete="off"><span id="rescount"></span></div>
   <div class="viewbar">
@@ -234,11 +259,13 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
   <div id="list"></div>
 
 
+  <div class="roulette"><button class="spinBtn" data-slot="slot2">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot2" class="slot" aria-live="polite"></div></div>
+
   <div class="sec">Lo más deseado 🔥</div>
   <div class="car-wrap"><div class="car" id="car"></div></div>
   <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
 
-  <footer><b>¡Gracias por pasar! 🎄</b>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 02-12-2026 09:50 (hora de Chile) · 88 ideas</small> <a href="admin.html" class="adm">Admin</a></footer>
+  <footer><b>¡Gracias por pasar! 🎄</b><a class="wame foot" href="https://wa.me/56935743805?text=Hola%20Sim%C3%B3n%2C%20vi%20tu%20wishlist%20%F0%9F%8E%84" target="_blank" rel="noopener">💬 ¿Me vas a regalar algo o tienes dudas? Escríbeme por WhatsApp</a>Los enlaces son solo sugerencias. Los de “Buscar” abren Mercado Libre Chile; ahí revisa precio y disponibilidad.<br><small class="upd">Última actualización: 02-12-2026 09:50 (hora de Chile) · 88 ideas</small> <a href="admin.html" class="adm">Admin</a></footer>
 </div>
 
 <div class="navbtns" id="navbtns"><button id="goTop" aria-label="Volver arriba">↑</button><button id="goBottom" aria-label="Ir al final">↓</button></div>
@@ -311,17 +338,24 @@ var QUERY="";
 function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function matchQ(it){if(!QUERY)return true;var h=norm(it.t+" "+it.d+" "+it.tag+" "+(it.joke||"")+" "+(it.cat||""));return QUERY.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
 function inRange(it){if(!matchQ(it))return false;if(RANGE=="all")return true;var p=RANGE.split("-").map(Number);return it.pr>p[0]&&it.pr<=p[1]}
-function render(){
-  var h="";
-  if(SORT=="cat"){groups.forEach(function(g){var its=g.items.filter(inRange);if(its.length)h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+its.map(card).join("")+'</div></div>'})}
+var PAGE=50,LIMIT=PAGE;
+function render(keep){
+  if(!keep)LIMIT=PAGE;
+  var h="",shown=0,total=0,prev=keep||0;
+  function take(list){var out=[];for(var i=0;i<list.length;i++){total++;if(shown<LIMIT){out.push(list[i]);shown++}}return out}
+  if(SORT=="cat"){groups.forEach(function(g){var its=take(g.items.filter(inRange));if(its.length)h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+its.map(card).join("")+'</div></div>'})}
   else{var arr=all.filter(inRange),title;
     if(SORT=="recent"){arr.sort(function(a,b){return b.add-a.add});title="Agregados recientemente 🆕"}
     else if(SORT=="cheap"){arr.sort(function(a,b){return (a.pr-b.pr)||(b.add-a.add)});title="De más económico a más caro 💸"}
     else{arr.sort(function(a,b){return (b.need-a.need)||(b.add-a.add)});title="Más populares y en tendencia 🔥"}
-    if(arr.length)h='<div class="grp"><div class="sec">'+title+'</div><div class="gitems">'+arr.map(card).join("")+'</div></div>'}
+    var vis=take(arr);if(vis.length)h='<div class="grp"><div class="sec">'+title+'</div><div class="gitems">'+vis.map(card).join("")+'</div></div>'}
   if(!h)h='<p class="empty">'+(QUERY?'No encontré ideas para "'+QUERY.replace(/[<>&"]/g,'')+'".':'No hay ideas en este rango de precio.')+'</p>';
-  var nres=document.querySelectorAll?(h.match(/class="card"/g)||[]).length:0;document.getElementById("rescount").textContent=(QUERY||RANGE!="all")?nres+" resultado"+(nres==1?"":"s"):"";
-  document.getElementById("list").innerHTML=h;observe();
+  if(total>shown)h+='<div class="more"><button id="moreBtn">Cargar más ideas <span>('+(total-shown)+' más)</span></button><small>Mostrando '+shown+' de '+total+'</small></div>';
+  document.getElementById("rescount").textContent=(QUERY||RANGE!="all")?total+" resultado"+(total==1?"":"s"):"";
+  var L=document.getElementById("list");L.innerHTML=h;
+  if(prev){var cs=L.querySelectorAll(".card");for(var i=0;i<prev&&i<cs.length;i++)cs[i].classList.add("in","noanim")}
+  observe();
+  var mb=document.getElementById("moreBtn");if(mb)mb.onclick=function(){var p=shown;LIMIT+=PAGE;render(p)};
   ["recent","popular","cheap","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
 }
 var sT;document.getElementById("search").addEventListener("input",function(){var v=this.value;clearTimeout(sT);sT=setTimeout(function(){QUERY=norm(v.trim());render()},150)});
@@ -374,7 +408,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&!re
 
 /* bola flotante: aparece solo cuando la foto de perfil no se ve */
 var fl=document.getElementById("floaty"),hero=document.getElementById("heroAv"),bub=document.getElementById("bubble");
-var lastY=scrollY,scrollV=0,cur={x:-80,y:120},heroVisible=true,drag=null,manual=null,lastFX=0,lastFY=0;
+var peek=false,lastY=scrollY,scrollV=0,cur={x:-80,y:120},heroVisible=true,drag=null,manual=null,lastFX=0,lastFY=0;
 if("IntersectionObserver" in window)new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;if(heroVisible){manual=null}},{threshold:0}).observe(hero);
 function emitTrail(x,y,speed,now){
   if(speed>.4){ribbon.push({x:x,y:y,t:now});if(ribbon.length>24)ribbon.shift()}
@@ -390,13 +424,14 @@ function moveFloaty(now){
   var on=!heroVisible;
   if(fl._on!==on){fl.classList.toggle("on",on);fl._on=on;if(!on){ribbon.length=0}}
   if(!on){return}
-  var size=64,tx,ty;
+  var size=fl.offsetWidth||64,tx,ty;
   if(drag){tx=drag.x;ty=drag.y}
   else if(manual){tx=manual.x;ty=manual.y}
   else{
-    if(listL==null||(now|0)%30===0){var L=document.getElementById("list").getBoundingClientRect().left;listL=Math.max(6,L+14+(76-size)/2)}
-    // se mueve sola, suave: deriva lenta por la columna izquierda
-    var s=now/1000;tx=listL+Math.sin(s*.7)*6;ty=H*.16+(Math.sin(s*.35)*.5+.5)*(H*.62-size)}
+    if(listL==null){var r=document.getElementById("list").getBoundingClientRect();
+      if(r.left>=size+48){listL=r.left-size-26;peek=false}else{listL=-size*.42;peek=true}}
+    // se mueve sola, suave. En computador va por el margen (no tapa fotos); en celular se asoma por el borde
+    var s=now/1000;tx=listL+(peek?0:Math.sin(s*.7)*8);ty=H*.16+(Math.sin(s*.35)*.5+.5)*(H*.62-size)}
   var k=drag?.45:.06;cur.x+=(tx-cur.x)*k;cur.y+=(ty-cur.y)*k;
   var tilt=drag?0:Math.max(-18,Math.min(18,scrollV*1.2));
   fl.style.transform="translate3d("+cur.x.toFixed(1)+"px,"+cur.y.toFixed(1)+"px,0) rotate("+tilt.toFixed(1)+"deg)";
@@ -405,7 +440,7 @@ function moveFloaty(now){
 fl.addEventListener("pointerdown",function(e){e.preventDefault();fl.setPointerCapture(e.pointerId);
   drag={x:cur.x,y:cur.y,ox:e.clientX-cur.x,oy:e.clientY-cur.y,sx:e.clientX,sy:e.clientY,moved:false}});
 fl.addEventListener("pointermove",function(e){if(!drag)return;
-  drag.x=Math.max(0,Math.min(W-64,e.clientX-drag.ox));drag.y=Math.max(0,Math.min(H-64,e.clientY-drag.oy));
+  var z=fl.offsetWidth;drag.x=Math.max(-z*.4,Math.min(W-z*.6,e.clientX-drag.ox));drag.y=Math.max(0,Math.min(H-z,e.clientY-drag.oy));
   if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)drag.moved=true});
 function endDrag(){if(!drag)return;var d=drag;drag=null;
   if(d.moved){manual={x:d.x,y:d.y}}else{hohoho(fl)}}
@@ -425,10 +460,11 @@ function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="nee
 document.getElementById("tick").textContent=["🎄 WISHLIST 2026 · SIMÓN ANDAUR","🎁 Cualquier detalle se agradece","🔗 Los enlaces son solo sugerencias de referencia","☕ Un buen café nunca falla","🎲 ¿Indeciso? Al final hay un botón de ideas","🙌 Gracias por darte el tiempo de mirar"].join("   ✦   ");
 
 /* countdown */
+function setCD(id,v){var e=document.getElementById(id),t=String(v);if(e.textContent!==t){e.textContent=t;e.classList.remove("flip");void e.offsetWidth;e.classList.add("flip")}}
 function tickCD(){var t=new Date("2026-12-25T00:00:00-03:00")-new Date();var l=document.getElementById("cdl");
  if(t<=0){["cdD","cdH","cdM","cdS"].forEach(function(i){document.getElementById(i).textContent="0"});l.textContent="¡Llegó la Navidad! Igual se aceptan regalos atrasados 😅";return}
- document.getElementById("cdD").textContent=Math.floor(t/864e5);document.getElementById("cdH").textContent=Math.floor(t/36e5)%24;
- document.getElementById("cdM").textContent=Math.floor(t/6e4)%60;document.getElementById("cdS").textContent=Math.floor(t/1e3)%60}
+ setCD("cdD",Math.floor(t/864e5));setCD("cdH",Math.floor(t/36e5)%24);
+ setCD("cdM",Math.floor(t/6e4)%60);setCD("cdS",Math.floor(t/1e3)%60)}
 tickCD();setInterval(tickCD,1000);
 
 /* carrusel infinito */
@@ -452,15 +488,18 @@ var auto=setInterval(function(){if(!paused)go(1)},3200),paused=false,ht;
 function hold(){paused=true;clearTimeout(ht);ht=setTimeout(function(){paused=false},6000)}
 car.addEventListener("touchstart",hold,{passive:true});car.addEventListener("mousedown",hold);
 car.addEventListener("click",function(e){var s=e.target.closest(".slide");if(s)scrollToCard(s.getAttribute("data-go"))});
-function scrollToCard(id){var c=document.querySelector('[data-card="'+id+'"]');if(!c)return;c.classList.add("in");
+function scrollToCard(id){var c=document.querySelector('[data-card="'+id+'"]');if(!c){LIMIT=1e9;render(document.querySelectorAll(".card").length);c=document.querySelector('[data-card="'+id+'"]')}if(!c)return;c.classList.add("in");
  c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("pick");void c.offsetWidth;c.classList.add("pick")}
 
-/* ruleta */
-var spinning=false;document.getElementById("spin").onclick=function(){if(spinning)return;spinning=true;
- var slot=document.getElementById("slot"),n=0,total=22+Math.floor(Math.random()*8),pick;
- (function roll(){pick=all[Math.floor(Math.random()*all.length)];slot.textContent=(pick.ic||"🎁")+" "+pick.t;n++;
-  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎁 Idea: "+pick.t;spinning=false;
-   var r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top,140);setTimeout(function(){scrollToCard(pick.id)},900)}})()};
+/* ruleta (arriba y abajo) */
+var spinning=false;
+function spin(btn,slot){if(spinning)return;spinning=true;btn.classList.add("spinning");
+ var n=0,total=22+Math.floor(Math.random()*8),pick;slot.classList.remove("won");
+ (function roll(){pick=all[Math.floor(Math.random()*all.length)];slot.textContent=(pick.ic||"🎁")+" "+pick.t;slot.classList.remove("tick");void slot.offsetWidth;slot.classList.add("tick");n++;
+  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎁 Idea: "+pick.t;slot.classList.add("won");spinning=false;btn.classList.remove("spinning");
+   var r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top,120);setTimeout(function(){scrollToCard(pick.id)},900)}})()}
+document.querySelectorAll(".spinBtn").forEach(function(b){b.onclick=function(){spin(b,document.getElementById(b.getAttribute("data-slot")))}});
+
 
 /* navegación */
 document.getElementById("goTop").onclick=function(){scrollTo({top:0,behavior:"smooth"})};

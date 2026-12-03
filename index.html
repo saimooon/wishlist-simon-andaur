@@ -25,6 +25,7 @@ body::before{content:"";position:fixed;inset:0;background:
  radial-gradient(60% 50% at 50% 110%,rgba(255,59,78,.15),transparent 70%);pointer-events:none;z-index:0}
 body::after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none;z-index:1}
 #snow{position:fixed;inset:0;z-index:2;pointer-events:none}
+#trailc{position:fixed;inset:0;z-index:34;pointer-events:none}
 .wrap{position:relative;z-index:3;max-width:1100px;margin:0 auto;padding:0 16px 80px}
 
 /* luces */
@@ -240,7 +241,7 @@ body.hassel .dock{bottom:84px}
 .navbtns{position:static!important;right:auto;bottom:auto}
 .wafab{width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(37,211,102,.4);transition:transform .2s}
 .wafab:hover{transform:scale(1.08)}
-@media (max-width:699px){.dock{right:4px;bottom:10px;gap:8px}.wafab{width:44px;height:44px}.navbtns button{width:36px!important;height:36px!important;font-size:16px!important;opacity:.85}#goBottom{display:none}.wrap{padding-bottom:110px}body.hassel .dock{bottom:76px}}
+@media (max-width:699px){.dock{right:4px;bottom:10px;gap:8px}.wafab{width:44px;height:44px}.navbtns button{width:36px!important;height:36px!important;font-size:16px!important;opacity:.85}.wrap{padding-bottom:110px}body.hassel .dock{bottom:76px}}
 /* ruleta de elegidos */
 .wheelm{position:fixed;inset:0;z-index:60;background:rgba(4,3,8,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
 .wheelm.on{display:flex;animation:fadein .25s ease}
@@ -251,7 +252,9 @@ body.hassel .dock{bottom:84px}
 .wtitle{font-family:Orbitron,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--cyan);margin:4px 0 12px}
 .wwrap{position:relative;width:min(340px,82vw);aspect-ratio:1;margin:0 auto}
 .wwrap canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #1d1638,0 0 0 8px var(--neon),0 0 40px rgba(255,43,214,.45);will-change:transform}
-.whub{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 0 18px rgba(255,255,255,.4)}
+.whubw{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);pointer-events:none}
+.what{position:absolute;width:110%;left:2%;top:-58%;transform:rotate(8deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.whub{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 0 18px rgba(255,255,255,.4)}
 .wptr{position:absolute;left:50%;top:-14px;z-index:2;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--gold);transform:translateX(-50%);transform-origin:50% 0;filter:drop-shadow(0 0 6px rgba(255,201,77,.8))}
 .wptr.tk{animation:ptr .12s ease-out}
 @keyframes ptr{0%{transform:translateX(-50%) rotate(-18deg)}100%{transform:translateX(-50%) rotate(0)}}
@@ -270,6 +273,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 </head>
 <body>
 <canvas id="snow"></canvas>
+<canvas id="trailc"></canvas>
 <canvas id="fx"></canvas>
 <div id="bubble"></div>
 
@@ -317,7 +321,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 <div class="wheelm" id="wheelm" role="dialog" aria-modal="true" aria-label="Ruleta de regalos elegidos"><div class="wbox">
   <button class="wclose" id="wclose" aria-label="Cerrar">✕</button>
   <div class="wtitle">🎡 Ruleta de tus elegidos</div>
-  <div class="wwrap"><div class="wptr" id="wptr"></div><canvas id="wheel" width="680" height="680"></canvas><img class="whub" id="whub" alt=""></div>
+  <div class="wwrap"><div class="wptr" id="wptr"></div><canvas id="wheel" width="680" height="680"></canvas><div class="whubw"><img class="whub" id="whub" alt=""><svg class="what" viewBox="0 0 200 150" aria-hidden="true"><use href="#santahat"/></svg></div></div>
   <div class="wres" id="wres">Toca girar y deja que la suerte elija 🎁</div>
   <div class="wbtns"><button id="wspin">Girar</button><button id="wgo" class="ghost hide">Ver idea</button></div>
 </div></div>
@@ -427,8 +431,8 @@ function observe(){
 
 /* nieve neón (optimizada: sin shadowBlur, sprites pre-dibujados) */
 var MOBILE=innerWidth<700,sc=document.getElementById("snow"),sx=sc.getContext("2d"),flakes=[],W,H,dpr=Math.min(devicePixelRatio||1,MOBILE?1.5:2);
-var fc=document.getElementById("fx"),fx=fc.getContext("2d");
-function size(){W=innerWidth;H=innerHeight;[sc,fc].forEach(function(c){c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px"});sx.setTransform(dpr,0,0,dpr,0,0);fx.setTransform(dpr,0,0,dpr,0,0);listL=null}
+var fc=document.getElementById("fx"),fx=fc.getContext("2d"),tc=document.getElementById("trailc"),tx2=tc.getContext("2d");
+function size(){W=innerWidth;H=innerHeight;[sc,fc,tc].forEach(function(c){c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px"});sx.setTransform(dpr,0,0,dpr,0,0);fx.setTransform(dpr,0,0,dpr,0,0);tx2.setTransform(dpr,0,0,dpr,0,0);listL=null}
 var listL=null;size();addEventListener("resize",size);
 function glowSprite(color,r){var c=document.createElement("canvas"),s=r*6;c.width=c.height=s;var g=c.getContext("2d"),gr=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
   gr.addColorStop(0,"#fff");gr.addColorStop(.18,color);gr.addColorStop(.45,color.replace(")",",.35)").replace("rgb","rgba"));gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,s,s);return c}
@@ -446,12 +450,13 @@ function loop(t){
   sx.clearRect(0,0,W,H);
   for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.4+scrollV*.02;
     var d=f.r*6;sx.drawImage(SPR[f.k],f.x-d/2,f.y-d/2,d,d);if(f.y>H+10)flakes[i]=newFlake(false)}
-  fx.clearRect(0,0,W,H);
-  // rastro de neón (sin sombras: líneas gruesas translúcidas)
-  if(ribbon.length>2){fx.lineCap="round";for(var j=1;j<ribbon.length;j++){var q=j/ribbon.length;fx.globalAlpha=q*.45;fx.strokeStyle=j%2?"#ff2bd6":"#22e6ff";fx.lineWidth=3+q*10;
-    fx.beginPath();fx.moveTo(ribbon[j-1].x,ribbon[j-1].y);fx.lineTo(ribbon[j].x,ribbon[j].y);fx.stroke()}}
+  fx.clearRect(0,0,W,H);tx2.clearRect(0,0,W,H);
+  // rastro de neón detrás de la bola (canvas propio bajo la foto)
+  if(ribbon.length>2){tx2.lineCap="round";for(var j=1;j<ribbon.length;j++){var q=j/ribbon.length;tx2.globalAlpha=q*.45;tx2.strokeStyle=j%2?"#ff2bd6":"#22e6ff";tx2.lineWidth=3+q*10;
+    tx2.beginPath();tx2.moveTo(ribbon[j-1].x,ribbon[j-1].y);tx2.lineTo(ribbon[j].x,ribbon[j].y);tx2.stroke()}}
   for(var k=trail.length-1;k>=0;k--){var p=trail[k];p.x+=p.vx;p.y+=p.vy;p.vy+=.01;p.life-=p.d;if(p.life<=0){trail.splice(k,1);continue}
-    fx.globalAlpha=p.life*.85;var z=p.s*(.5+p.life*.5);fx.drawImage(p.img,p.x-z/2,p.y-z/2,z,z)}
+    tx2.globalAlpha=p.life*.85;var z=p.s*(.5+p.life*.5);tx2.drawImage(p.img,p.x-z/2,p.y-z/2,z,z)}
+  tx2.globalAlpha=1;
   for(var n=parts.length-1;n>=0;n--){var b=parts[n];b.x+=b.vx;b.y+=b.vy;b.vy+=.25;b.vx*=.98;b.life-=.015;b.rot+=.2;if(b.life<=0){parts.splice(n,1);continue}
     fx.globalAlpha=b.life;fx.fillStyle=b.c;fx.save();fx.translate(b.x,b.y);fx.rotate(b.rot);fx.fillRect(-b.r,-b.r/2,b.r*2,b.r);fx.restore()}
   fx.globalAlpha=1;
@@ -496,8 +501,12 @@ fl.addEventListener("pointerdown",function(e){e.preventDefault();fl.setPointerCa
 fl.addEventListener("pointermove",function(e){if(!drag)return;
   var z=fl.offsetWidth;drag.x=Math.max(-z*.4,Math.min(W-z*.6,e.clientX-drag.ox));drag.y=Math.max(0,Math.min(H-z,e.clientY-drag.oy));
   if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)drag.moved=true});
+function edgeX(side){var z=fl.offsetWidth||64,r=document.getElementById("list").getBoundingClientRect();
+  if(side<0)return r.left>=z+48?r.left-z-26:-z*.42;
+  return (W-r.right)>=z+48?r.right+26:W-z*.58}
 function endDrag(){if(!drag)return;var d=drag;drag=null;
-  if(d.moved){manual={x:d.x,y:d.y}}else{hohoho(fl)}}
+  if(d.moved){var z=fl.offsetWidth||64,side=(d.x+z/2)<W/2?-1:1;
+    manual={x:edgeX(side),y:Math.max(70,Math.min(H-z-(side>0?190:30),d.y))}}else{hohoho(fl)}}
 fl.addEventListener("pointerup",endDrag);fl.addEventListener("pointercancel",endDrag);
 fl.addEventListener("dblclick",function(){manual=null});
 var HOS=["¡Feliz Navidad! 🎄","Gracias por pasar 🙌","Cualquier detalle se agradece 🎁","¿No sabes qué elegir? Al final hay un botón de ideas","Los enlaces son solo de referencia 🔗","Un café de especialidad nunca falla ☕","Que tengas unas lindas fiestas ✨","Lo que elijas, con cariño, vale doble 💝","Gracias por acordarte de mí 🖤","Nos vemos en las fiestas 🥂"],order=[],hi=0,bt;

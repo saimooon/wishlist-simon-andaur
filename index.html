@@ -300,6 +300,54 @@ html[data-theme="light"] .disc{background:rgba(10,143,176,.06)}
 html[data-theme="light"] .ticker{background:linear-gradient(90deg,rgba(212,17,159,.08),rgba(10,143,176,.08))}
 html[data-theme="light"] .avatar .ring::after{background:var(--bg)}
 html[data-theme="light"] footer b{color:#1d1630}
+
+/* ===== Tornamesa DJ ===== */
+.dj{--xa:1;--xb:0;--lv:0;position:relative;margin:18px auto 4px;max-width:920px;border-radius:22px;padding:14px;background:linear-gradient(160deg,#18122e,#0a0812);border:1px solid var(--line);box-shadow:0 0 0 1px rgba(255,43,214,.15),0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.dj::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 0%,rgba(255,43,214,.18),transparent 60%),radial-gradient(60% 80% at 85% 100%,rgba(34,230,255,.14),transparent 60%);pointer-events:none;opacity:.7;transition:opacity .2s}
+.dj.beat::before{animation:djbeat .35s ease-out}
+@keyframes djbeat{0%{opacity:1}100%{opacity:.7}}
+.dj.boom{animation:djboom .5s ease-out}
+@keyframes djboom{0%{box-shadow:0 0 0 2px var(--neon),0 0 60px rgba(255,43,214,.7)}100%{box-shadow:0 0 0 1px rgba(255,43,214,.15),0 20px 50px rgba(0,0,0,.5)}}
+.djhead{position:relative;display:flex;justify-content:space-between;align-items:center;font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.08em;color:var(--cyan);margin-bottom:10px}
+.djhead b{color:#fff}
+.djmini{font:600 11px Inter,sans-serif;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:99px;padding:5px 10px;cursor:pointer}
+.dj.min .djbody,.dj.min .djnote{display:none}
+.djbody{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;align-items:center}
+.deck{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+#deckA{opacity:calc(.45 + var(--xa)*.55)}#deckB{opacity:calc(.45 + var(--xb)*.55)}
+.platter{position:relative;width:min(170px,30vw);aspect-ratio:1;border-radius:50%;background:#0b0912;box-shadow:inset 0 0 0 6px #1d1638,0 10px 24px rgba(0,0,0,.5)}
+.vinyl{position:absolute;inset:8%;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#111 0 2px,#1b1b22 2px 4px),#111;box-shadow:0 0 0 2px #000;cursor:grab;touch-action:none;will-change:transform}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.12) 60deg,transparent 80deg 220deg,rgba(255,255,255,.08) 240deg,transparent 260deg)}
+.lbl{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;font-size:clamp(16px,4vw,28px);background:radial-gradient(circle,#fff 0 6%,var(--neon) 7% 100%)}
+#deckB .lbl{background:radial-gradient(circle,#fff 0 6%,var(--cyan) 7% 100%)}
+.dj.on .vinyl{animation:spin 1.8s linear infinite}
+.deck.scr .vinyl{animation-duration:.35s!important;animation-direction:reverse!important}
+.arm{position:absolute;top:2%;right:-4%;width:8%;height:62%;transform-origin:50% 6%;transform:rotate(-28deg);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.arm::before{content:"";position:absolute;left:35%;top:0;width:30%;height:100%;background:linear-gradient(#ddd,#888);border-radius:4px}
+.arm::after{content:"";position:absolute;left:0;bottom:-4%;width:100%;height:14%;background:var(--gold);border-radius:3px}
+.dj.on .arm{transform:rotate(6deg)}
+.dinfo{text-align:center;line-height:1.2}.dinfo small{font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:.2em;color:var(--mut)}.dinfo b{display:block;font-size:14px}.dinfo span{font-size:11px;color:var(--gold)}
+.vu{width:70%;height:6px;border-radius:99px;background:#1d1638;overflow:hidden}
+.vu i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--lv));background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:transform .06s linear}
+.mixer{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+#djViz{width:100%;height:70px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.djmeta{display:flex;justify-content:space-between;width:100%;font-size:11px;color:var(--mut);gap:8px}
+.djmeta b{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:14px}
+#djBar{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.djplay{font:800 14px Orbitron,sans-serif;letter-spacing:.05em;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--red),var(--neon),var(--cyan));background-size:200% 100%;animation:sweep 3s linear infinite;box-shadow:0 0 20px rgba(255,43,214,.45)}
+.xf{display:flex;align-items:center;gap:8px;width:100%;font-family:Orbitron,sans-serif;font-size:11px;color:var(--mut)}
+.xf input{flex:1;accent-color:var(--neon);height:28px}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.pads button{font:700 11px Inter,sans-serif;padding:9px 2px;border-radius:10px;border:1px solid var(--line);background:#120e22;color:#fff;cursor:pointer;transition:transform .1s,background .2s,box-shadow .2s}
+.pads button:active,.pads button.hit{transform:scale(.92);background:var(--neon)}
+.pads button.act{background:rgba(34,230,255,.18);border-color:var(--cyan);box-shadow:0 0 12px rgba(34,230,255,.4)}
+.djauto{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.djnote{position:relative;margin:10px 0 0;font-size:11px;color:var(--mut);text-align:center}
+@media (max-width:699px){.djbody{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "m m"}#deckA{grid-area:a}#deckB{grid-area:b}.mixer{grid-area:m}.platter{width:min(150px,38vw)}}
+html[data-theme="light"] .dj{background:#fff}
+html[data-theme="light"] .djhead b{color:var(--tx)}
+html[data-theme="light"] .pads button{background:#f3eff9;color:var(--tx)}
+@media (prefers-reduced-motion:reduce){.dj.on .vinyl{animation:none}}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
 footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -316,6 +364,24 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 <div class="ticker"><span id="tick"></span></div>
 
 <div class="wrap">
+  <section class="dj" id="dj" aria-label="Tornamesa DJ navideña">
+    <div class="djhead"><span>🎧 DJ Simón · <b>Mix navideño en vivo</b></span><button id="djHide" class="djmini">Ocultar</button></div>
+    <div class="djbody">
+      <div class="deck" id="deckA"><div class="platter"><div class="vinyl"><div class="lbl">🎄</div></div><div class="arm"></div></div>
+        <div class="dinfo"><small>DECK A</small><b>Jingle Bells</b><span>Simón Remix</span></div><div class="vu"><i></i></div></div>
+      <div class="mixer">
+        <canvas id="djViz" aria-hidden="true"></canvas>
+        <div class="djmeta"><span class="bpm"><b>124</b> BPM</span><span id="djBar">Listo para mezclar</span></div>
+        <button id="djPlay" class="djplay">▶ Mezclar en vivo</button>
+        <div class="xf"><span>A</span><input type="range" id="xf" min="0" max="100" value="0" aria-label="Crossfader"><span>B</span></div>
+        <div class="pads"><button data-fx="drop">🔥 Drop</button><button data-fx="filter">🌊 Filtro</button><button data-fx="echo">🔁 Eco</button><button data-fx="bells">🔔 Campanas</button></div>
+        <label class="djauto"><input type="checkbox" id="djAuto" checked> Mezcla automática</label>
+      </div>
+      <div class="deck" id="deckB"><div class="platter"><div class="vinyl"><div class="lbl">🔔</div></div><div class="arm"></div></div>
+        <div class="dinfo"><small>DECK B</small><b>Deck the Halls</b><span>Neón Edit</span></div><div class="vu"><i></i></div></div>
+    </div>
+    <p class="djnote">Música generada en vivo en tu navegador: versiones electrónicas de villancicos clásicos de dominio público. Arrastra un vinilo para hacer scratch 🎛️</p>
+  </section>
   <header class="hero">
     <div class="avatar" id="heroAv">
       <div class="ring"></div>
@@ -694,12 +760,13 @@ if(reduce){loop()}else{requestAnimationFrame(loop);setTimeout(function(){var r=h
 if(D.photo){document.querySelectorAll('img[src^="simon.jpg"]').forEach(function(i){i.src=D.photo})}
 if(D.updated){try{var dt=new Date(D.updated),f=new Intl.DateTimeFormat("es-CL",{timeZone:"America/Santiago",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(dt),o={};f.forEach(function(p){o[p.type]=p.value});
   document.querySelector(".upd").textContent="Última actualización: "+o.day+"-"+o.month+"-"+o.year+" "+o.hour+":"+o.minute+" (hora de Chile) · "+all.length+" ideas"}catch(e){}}
-window.setSort=setSort;
+window.setSort=setSort;window.wlBurst=burst;
 
 }
 fetch("/api/items",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})
  .catch(function(){return fetch("seed.json",{cache:"no-store"}).then(function(r){return r.json()})})
  .then(boot).catch(function(e){console.error(e);document.getElementById("list").innerHTML='<p class="empty">No se pudo cargar la lista. Recarga la página.</p>'});
 </script>
+<script src="dj.js?v=1" defer></script>
 </body>
 </html>

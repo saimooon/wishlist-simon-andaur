@@ -20,7 +20,8 @@ const MAX_IMG = 4 * 1024 * 1024;
 const MAX_DATA = 1024 * 1024;
 const ITER = 100000;
 // Contraseña temporal (solo su hash). Se debe cambiar al primer ingreso.
-const BOOT = { salt: "DcNapccVCr/SNxbQ+X6QzQ==", hash: "URQWryvJGJRepNitHTqoZbSs2zWoMUylQzp44YQyZAQ=", mustChange: true };
+// Para restablecer el acceso: cambiar la contraseña temporal y subir "version". Ignora la contraseña guardada anterior.
+const BOOT = { salt: "/yKLCzWFlApQd3eCbB+dpw==", hash: "fxwmV6Cdug/ABH6Uf4jo0EXENuB/6X+BiS9X1Zj0Dtw=", mustChange: true, version: 2 };
 
 const json = (obj, status = 200, extra = {}) =>
   new Response(JSON.stringify(obj), {
@@ -51,7 +52,8 @@ async function pbkdf2(pw, saltB64) {
 }
 async function getAuth(env) {
   if (env.ADMIN_PASSWORD) return { env: true, mustChange: false };
-  return (env.WL && (await env.WL.get("auth", "json"))) || BOOT;
+  const a = env.WL && (await env.WL.get("auth", "json"));
+  return a && (a.version || 1) >= BOOT.version ? a : BOOT;
 }
 async function checkPassword(env, pw) {
   const a = await getAuth(env);
@@ -62,7 +64,7 @@ async function sessionKey(env) {
   if (env.ADMIN_PASSWORD) return env.ADMIN_PASSWORD + ":wl-session";
   let k = await env.WL.get("skey");
   if (!k) { k = b64(crypto.getRandomValues(new Uint8Array(32))); await env.WL.put("skey", k); }
-  return k;
+  return k + ":v" + BOOT.version;
 }
 async function makeCookie(env) {
   const exp = String(Date.now() + SESSION_DAYS * 864e5);
@@ -180,7 +182,7 @@ export async function onRequest({ request: req, env, params }) {
       const nx = String(next || "");
       if (nx.length < 10) return json({ error: "La nueva contraseña debe tener al menos 10 caracteres." }, 400);
       const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-      await env.WL.put("auth", JSON.stringify({ salt, hash: await pbkdf2(nx, salt), mustChange: false, changed: new Date().toISOString() }));
+      await env.WL.put("auth", JSON.stringify({ salt, hash: await pbkdf2(nx, salt), mustChange: false, version: BOOT.version, changed: new Date().toISOString() }));
       await env.WL.delete("skey"); // cierra otras sesiones
       return json({ ok: true }, 200, { "set-cookie": await makeCookie(env) });
     }

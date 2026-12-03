@@ -252,7 +252,8 @@ body.hassel .dock{bottom:84px}
 .wtitle{font-family:Orbitron,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--cyan);margin:4px 0 12px}
 .wwrap{position:relative;width:min(340px,82vw);aspect-ratio:1;margin:0 auto}
 .wwrap canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #1d1638,0 0 0 8px var(--neon),0 0 40px rgba(255,43,214,.45);will-change:transform}
-.whubw{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);pointer-events:none}
+.whubw{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);cursor:pointer;transition:transform .15s;z-index:3}
+.whubw:active{transform:translate(-50%,-50%) scale(.9)}
 .what{position:absolute;width:110%;left:2%;top:-58%;transform:rotate(8deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 .whub{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 0 18px rgba(255,255,255,.4)}
 .wptr{position:absolute;left:50%;top:-14px;z-index:2;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--gold);transform:translateX(-50%);transform-origin:50% 0;filter:drop-shadow(0 0 6px rgba(255,201,77,.8))}
@@ -321,8 +322,8 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 <div class="wheelm" id="wheelm" role="dialog" aria-modal="true" aria-label="Ruleta de regalos elegidos"><div class="wbox">
   <button class="wclose" id="wclose" aria-label="Cerrar">✕</button>
   <div class="wtitle">🎡 Ruleta de tus elegidos</div>
-  <div class="wwrap"><div class="wptr" id="wptr"></div><canvas id="wheel" width="680" height="680"></canvas><div class="whubw"><img class="whub" id="whub" alt=""><svg class="what" viewBox="0 0 200 150" aria-hidden="true"><use href="#santahat"/></svg></div></div>
-  <div class="wres" id="wres">Toca girar y deja que la suerte elija 🎁</div>
+  <div class="wwrap"><div class="wptr" id="wptr"></div><canvas id="wheel" width="680" height="680"></canvas><div class="whubw" id="whubw" role="button" tabindex="0" aria-label="Girar la ruleta"><img class="whub" id="whub" alt=""><svg class="what" viewBox="0 0 200 150" aria-hidden="true"><use href="#santahat"/></svg></div></div>
+  <div class="wres" id="wres">Toca girar (o mi cara) y deja que la suerte elija 🎁</div>
   <div class="wbtns"><button id="wspin">Girar</button><button id="wgo" class="ghost hide">Ver idea</button></div>
 </div></div>
 <div id="floaty" aria-label="Simón con gorro navideño">
@@ -594,7 +595,7 @@ function drawWheel(){var n=wItems.length,R=340,c=wctx;c.clearRect(0,0,680,680);
   for(var k=0;k<n*2;k++){var a=-Math.PI/2+k*Math.PI/n;c.beginPath();c.arc(R+Math.cos(a)*(R-12),R+Math.sin(a)*(R-12),5,0,7);c.fillStyle=k%2?"#ffc94d":"#fff";c.fill()}}
 function openWheel(){wItems=all.filter(function(i){return SEL.has(i.id)});if(wItems.length<2)return;
   wAng=0;wheel.style.transform="rotate(0deg)";drawWheel();document.getElementById("whub").src=(D.photo||"simon.jpg?v=3");
-  var r=document.getElementById("wres");r.textContent="Toca girar y deja que la suerte elija 🎁";r.classList.remove("win");
+  var r=document.getElementById("wres");r.textContent="Toca girar (o mi cara) y deja que la suerte elija 🎁";r.classList.remove("win");
   document.getElementById("wgo").classList.add("hide");document.getElementById("wspin").textContent="Girar";document.getElementById("wheelm").classList.add("on")}
 function closeWheel(){if(wBusy)return;document.getElementById("wheelm").classList.remove("on")}
 document.getElementById("selSpin").onclick=openWheel;document.getElementById("wclose").onclick=closeWheel;
@@ -610,6 +611,8 @@ document.getElementById("wspin").onclick=function(){if(wBusy)return;wBusy=true;v
     if(p<1)requestAnimationFrame(step);else{wBusy=false;btn.disabled=false;btn.textContent="Girar otra vez";wPick=wItems[idx];
       res.textContent="🎉 ¡Salió: "+wPick.t+"!";res.classList.add("win");document.getElementById("wgo").classList.remove("hide");
       var r=wheel.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,MOBILE?90:150);if(navigator.vibrate)try{navigator.vibrate([30,40,60])}catch(e){}}})(t0)};
+document.getElementById("whubw").onclick=function(){document.getElementById("wspin").click()};
+document.getElementById("whubw").onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();document.getElementById("wspin").click()}};
 document.getElementById("wgo").onclick=function(){if(!wPick)return;document.getElementById("wheelm").classList.remove("on");setTimeout(function(){scrollToCard(wPick.id)},150)};
 updSel();
 

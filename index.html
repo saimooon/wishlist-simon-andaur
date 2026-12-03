@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://wishlist-simon-andaur.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<script>try{var t=localStorage.getItem("wl_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Orbitron:wght@500;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -267,6 +268,38 @@ body.hassel .dock{bottom:84px}
 .wbtns .ghost{animation:none}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){.wwrap canvas{transition:none}}
+
+/* 🎁 lo voy a regalar */
+.giftbtn{position:absolute;right:10px;bottom:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(13,11,22,.85);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.giftbtn:active{transform:scale(.88)}
+.giftbtn.mine{border-color:var(--gold);box-shadow:0 0 12px rgba(255,201,77,.45)}
+.giftbtn.taken{opacity:.55;cursor:default}
+.links{padding-right:46px}
+.tag.cov{color:var(--green);border-color:var(--green)}
+.tag.cov.me{color:var(--gold);border-color:var(--gold)}
+.gdlg{position:fixed;inset:0;z-index:62;background:rgba(4,3,8,.75);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.gdlg.on{display:flex;animation:fadein .2s ease}
+.gdlg .gb{max-width:380px;width:100%;background:linear-gradient(160deg,#171230,#0b0912);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;animation:rise .35s cubic-bezier(.2,1.3,.4,1)}
+.gdlg h3{margin:0 0 8px;font-size:18px}.gdlg p{color:var(--mut);font-size:14px;margin:0 0 14px}
+.gdlg .gm{color:var(--red);font-size:13px;min-height:1em;margin-bottom:8px}
+.gdlg .gbt{display:flex;gap:10px;justify-content:center}
+.gdlg button{font:700 14px Inter,sans-serif;border-radius:12px;padding:11px 16px;cursor:pointer;border:0;color:#fff;background:linear-gradient(90deg,var(--neon),#a52bff)}
+.gdlg button.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+/* modo claro / oscuro */
+.themebtn{position:absolute;top:46px;right:12px;z-index:46;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(13,11,22,.8);font-size:18px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+html[data-theme="light"]{--bg:#f6f3fb;--card:#ffffff;--line:#e2dcef;--tx:#1d1630;--mut:#6c6385;--neon:#d4119f;--cyan:#0a8fb0;--green:#0f9b5c;--gold:#b97700;--red:#d8233a}
+html[data-theme="light"] body::before{opacity:.35}
+html[data-theme="light"] body::after{display:none}
+html[data-theme="light"] .card,html[data-theme="light"] .slide,html[data-theme="light"] .gdlg .gb,html[data-theme="light"] .wbox{background:#fff;box-shadow:0 6px 20px rgba(60,30,90,.08)}
+html[data-theme="light"] .thumb,html[data-theme="light"] .slide .ph{background:#f1edf8}
+html[data-theme="light"] .search input,html[data-theme="light"] .chips button,html[data-theme="light"] .cd div,html[data-theme="light"] .seg,html[data-theme="light"] .more button{background:#fff}
+html[data-theme="light"] .joke{color:#4b2d63;background:rgba(212,17,159,.07)}
+html[data-theme="light"] h1{color:#1d1630;text-shadow:0 0 14px rgba(212,17,159,.35)}
+html[data-theme="light"] .pickbtn,html[data-theme="light"] .giftbtn,html[data-theme="light"] .themebtn,html[data-theme="light"] .navbtns button,html[data-theme="light"] .selbar{background:rgba(255,255,255,.92);color:#1d1630}
+html[data-theme="light"] .disc{background:rgba(10,143,176,.06)}
+html[data-theme="light"] .ticker{background:linear-gradient(90deg,rgba(212,17,159,.08),rgba(10,143,176,.08))}
+html[data-theme="light"] .avatar .ring::after{background:var(--bg)}
+html[data-theme="light"] footer b{color:#1d1630}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
 footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--tx);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -279,6 +312,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 <div id="bubble"></div>
 
 <div class="lights" id="lights"></div>
+<button class="themebtn" id="themeBtn" aria-label="Cambiar modo claro u oscuro">🌙</button>
 <div class="ticker"><span id="tick"></span></div>
 
 <div class="wrap">
@@ -318,6 +352,7 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 </div>
 
 <div class="dock" id="dock"><div class="navbtns" id="navbtns"><button id="goTop" aria-label="Volver arriba">↑</button><button id="goBottom" aria-label="Ir al final">↓</button></div><a class="wafab" href="https://wa.me/56935743805?text=Hola%20Sim%C3%B3n%2C%20vi%20tu%20wishlist%20%F0%9F%8E%84" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.1 19.7L3 29l6.5-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
+<div class="gdlg" id="gdlg" role="dialog" aria-modal="true"><div class="gb"><h3 id="gdT"></h3><p id="gdP"></p><div class="gm" id="gdM"></div><div class="gbt"><button class="ghost" id="gdNo">Cancelar</button><button id="gdYes">Sí</button></div></div></div>
 <div class="selbar" id="selbar"><span id="selcount">0 elegidos</span><button id="selClear" class="ghost">Limpiar</button><button id="selSpin">🎡 Girar ruleta</button></div>
 <div class="wheelm" id="wheelm" role="dialog" aria-modal="true" aria-label="Ruleta de regalos elegidos"><div class="wbox">
   <button class="wclose" id="wclose" aria-label="Cerrar">✕</button>
@@ -381,15 +416,17 @@ var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="'+it.t.replace(/"/g,'')+'" loading="lazy" decoding="async">':it.ic)+'</div>'}
+var CLAIMED=new Set(D.claimed||[]),MINE=new Set(),TOK="";try{JSON.parse(localStorage.getItem("wl_mine")||"[]").forEach(function(i){MINE.add(i)});TOK=localStorage.getItem("wl_tok")||""}catch(e){}
+if(!/^[a-f0-9]{32}$/.test(TOK)){TOK=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(b){return b.toString(16).padStart(2,"0")}).join("");try{localStorage.setItem("wl_tok",TOK)}catch(e){}}
 var SEL=new Set();try{JSON.parse(localStorage.getItem("wl_sel")||"[]").forEach(function(i){SEL.add(i)})}catch(e){}
 function card(it){
   var isNew=NEWEST.indexOf(it.id)>=0;
-  var sel=SEL.has(it.id);
+  var sel=SEL.has(it.id),mine=MINE.has(it.id)&&CLAIMED.has(it.id),taken=CLAIMED.has(it.id)&&!mine;
   return '<div class="card'+(sel?' sel':'')+'" data-card="'+it.id+'"><button class="pickbtn" data-pick="'+it.id+'" aria-pressed="'+sel+'" aria-label="Elegir para la ruleta">'+(sel?'💖':'♡')+'</button>'+thumb(it)+'<div class="body">'+
-   '<div class="tags"><span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span>'+(isNew?'<span class="tag new">🆕 Nuevo</span>':'')+'</div>'+
+   '<div class="tags"><span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span>'+(mine?'<span class="tag cov me">🎁 Lo regalas tú</span>':taken?'<span class="tag cov">✅ Alguien ya lo tiene cubierto</span>':isNew?'<span class="tag new">🆕 Nuevo</span>':'')+'</div>'+
    '<h2>'+it.t+'</h2><p class="desc">'+it.d+'</p>'+(it.joke?'<p class="joke">'+it.joke+'</p>':'')+needLine(it.need)+
    '<div class="links">'+it.links.map(function(l,i){return '<a class="btn'+(i>0?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>'}).join("")+'</div>'+
-   '</div></div>';
+   '</div><button class="giftbtn'+(mine?' mine':taken?' taken':'')+'" data-gift="'+it.id+'" aria-label="'+(mine?'Ya no lo voy a regalar':taken?'Alguien ya lo tiene cubierto':'Lo voy a regalar')+'" title="'+(mine?'Lo regalas tú':taken?'Alguien ya lo tiene cubierto':'Lo voy a regalar')+'">'+(mine?'✅':taken?'✅':'🎁')+'</button></div>';
 }
 var SORT="recent";try{SORT=localStorage.getItem("wl_sort")||"recent"}catch(e){}
 var RANGE="all";
@@ -560,7 +597,7 @@ var spinning=false;
 function spin(btn,slot){if(spinning)return;spinning=true;btn.classList.add("spinning");
  var n=0,total=22+Math.floor(Math.random()*8),pick;slot.classList.remove("won");
  (function roll(){pick=all[Math.floor(Math.random()*all.length)];slot.textContent=(pick.ic||"🎁")+" "+pick.t;slot.classList.remove("tick");void slot.offsetWidth;slot.classList.add("tick");n++;
-  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎁 Idea: "+pick.t;slot.classList.add("won");spinning=false;btn.classList.remove("spinning");
+  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎁 Idea: "+pick.t;ev(pick.id,"pick");slot.classList.add("won");spinning=false;btn.classList.remove("spinning");
    var r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top,120);setTimeout(function(){scrollToCard(pick.id)},900)}})()}
 document.querySelectorAll(".spinBtn").forEach(function(b){b.onclick=function(){spin(b,document.getElementById(b.getAttribute("data-slot")))}});
 
@@ -580,7 +617,7 @@ function updSel(){var n=0;SEL.forEach(function(id){if(all.some(function(i){retur
   document.getElementById("selSpin").disabled=n<2;document.getElementById("selSpin").textContent=n<2?"Elige 2 o más":"🎡 Girar ruleta";
   document.getElementById("selbar").classList.toggle("on",n>0);document.body.classList.toggle("hassel",n>0)}
 document.getElementById("list").addEventListener("click",function(e){var b=e.target.closest(".pickbtn");if(!b)return;e.preventDefault();
-  var id=b.getAttribute("data-pick"),c=b.closest(".card");if(SEL.has(id))SEL.delete(id);else{SEL.add(id);var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24)}
+  var id=b.getAttribute("data-pick"),c=b.closest(".card");if(SEL.has(id))SEL.delete(id);else{SEL.add(id);ev(id,"sel");var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24)}
   var on=SEL.has(id);c.classList.toggle("sel",on);b.textContent=on?"💖":"♡";b.setAttribute("aria-pressed",on);saveSel()});
 document.getElementById("selClear").onclick=function(){SEL.clear();document.querySelectorAll(".card.sel").forEach(function(c){c.classList.remove("sel");var b=c.querySelector(".pickbtn");b.textContent="♡";b.setAttribute("aria-pressed","false")});saveSel()};
 var WC=["#ff2bd6","#22e6ff","#7a2bff","#2bff9a","#ffc94d","#ff3b4e"],wItems=[],wAng=0,wBusy=false,wPick=null;
@@ -609,12 +646,42 @@ document.getElementById("wspin").onclick=function(){if(wBusy)return;wBusy=true;v
   (function step(now){var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);wAng=start+(target-start)*e;wheel.style.transform="rotate("+wAng.toFixed(2)+"deg)";
     var cs=Math.floor(((360-(wAng%360))%360)/seg);if(cs!==lastSeg){lastSeg=cs;wptr.classList.remove("tk");void wptr.offsetWidth;wptr.classList.add("tk")}
     if(p<1)requestAnimationFrame(step);else{wBusy=false;btn.disabled=false;btn.textContent="Girar otra vez";wPick=wItems[idx];
-      res.textContent="🎉 ¡Salió: "+wPick.t+"!";res.classList.add("win");document.getElementById("wgo").classList.remove("hide");
+      res.textContent="🎉 ¡Salió: "+wPick.t+"!";ev(wPick.id,"wheel");res.classList.add("win");document.getElementById("wgo").classList.remove("hide");
       var r=wheel.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,MOBILE?90:150);if(navigator.vibrate)try{navigator.vibrate([30,40,60])}catch(e){}}})(t0)};
 document.getElementById("whubw").onclick=function(){document.getElementById("wspin").click()};
 document.getElementById("whubw").onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();document.getElementById("wspin").click()}};
 document.getElementById("wgo").onclick=function(){if(!wPick)return;document.getElementById("wheelm").classList.remove("on");setTimeout(function(){scrollToCard(wPick.id)},150)};
 updSel();
+
+/* ===== 🎁 lo voy a regalar ===== */
+function ev(id,k){try{var b=new Blob([JSON.stringify({id:id,k:k})],{type:"application/json"});if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/ev",b)))fetch("/api/ev",{method:"POST",body:b,keepalive:true})}catch(e){}}
+function saveMine(){try{localStorage.setItem("wl_mine",JSON.stringify(Array.from(MINE)))}catch(e){}}
+var gd=document.getElementById("gdlg"),gdAct=null;
+function askGift(id){var it=all.filter(function(i){return i.id==id})[0];if(!it)return;var mine=MINE.has(id)&&CLAIMED.has(id),taken=CLAIMED.has(id)&&!mine;
+  document.getElementById("gdM").textContent="";
+  if(taken){document.getElementById("gdT").textContent="✅ Ya está cubierto";document.getElementById("gdP").textContent="Alguien ya va a regalar "+it.t+". ¡Elige otra idea de la lista!";document.getElementById("gdYes").classList.add("hide");document.getElementById("gdNo").textContent="Entendido";gdAct=null}
+  else if(mine){document.getElementById("gdT").textContent="¿Ya no lo vas a regalar?";document.getElementById("gdP").textContent="Se quitará la marca de "+it.t+" y otra persona podrá elegirlo.";document.getElementById("gdYes").classList.remove("hide");document.getElementById("gdYes").textContent="Sí, quitar";document.getElementById("gdNo").textContent="Cancelar";gdAct=["unclaim",id]}
+  else{document.getElementById("gdT").textContent="🎁 ¿Vas a regalar esto?";document.getElementById("gdP").textContent=it.t+": los demás verán que alguien ya lo tiene cubierto, sin tu nombre. Lo puedes quitar cuando quieras desde este mismo dispositivo.";document.getElementById("gdYes").classList.remove("hide");document.getElementById("gdYes").textContent="Sí, lo regalo";document.getElementById("gdNo").textContent="Cancelar";gdAct=["claim",id]}
+  gd.classList.add("on")}
+document.getElementById("gdNo").onclick=function(){gd.classList.remove("on")};
+gd.addEventListener("click",function(e){if(e.target===gd)gd.classList.remove("on")});
+document.getElementById("gdYes").onclick=function(){if(!gdAct)return;var a=gdAct,btn=this;btn.disabled=true;
+  fetch("/api/"+a[0],{method:"POST",headers:{"content-type":"application/json","x-wl":"1"},body:JSON.stringify({id:a[1],token:TOK})})
+   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"No se pudo guardar. Intenta de nuevo.");return j})})
+   .then(function(j){CLAIMED=new Set(j.claimed||[]);if(a[0]=="claim")MINE.add(a[1]);else MINE.delete(a[1]);saveMine();gd.classList.remove("on");
+     render(document.querySelectorAll(".card").length);
+     if(a[0]=="claim"){var c=document.querySelector('[data-card="'+a[1]+'"] .giftbtn');if(c){var r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top,60)}}})
+   .catch(function(e){document.getElementById("gdM").textContent=e.message||"Esta función solo está disponible en el sitio publicado."})
+   .finally(function(){btn.disabled=false})};
+document.getElementById("list").addEventListener("click",function(e){var g=e.target.closest(".giftbtn");if(g){e.preventDefault();askGift(g.getAttribute("data-gift"));return}
+  var a=e.target.closest(".links a");if(a){var c=a.closest(".card");if(c)ev(c.getAttribute("data-card"),"link")}});
+/* visitas (sin cookies): una visita por carga, un "único" por navegador y día */
+(function(){var d=new Date().toISOString().slice(0,10),u=0;try{if(localStorage.getItem("wl_day")!==d){u=1;localStorage.setItem("wl_day",d)}}catch(e){}
+  fetch("/api/hit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({u:u}),keepalive:true}).catch(function(){})})();
+/* modo claro / oscuro */
+(function(){var b=document.getElementById("themeBtn");function cur(){return document.documentElement.getAttribute("data-theme")||"dark"}
+  function paint(){b.textContent=cur()=="light"?"🌙":"☀️";b.setAttribute("aria-label",cur()=="light"?"Cambiar a modo oscuro":"Cambiar a modo claro");SPRK=cur()=="light"?["c","m","g","y"]:["w","w","w","c","m","g"];flakes.forEach(function(f){f.k=SPRK[Math.random()*SPRK.length|0]})}
+  b.onclick=function(){var n=cur()=="light"?"dark":"light";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("wl_theme",n)}catch(e){}paint()};paint()})();
 
 render();
 /* vista */

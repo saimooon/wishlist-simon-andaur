@@ -50,6 +50,12 @@ button:disabled{opacity:.5;cursor:default}
 .modal.on{display:flex}
 .modal .box{width:100%;max-width:640px;margin:auto}
 .hide{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#0d0b16;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px;color:var(--cyan)}.kpi small{color:var(--mut);font-size:11px}
+.top5{margin:6px 0 0;padding-left:20px;font-size:13px}.top5 li{margin:3px 0}.top5 span{color:var(--mut)}
+#chart svg{width:100%;height:140px;display:block}
 .cats{display:flex;flex-wrap:wrap;gap:6px}
 .cats span{background:#0d0b16;border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:13px;display:flex;align-items:center;gap:6px}
 .cats button{padding:0 6px;background:none;border:0;color:var(--mut);font-size:14px}
@@ -81,6 +87,19 @@ button:disabled{opacity:.5;cursor:default}
 
   <!-- PANEL -->
   <div id="panel" class="hide">
+    <div class="box" id="statsBox">
+      <div class="top"><b>📊 Estadísticas (últimos 30 días)</b><button class="sec" id="stRef" style="padding:6px 10px;font-size:12px">Actualizar</button></div>
+      <div class="kpis" id="kpis"></div>
+      <div id="chart" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px"><div><small style="color:var(--mut)">Ideas más visitadas (clics en los links)</small><ol class="top5" id="topLink"></ol></div><div><small style="color:var(--mut)">Más elegidas en ruletas y selección</small><ol class="top5" id="topPick"></ol></div></div>
+    </div>
+
+    <div class="box">
+      <div class="top"><b>🎁 Regalos cubiertos</b><button class="sec" id="covShow" style="padding:6px 10px;font-size:12px">Ver (spoiler)</button></div>
+      <p class="sub" style="margin:6px 0 0">Ideas que alguien marcó como "Lo voy a regalar". Se liberan solas a los 21 días. Ojo, verlas te puede arruinar la sorpresa.</p>
+      <div id="covList" class="list hide" style="margin-top:10px"></div>
+    </div>
+
     <div class="box">
       <div class="photo"><img id="ph" alt="Foto de perfil"><div><b>Foto de perfil</b><br><small style="color:var(--mut)">Se recorta en círculo con el gorro navideño.</small><br><button class="sec" id="phBtn" style="margin-top:8px">Cambiar foto</button><input type="file" id="phFile" accept="image/*" class="hide"></div></div>
     </div>
@@ -151,7 +170,7 @@ window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();
 function showPw(forced){$("login").classList.add("hide");$("panel").classList.add("hide");$("pwForm").classList.remove("hide");$("sessBtns").classList.remove("hide");
   $("pwCancel").classList.toggle("hide",!!forced);$("pwSub").classList.toggle("hide",!forced);$("pwMsg").textContent="";setTimeout(function(){$("pc").focus()},50)}
 function showPanel(){$("pwForm").classList.add("hide");$("login").classList.add("hide");$("panel").classList.remove("hide");$("sessBtns").classList.remove("hide");
-  api("items").then(function(d){D=d;D.groups=D.groups||[];render()}).catch(function(e){alertMsg(e.message)})}
+  api("items").then(function(d){D=d;D.groups=D.groups||[];delete D.claimed;render();loadStats()}).catch(function(e){alertMsg(e.message)})}
 function alertMsg(t){$("count").textContent=t}
 
 api("me").then(function(r){if(r.admin){r.mustChange?showPw(true):showPanel()}else if(!r.configured){$("lmsg").className="msg err";$("lmsg").textContent="El panel todavía no está configurado en Cloudflare (falta la contraseña o el almacenamiento)."}}).catch(function(){});
@@ -233,6 +252,23 @@ function upload(file,max,square){return new Promise(function(res,rej){var img=ne
     c.toBlob(function(b){if(!b)return rej(new Error("No se pudo procesar la imagen"));
       fetch("/api/upload",{method:"POST",credentials:"same-origin",headers:{"content-type":"image/jpeg","x-wl":"1"},body:b}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Error al subir");res(j.url)})}).catch(rej)},"image/jpeg",.85)};
   img.onerror=function(){rej(new Error("Archivo de imagen no válido"))};img.src=url})}
+
+/* estadísticas */
+function nameOf(id){var i=D&&D.items.filter(function(x){return x.id==id})[0];return i?i.t:id}
+function loadStats(){api("stats").then(function(st){var days=st.days,tv=0,tu=0,tc=0,link={},pick={};
+  days.forEach(function(d){tv+=d.v||0;tu+=d.u||0;tc+=d.claim||0;["link"].forEach(function(k){for(var id in (d[k]||{}))link[id]=(link[id]||0)+d[k][id]});["pick","wheel","sel"].forEach(function(k){for(var id in (d[k]||{}))pick[id]=(pick[id]||0)+d[k][id]})});
+  var last7=days.slice(-7).reduce(function(a,d){return a+(d.v||0)},0);
+  $("kpis").innerHTML=[[tv,"Visitas"],[tu,"Visitantes únicos*"],[last7,"Visitas 7 días"],[tc,"Regalos marcados"]].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><small>'+k[1]+'</small></div>'}).join("");
+  var max=Math.max.apply(null,days.map(function(d){return d.v||0}).concat([1])),w=100/days.length,bars="";
+  days.forEach(function(d,i){var h=(d.v||0)/max*100,hu=(d.u||0)/max*100;bars+='<rect x="'+(i*w+w*.15)+'%" y="'+(100-h)+'%" width="'+(w*.7)+'%" height="'+h+'%" fill="#ff2bd6" opacity=".35"><title>'+d.d+': '+(d.v||0)+' visitas, '+(d.u||0)+' únicos</title></rect><rect x="'+(i*w+w*.3)+'%" y="'+(100-hu)+'%" width="'+(w*.4)+'%" height="'+hu+'%" fill="#22e6ff"></rect>'});
+  $("chart").innerHTML='<svg preserveAspectRatio="none">'+bars+'</svg><small style="color:var(--mut)">Rosado: visitas · Celeste: visitantes únicos · *un visitante por navegador y día</small>';
+  function top(o){var a=Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,5);return a.length?a.map(function(x){return '<li>'+esc(nameOf(x[0]))+' <span>· '+x[1]+'</span></li>'}).join(""):'<li><span>Sin datos todavía</span></li>'}
+  $("topLink").innerHTML=top(link);$("topPick").innerHTML=top(pick);
+  window._cov=st.claimed||[];if(!$("covList").classList.contains("hide"))renderCov()}).catch(function(e){$("kpis").innerHTML='<small style="color:var(--red)">'+esc(e.message)+'</small>'})}
+function renderCov(){var c=window._cov||[];$("covList").innerHTML=c.length?c.map(function(x){var d=new Date(x.exp);return '<div class="it"><div class="tx"><b>'+esc(nameOf(x.id))+'</b><small>Se libera el '+d.toLocaleDateString("es-CL")+'</small></div><div class="ac"><button class="danger" data-rel="'+esc(x.id)+'">Liberar</button></div></div>'}).join("")+'<button class="danger" data-rel="*" style="margin-top:6px">Liberar todos</button>':'<small style="color:var(--mut)">Nadie ha marcado regalos todavía.</small>'}
+$("covShow").onclick=function(){var h=$("covList").classList.toggle("hide");this.textContent=h?"Ver (spoiler)":"Ocultar";if(!h)renderCov()};
+$("covList").onclick=function(e){var b=e.target.closest("[data-rel]");if(!b)return;b.disabled=true;api("release",{method:"POST",headers:H,body:JSON.stringify({id:b.getAttribute("data-rel")})}).then(loadStats).catch(function(err){b.disabled=false;alertMsg(err.message)})};
+$("stRef").onclick=loadStats;
 
 $("save").onclick=function(){var b=this;b.disabled=true;$("dirty").textContent="Guardando…";
   api("items",{method:"PUT",headers:H,body:JSON.stringify({groups:D.groups,items:D.items,photo:D.photo||""})})

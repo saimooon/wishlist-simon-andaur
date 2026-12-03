@@ -145,12 +145,89 @@ function cleanData(body) {
   return { groups, items, photo: str(body.photo, 300) };
 }
 
-export async function onRequest({ request: req, env, params }) {
+
+// ---------- "Lo voy a regalar" ----------
+// Se guarda solo un hash del token anónimo del navegador; nadie ve quién lo marcó.
+const CLAIM_DAYS = 21, CLAIM_MAX_PER_TOKEN = 4, RL_PER_HOUR = 12;
+async function sha(s) { return b64(await crypto.subtle.digest("SHA-256", enc.encode(s))); }
+async function getClaims(env) {
+  const c = (env.WL && (await env.WL.get("claims", "json"))) || {};
+  const now = Date.now(); let changed = false;
+  for (const k of Object.keys(c)) if (c[k].exp < now) { delete c[k]; changed = true; }
+  return { c, changed };
+}
+async function rateLimited(req, env, kind, max) {
+  const ip = req.headers.get("cf-connecting-ip") || "x";
+  const key = "rl:" + kind + ":" + (await sha(ip + ":" + new Date().toISOString().slice(0, 13))).slice(0, 16);
+  const n = Number((await env.WL.get(key)) || 0);
+  if (n >= max) return true;
+  await env.WL.put(key, String(n + 1), { expirationTtl: 3700 });
+  return false;
+}
+
+// ---------- Estadísticas simples (sin cookies) ----------
+const today = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // hora de Chile aprox.
+async function bump(env, fn) {
+  const k = "stats:" + today();
+  const st = (await env.WL.get(k, "json")) || { v: 0, u: 0, link: {}, pick: {}, wheel: {}, sel: {}, claim: 0 };
+  fn(st);
+  await env.WL.put(k, JSON.stringify(st), { expirationTtl: 400 * 86400 });
+}
+const okId = (id) => typeof id === "string" && /^[a-z0-9_-]{1,60}$/.test(id);
+
+export async function onRequest({ request: req, env, params, waitUntil }) {
   const path = (params.path || []).join("/");
   const m = req.method;
 
   try {
-    if (path === "items" && m === "GET") return json(await loadData(req, env));
+    if (path === "items" && m === "GET") {
+      const data = await loadData(req, env);
+      if (env.WL) { const { c } = await getClaims(env); data.claimed = Object.keys(c); }
+      return json(data);
+    }
+
+    if ((path === "claim" || path === "unclaim") && m === "POST") {
+      if (!env.WL) return json({ error: "No disponible." }, 503);
+      if (!sameOriginWrite(req)) return json({ error: "Petición no permitida." }, 403);
+      const { id, token } = await req.json().catch(() => ({}));
+      if (!okId(id) || typeof token !== "string" || !/^[a-f0-9]{32}$/.test(token)) return json({ error: "Datos inválidos." }, 400);
+      if (await rateLimited(req, env, "claim", RL_PER_HOUR)) return json({ error: "Demasiados intentos. Prueba más tarde." }, 429);
+      const data = await loadData(req, env);
+      if (!data.items.some((i) => i.id === id)) return json({ error: "Esa idea no existe." }, 404);
+      const th = await sha(token);
+      const { c } = await getClaims(env);
+      if (path === "claim") {
+        if (c[id] && c[id].h !== th) return json({ error: "Alguien ya lo tiene cubierto 🎁" }, 409);
+        const mine = Object.values(c).filter((x) => x.h === th).length;
+        if (!c[id] && mine >= CLAIM_MAX_PER_TOKEN) return json({ error: "Puedes marcar hasta " + CLAIM_MAX_PER_TOKEN + " regalos a la vez." }, 429);
+        const isNew = !c[id];
+        c[id] = { h: th, ts: Date.now(), exp: Date.now() + CLAIM_DAYS * 864e5 };
+        if (isNew) waitUntil(bump(env, (st) => { st.claim = (st.claim || 0) + 1; }));
+      } else {
+        if (!c[id]) return json({ ok: true, claimed: Object.keys(c) });
+        if (c[id].h !== th) return json({ error: "Solo quien lo marcó puede quitarlo." }, 403);
+        delete c[id];
+      }
+      await env.WL.put("claims", JSON.stringify(c));
+      return json({ ok: true, claimed: Object.keys(c) });
+    }
+
+    if (path === "hit" && m === "POST") {
+      if (env.WL) {
+        const b = await req.json().catch(() => ({}));
+        waitUntil(bump(env, (st) => { st.v++; if (b.u) st.u++; }));
+      }
+      return json({ ok: true });
+    }
+
+    if (path === "ev" && m === "POST") {
+      if (env.WL) {
+        const { id, k } = await req.json().catch(() => ({}));
+        if (okId(id) && ["link", "pick", "wheel", "sel"].includes(k))
+          waitUntil(bump(env, (st) => { st[k] = st[k] || {}; st[k][id] = (st[k][id] || 0) + 1; }));
+      }
+      return json({ ok: true });
+    }
 
     if (path === "me" && m === "GET") {
       const admin = await isAdmin(req, env);
@@ -198,6 +275,27 @@ export async function onRequest({ request: req, env, params }) {
       return new Response(r.value, {
         headers: { "content-type": (r.metadata && r.metadata.ct) || "image/jpeg", "cache-control": "public, max-age=31536000, immutable" },
       });
+    }
+
+    // ---- Admin: estadísticas y regalos cubiertos ----
+    if ((path === "stats" && m === "GET") || (path === "release" && m === "POST")) {
+      if (!env.WL) return json({ error: "Falta el almacenamiento KV (binding WL)." }, 503);
+      if (!(await isAdmin(req, env))) return json({ error: "Sesión no válida. Vuelve a iniciar sesión." }, 401);
+      if (path === "stats") {
+        const days = [];
+        for (let i = 29; i >= 0; i--) {
+          const d = new Date(Date.now() - 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10);
+          days.push({ d, ...((await env.WL.get("stats:" + d, "json")) || { v: 0, u: 0 }) });
+        }
+        const { c } = await getClaims(env);
+        return json({ days, claimed: Object.entries(c).map(([id, x]) => ({ id, ts: x.ts, exp: x.exp })) });
+      }
+      if (!sameOriginWrite(req)) return json({ error: "Petición no permitida." }, 403);
+      const { id } = await req.json().catch(() => ({}));
+      const { c } = await getClaims(env);
+      if (id === "*") for (const k of Object.keys(c)) delete c[k]; else delete c[id];
+      await env.WL.put("claims", JSON.stringify(c));
+      return json({ ok: true });
     }
 
     // ---- Rutas que requieren sesión ----

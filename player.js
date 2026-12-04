@@ -96,12 +96,31 @@
     var tr = TRACKS[cur], tot = tr.total * tr.sd, el = Math.min(tot, step * tr.sd);
     $(".mprog i").style.transform = "scaleX(" + (el / tot).toFixed(3) + ")"; $(".mtime").textContent = fmt(el) + " / " + fmt(tot);
   }
-  function play() { if (!ctx) init(); ctx.resume(); playing = true; nextT = ctx.currentTime + 0.1; timer = setInterval(function () { tick(); paint(); }, 50); tick(); bar.classList.add("on"); $(".mplay").textContent = "⏸"; $(".mplay").setAttribute("aria-label", "Pausar"); }
+  function play() { if (playing) return; if (!ctx) init(); ctx.resume(); playing = true; nextT = ctx.currentTime + 0.1; timer = setInterval(function () { tick(); paint(); }, 50); tick(); bar.classList.add("on"); $(".mplay").textContent = "⏸"; $(".mplay").setAttribute("aria-label", "Pausar"); }
   function pause() { playing = false; clearInterval(timer); if (ctx) ctx.suspend(); bar.classList.remove("on"); $(".mplay").textContent = "▶"; $(".mplay").setAttribute("aria-label", "Reproducir"); }
-  $(".mplay").onclick = function () { playing ? pause() : play(); };
-  $(".mnext").onclick = function () { load(cur + 1); if (playing && ctx) nextT = ctx.currentTime + 0.1; };
-  $(".mprev").onclick = function () { load(step * TRACKS[cur].sd > 3 ? cur : cur - 1); if (playing && ctx) nextT = ctx.currentTime + 0.1; };
+  var userPaused = false; try { userPaused = sessionStorage.getItem("wl_mpaused") === "1"; } catch (e) {}
+  var pending = false;
+  function setPaused(v) { userPaused = v; try { sessionStorage.setItem("wl_mpaused", v ? "1" : "0"); } catch (e) {} }
+  $(".mplay").onclick = function () { pending = false; bar.classList.remove("wait"); if (playing) { pause(); setPaused(true); } else { play(); setPaused(false); } };
+  $(".mnext").onclick = function () { load(cur + 1); if (playing && ctx) nextT = ctx.currentTime + 0.1; else if (pending) startNow(); };
+  $(".mprev").onclick = function () { load(step * TRACKS[cur].sd > 3 ? cur : cur - 1); if (playing && ctx) nextT = ctx.currentTime + 0.1; else if (pending) startNow(); };
+  // Autoplay: intenta sonar apenas carga; si el navegador lo bloquea, arranca con el primer toque/tecla en cualquier parte.
+  var EVTS = ["pointerdown", "pointerup", "touchend", "keydown", "click"];
+  function startNow() { if (!pending) return; pending = false; bar.classList.remove("wait"); EVTS.forEach(function (e) { removeEventListener(e, onGesture, true); }); if (!playing) play(); }
+  function onGesture(ev) { if (ev.target && ev.target.closest && ev.target.closest("#mplayer")) return; startNow(); }
+  function autoStart() {
+    if (userPaused) return;
+    try {
+      init();
+      ctx.resume().then(function () { if (ctx.state === "running" && !playing && !userPaused) play(); });
+    } catch (e) {}
+    setTimeout(function () {
+      if (playing || userPaused) return;
+      pending = true; bar.classList.add("wait");
+      EVTS.forEach(function (e) { addEventListener(e, onGesture, { capture: true, passive: true }); });
+    }, 250);
+  }
   var vb = $(".mvol"); function paintVol() { vb.textContent = vol === 0 ? "🔇" : vol < 0.4 ? "🔉" : "🔊"; }
   vb.onclick = function () { vol = vol === 0 ? 0.5 : vol === 0.5 ? 0.25 : vol === 0.25 ? 0.9 : 0; if (out) out.gain.setTargetAtTime(vol, ctx.currentTime, 0.05); try { localStorage.setItem("wl_mvol", vol); } catch (e) {} paintVol(); };
-  paintVol(); load(0);
+  paintVol(); load(0); autoStart();
 })();

@@ -824,49 +824,28 @@
    "ic": "☕",
    "img": "",
    "t": "Cafetera espresso portátil OutIn Nano",
-   "d": "Espresso de 20 bar donde sea: calienta el agua sola, tiene batería y se carga por USB-C. Usa café molido o cápsulas.",
-   "note": "Para tener un buen espresso en la pega o de viaje.",
+   "d": "Espresso de 20 bar con café molido de especialidad: trae su filtro para café molido (no hace falta usar cápsulas). Calienta el agua sola, tiene batería y se carga por USB-C.",
+   "note": "Para sacar un espresso bien extraído con mi café de grano, en la casa, en la pega o de viaje. Si viene con el filtro doble \"Basket Plus\" (16–18 g), mejor todavía.",
    "tag": "Café",
    "dream": false,
    "art": false,
    "links": [
     [
-     "Buscar",
-     "https://listado.mercadolibre.cl/cafetera-portatil-outin-nano"
+     "OutIn Nano",
+     "https://listado.mercadolibre.cl/outin-nano"
+    ],
+    [
+     "Filtro Basket Plus",
+     "https://listado.mercadolibre.cl/outin-nano-basket-plus"
+    ],
+    [
+     "Otras para café molido",
+     "https://listado.mercadolibre.cl/cafetera-espresso-portatil-cafe-molido"
     ]
    ],
    "need": 4,
    "price": 160,
-   "added": 62
-  },
-  {
-   "id": "aeropress",
-   "cat": "Para el día a día",
-   "ic": "☕",
-   "img": "",
-   "t": "Cafetera espresso portátil manual",
-   "d": "Para sacar un espresso concentrado y bien extraído con café de especialidad molido, a pura presión manual. Hay de varios precios: Wacaco Picopresso (la más pro), Wacaco Nanopresso (intermedia) o Staresso (china, bonita y barata).",
-   "note": "No es una AeroPress: es de las que hacen espresso de verdad, en la casa o de viaje.",
-   "tag": "Café",
-   "dream": false,
-   "art": false,
-   "links": [
-    [
-     "Picopresso",
-     "https://listado.mercadolibre.cl/wacaco-picopresso"
-    ],
-    [
-     "Nanopresso",
-     "https://listado.mercadolibre.cl/wacaco-nanopresso"
-    ],
-    [
-     "Staresso (barata)",
-     "https://listado.mercadolibre.cl/staresso-cafetera-portatil"
-    ]
-   ],
-   "need": 4,
-   "price": 45,
-   "added": 88,
+   "added": 62,
    "rev": 1
   },
   {
@@ -1879,5 +1858,8 @@
   }
  ],
  "photo": "simon.jpg?v=3",
- "updated": "2026-12-05T01:02:43Z"
+ "updated": "2026-12-05T02:23:45Z",
+ "remove": [
+  "aeropress"
+ ]
 }

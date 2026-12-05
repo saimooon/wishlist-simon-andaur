@@ -112,6 +112,14 @@ async function loadData(req, env) {
     data.updated = new Date().toISOString();
     if (!add.length) { await env.WL.put("data", JSON.stringify(data)); await env.WL.put("applied", JSON.stringify(applied)); }
   }
+  // Ítems quitados desde seed.json (lista "remove"): se borran una sola vez de lo guardado
+  const rms = (seed.remove || []).filter((id) => have.has(id) && !applied.includes("rm:" + id));
+  if (rms.length) {
+    data.items = data.items.filter((i) => !rms.includes(i.id));
+    applied.push(...rms.map((id) => "rm:" + id));
+    data.updated = new Date().toISOString();
+    if (!add.length) { await env.WL.put("data", JSON.stringify(data)); await env.WL.put("applied", JSON.stringify(applied)); }
+  }
   if (add.length) {
     data.items = data.items.concat(add);
     for (const it of add) if (!data.groups.includes(it.cat)) data.groups.push(it.cat);

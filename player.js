@@ -196,6 +196,7 @@
   });
   addEventListener("pagehide", hideStop);
   addEventListener("blur", function () { if (document.hidden) hideStop(); });
-  window.wlMusic = { playTrack: function (i) { load(i); if (playing && ctx) nextT = ctx.currentTime + 0.1; } };
+  window.wlMusic = { playTrack: function (i) { load(i); if (playing && ctx) nextT = ctx.currentTime + 0.1; },
+    setMode: function (m) { if (mode === m) return; mode = m; try { localStorage.setItem("wl_mmode", mode); } catch (e) {} paintMode(); paint(); if (playing && ctx) nextT = ctx.currentTime + 0.05; } };
   paintVol(); paintMode(); load(0); autoStart();
 })();

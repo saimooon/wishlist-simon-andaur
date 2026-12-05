@@ -359,6 +359,7 @@ html.party.pbeat .card{box-shadow:0 0 22px rgba(255,43,214,.35),0 0 2px rgba(34,
 @keyframes mpon{0%,100%{box-shadow:0 0 0 0 rgba(255,43,214,.75),0 0 10px #ff2bd6;transform:scale(1)}50%{box-shadow:0 0 0 6px rgba(34,230,255,0),0 0 16px #22e6ff;transform:scale(1.12) rotate(12deg)}}
 .tag.rank{background:linear-gradient(90deg,#ff2bd6,#ffc94d);color:#0d0b16;font-weight:800;border:0}
 .seg{flex-wrap:wrap}
+#searchF{flex:1;display:flex;min-width:0;margin:0}#searchF input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -389,7 +390,7 @@ html.party.pbeat .card{box-shadow:0 0 22px rgba(255,43,214,.35),0 0 2px rgba(34,
 
   <div class="roulette"><button id="spin" class="spinBtn" data-slot="slot">🎲 ¿NO SABES QUÉ ELEGIR?</button><button class="spinBtn surp" data-slot="slot" data-pool="cheap">✨ SORPRÉNDEME</button><p>La ruleta sugiere cualquier idea. "Sorpréndeme" elige un regalo económico que nadie ha tomado.</p><div id="slot" class="slot" aria-live="polite"></div></div>
 
-  <div class="search"><input id="search" type="search" placeholder="🔎 Buscar ideas (ej: café, Xbox, bici…)" aria-label="Buscar ideas" autocomplete="off"><span id="rescount"></span></div>
+  <div class="search"><form id="searchF" role="search" action="#" onsubmit="return false"><input id="search" type="search" enterkeyhint="search" placeholder="🔎 Buscar ideas (ej: café, Xbox, bici…)" aria-label="Buscar ideas" autocomplete="off"></form><span id="rescount"></span></div>
   <div class="viewbar">
     <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_wanted" onclick="setSort('wanted')">💖 Más deseados</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cheap" onclick="setSort('cheap')">💸 Precio</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
     <div class="seg" role="group" aria-label="Vista"><button id="vList" class="on" aria-label="Lista">☰</button><button id="vGrid" aria-label="Cuadrícula">▦</button></div>
@@ -519,6 +520,14 @@ function render(keep){
   ["recent","wanted","popular","cheap","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
 }
 var sT;document.getElementById("search").addEventListener("input",function(){var v=this.value;clearTimeout(sT);sT=setTimeout(function(){QUERY=norm(v.trim());render()},150)});
+// al apretar "Buscar"/Enter: cierra el teclado y lleva al primer resultado
+function doSearch(){var si=document.getElementById("search");clearTimeout(sT);QUERY=norm(si.value.trim());render();si.blur();
+ setTimeout(function(){var c=document.querySelector("#list .card")||document.querySelector("#list .empty");if(!c)return;
+  var hd=c.classList.contains("card")&&c.closest(".grp")?c.closest(".grp").querySelector(".sec"):null,tg=hd||c;
+  var y=scrollY+tg.getBoundingClientRect().top-84;window.scrollTo({top:Math.max(0,y),behavior:reduce?"auto":"smooth"});
+  if(c.classList.contains("card")){c.classList.add("in");c.classList.remove("pick");void c.offsetWidth;c.classList.add("pick")}},120)}
+document.getElementById("searchF").addEventListener("submit",function(e){e.preventDefault();doSearch()});
+document.getElementById("search").addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();doSearch()}});
 document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;RANGE=b.getAttribute("data-r");[].forEach.call(this.children,function(x){x.classList.toggle("on",x==b)});render()});
 function setSort(k){SORT=k;try{localStorage.setItem("wl_sort",k)}catch(e){}render()}
 function observe(){

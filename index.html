@@ -19,7 +19,8 @@
 <style>
 :root{--bg:#07060c;--card:#110f1b;--line:#2a2340;--tx:#f1eefb;--mut:#a39bbd;--neon:#ff2bd6;--cyan:#22e6ff;--red:#ff3b4e;--green:#2bff9a;--gold:#ffc94d}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:hidden}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,sans-serif;}
+html{overflow-x:hidden}body{overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;background:
  radial-gradient(60% 40% at 15% 0%,rgba(255,43,214,.18),transparent 70%),
  radial-gradient(50% 40% at 100% 30%,rgba(34,230,255,.12),transparent 70%),
@@ -30,7 +31,7 @@ body::after{content:"";position:fixed;inset:0;background:repeating-linear-gradie
 .wrap{position:relative;z-index:3;max-width:1100px;margin:0 auto;padding:0 16px 80px}
 
 /* luces */
-.lights{position:relative;z-index:4;display:flex;justify-content:space-around;padding:0 6px;height:34px;overflow:hidden}
+.lights{position:sticky;top:38px;z-index:60;pointer-events:none;display:flex;justify-content:space-around;padding:0 6px;height:34px;overflow:hidden}
 .lights::before{content:"";position:absolute;left:0;right:0;top:6px;height:12px;border-bottom:2px solid #333;border-radius:0 0 50% 50%/0 0 100% 100%}
 .lights i{position:relative;top:14px;width:10px;height:16px;border-radius:50% 50% 45% 45%;animation:blink 1.2s infinite alternate}
 .lights i:nth-child(4n+1){--c:var(--red)}.lights i:nth-child(4n+2){--c:var(--green);animation-delay:.3s}
@@ -324,6 +325,25 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 @media(max-width:600px){.mplayer .mnum{display:none}.mplayer .mtime{display:none}.mplayer .mtitle{max-width:120px}}
 html[data-theme="light"] .mplayer{background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.08);color:#3a3550;border-color:rgba(0,0,0,.08)}
 html[data-theme="light"] .mplayer .mprog{background:rgba(0,0,0,.1)}
+/* luces al ritmo de la música */
+.lights.music i{animation:none;transition:background .12s,box-shadow .12s,opacity .12s}
+.lights.music.hit i{animation:lhit .28s ease-out}
+.lights.music.down i{animation:ldown .4s ease-out}
+.lights.music i.off{opacity:.25;box-shadow:none}
+@keyframes lhit{0%{filter:brightness(2.2);transform:scale(1.25)}100%{filter:none;transform:none}}
+@keyframes ldown{0%{filter:brightness(2.8) saturate(1.4);transform:scale(1.45) translateY(2px)}100%{filter:none;transform:none}}
+/* Sorpréndeme */
+.roulette .surp{margin-left:8px;background:linear-gradient(90deg,#ffc94d,#ff2bd6)!important;color:#0d0b16!important}
+@media(max-width:600px){.roulette .surp{margin:10px 0 0}}
+/* evento de Navidad */
+#xmas{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(60,10,60,.92),rgba(8,6,16,.96) 70%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:opacity .6s}
+#xmas.out{opacity:0;pointer-events:none}
+#xmas .xc{text-align:center;color:#fff;animation:xin .9s cubic-bezier(.2,1.5,.4,1)}
+#xmas .xh{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(38px,9vw,84px);line-height:1.05;background:linear-gradient(90deg,#ff3b4e,#ffc94d,#2bff9a,#22e6ff,#ff2bd6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xg 2s linear infinite;filter:drop-shadow(0 0 18px rgba(255,43,214,.5))}
+#xmas .xs{margin-top:12px;font-size:16px;opacity:.85}
+#xmas .xt{margin-top:18px;font-size:12px;opacity:.5}
+@keyframes xin{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+@keyframes xg{to{background-position:200% 0}}
 </style>
 </head>
 <body>
@@ -352,7 +372,7 @@ html[data-theme="light"] .mplayer .mprog{background:rgba(0,0,0,.1)}
   <div class="cd" id="cd"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
   <div class="cdl" id="cdl">para Navidad 🎄</div>
 
-  <div class="roulette"><button id="spin" class="spinBtn" data-slot="slot">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot" class="slot" aria-live="polite"></div></div>
+  <div class="roulette"><button id="spin" class="spinBtn" data-slot="slot">🎲 ¿NO SABES QUÉ ELEGIR?</button><button class="spinBtn surp" data-slot="slot" data-pool="cheap">✨ SORPRÉNDEME</button><p>La ruleta sugiere cualquier idea. "Sorpréndeme" elige un regalo económico que nadie ha tomado.</p><div id="slot" class="slot" aria-live="polite"></div></div>
 
   <div class="search"><input id="search" type="search" placeholder="🔎 Buscar ideas (ej: café, Xbox, bici…)" aria-label="Buscar ideas" autocomplete="off"><span id="rescount"></span></div>
   <div class="viewbar">
@@ -582,6 +602,32 @@ function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="nee
 /* ticker */
 document.getElementById("tick").textContent=["🎄 WISHLIST 2026 · SIMÓN ANDAUR","🎁 Cualquier detalle se agradece","🔗 Los enlaces son solo sugerencias de referencia","☕ Un buen café nunca falla","🎲 ¿Indeciso? Al final hay un botón de ideas","🙌 Gracias por darte el tiempo de mirar"].join("   ✦   ");
 
+/* luces al ritmo */
+(function(){var l=document.getElementById("lights"),o=0,k=0,P=["#ff3b4e","#2bff9a","#22e6ff","#ffc94d","#ff2bd6","#b06bff"];
+ addEventListener("wl:beat",function(e){var b=l.children;if(!l.classList.contains("music"))l.classList.add("music");o=(o+1)%P.length;k++;
+  var down=e.detail&&e.detail.down,pat=k%4;
+  for(var i=0;i<b.length;i++){var c=P[(i+o)%(down?6:4)];b[i].style.setProperty("--c",c);b[i].classList.toggle("off",!down&&(pat==1?i%2==0:pat==3?i%2==1:false))}
+  l.classList.remove("hit","down");void l.offsetWidth;l.classList.add(down?"down":"hit")});
+ addEventListener("wl:stop",function(){l.classList.remove("music","hit","down");for(var i=0;i<l.children.length;i++){l.children[i].style.removeProperty("--c");l.children[i].classList.remove("off")}});
+})();
+
+/* evento de Navidad: al llegar la cuenta a cero (o con ?navidad=1 para probar) */
+var XMAS_DONE=false;
+function navidad(){if(XMAS_DONE)return;XMAS_DONE=true;
+ var x=document.createElement("div");x.id="xmas";x.innerHTML='<div class="xc"><div class="xh">¡FELIZ<br>NAVIDAD!</div><div class="xs">🎄 Gracias por pasar por mi lista 🎁</div><div class="xt">Toca para seguir</div></div>';
+ document.body.appendChild(x);
+ var t0=Date.now(),iv=setInterval(function(){if(Date.now()-t0>9000){clearInterval(iv);return}
+  burst(Math.random()*innerWidth,Math.random()*innerHeight*.6+40,90)},380);
+ burst(innerWidth/2,innerHeight/2,220);
+ if(window.wlMusic)wlMusic.playTrack(0);
+ var close=function(){clearInterval(iv);x.classList.add("out");setTimeout(function(){x.remove()},700)};
+ x.onclick=close;setTimeout(close,12000)}
+(function(){var q=/[?&]navidad=1/.test(location.search),t=new Date("2026-12-25T00:00:00-03:00")-new Date(),seen=false;
+ try{seen=sessionStorage.getItem("wl_xmas")=="1"}catch(e){}
+ if(q||(t<=0&&t>-864e5*2&&!seen)){setTimeout(navidad,900);try{sessionStorage.setItem("wl_xmas","1")}catch(e){}}
+ else if(t>0&&t<864e5*3)setTimeout(function(){navidad();try{sessionStorage.setItem("wl_xmas","1")}catch(e){}},t);
+})();
+
 /* countdown */
 function setCD(id,v){var e=document.getElementById(id),t=String(v);if(e.textContent!==t){e.textContent=t;e.classList.remove("flip");void e.offsetWidth;e.classList.add("flip")}}
 function tickCD(){var t=new Date("2026-12-25T00:00:00-03:00")-new Date();var l=document.getElementById("cdl");
@@ -616,10 +662,13 @@ function scrollToCard(id){var c=document.querySelector('[data-card="'+id+'"]');i
 
 /* ruleta (arriba y abajo) */
 var spinning=false;
-function spin(btn,slot){if(spinning)return;spinning=true;btn.classList.add("spinning");
+function spin(btn,slot){if(spinning)return;
+ var pool=all,cheap=btn.getAttribute("data-pool")=="cheap";
+ if(cheap){pool=all.filter(function(i){return i.pr<=20&&!CLAIMED.has(i.id)});if(!pool.length)pool=all.filter(function(i){return !CLAIMED.has(i.id)});if(!pool.length)pool=all}
+ spinning=true;btn.classList.add("spinning");
  var n=0,total=22+Math.floor(Math.random()*8),pick;slot.classList.remove("won");
- (function roll(){pick=all[Math.floor(Math.random()*all.length)];slot.textContent=(pick.ic||"🎁")+" "+pick.t;slot.classList.remove("tick");void slot.offsetWidth;slot.classList.add("tick");n++;
-  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent="🎁 Idea: "+pick.t;ev(pick.id,"pick");slot.classList.add("won");spinning=false;btn.classList.remove("spinning");
+ (function roll(){pick=pool[Math.floor(Math.random()*pool.length)];slot.textContent=(pick.ic||"🎁")+" "+pick.t;slot.classList.remove("tick");void slot.offsetWidth;slot.classList.add("tick");n++;
+  if(n<total)setTimeout(roll,40+n*n*0.6);else{slot.textContent=(cheap?"✨ Sorpresa: ":"🎁 Idea: ")+pick.t;ev(pick.id,"pick");slot.classList.add("won");spinning=false;btn.classList.remove("spinning");
    var r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top,120);setTimeout(function(){scrollToCard(pick.id)},900)}})()}
 document.querySelectorAll(".spinBtn").forEach(function(b){b.onclick=function(){spin(b,document.getElementById(b.getAttribute("data-slot")))}});
 
@@ -723,6 +772,6 @@ fetch("/api/items",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return 
  .catch(function(){return fetch("seed.json",{cache:"no-store"}).then(function(r){return r.json()})})
  .then(boot).catch(function(e){console.error(e);document.getElementById("list").innerHTML='<p class="empty">No se pudo cargar la lista. Recarga la página.</p>'});
 </script>
-<script src="player.js?v=4" defer></script>
+<script src="player.js?v=6" defer></script>
 </body>
 </html>

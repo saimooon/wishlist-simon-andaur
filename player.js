@@ -8,35 +8,37 @@
 
   // [midi, duración en semicorcheas]
   var TRACKS = [
-    { t: "Jingle Bells", bar: 16, sd: 0.088, bells: true, loops: 2, seq: [
+    { t: "Jingle Bells", bar: 16, sd: 0.08, bells: true, loops: 2, seq: [
       [E4,4],[E4,4],[E4,8],[E4,4],[E4,4],[E4,8],[E4,4],[G4,4],[C4,6],[D4,2],[E4,16],
       [F4,4],[F4,4],[F4,6],[F4,2],[F4,4],[E4,4],[E4,4],[E4,2],[E4,2],[E4,4],[D4,4],[D4,4],[E4,4],[D4,8],[G4,8],
       [E4,4],[E4,4],[E4,8],[E4,4],[E4,4],[E4,8],[E4,4],[G4,4],[C4,6],[D4,2],[E4,16],
       [F4,4],[F4,4],[F4,6],[F4,2],[F4,4],[E4,4],[E4,4],[E4,2],[E4,2],[G4,4],[G4,4],[F4,4],[D4,4],[C4,16]] },
-    { t: "Noche de paz", bar: 12, sd: 0.1, loops: 2, seq: [
+    { t: "Campana sobre campana", bar: 16, sd: 0.096, bells: true, loops: 2, seq: [[0,12],[71,4],[74,4],[0,8],[74,4],[76,4],[74,4],[72,4],[76,4],[74,4],[0,8],[74,4],[76,4],[74,4],[76,4],[78,4],[79,4],[74,4],[71,4],[76,4],[74,4],[72,4],[71,4],[69,4],[67,16],[67,8],[0,4],[71,4],[74,4],[0,8],[74,4],[76,4],[74,4],[72,4],[76,4],[74,4],[0,8],[74,4],[76,4],[74,4],[76,4],[78,4],[79,4],[74,4],[71,4],[76,4],[74,4],[72,4],[71,4],[69,4],[67,16],[67,8],[0,8],[67,8],[67,2],[0,2],[67,2],[0,2],[67,8],[66,2],[0,2],[67,2],[0,2],[69,12],[66,4],[62,8],[0,8],[69,8],[69,2],[0,2],[71,2],[0,2],[72,8],[71,2],[0,2],[69,2],[0,2],[71,12],[69,4],[67,8],[0,8],[67,8],[67,2],[0,2],[67,2],[0,2],[67,8],[66,2],[0,2],[67,2],[0,2],[69,12],[66,4],[62,8],[0,8],[69,8],[69,2],[0,2],[71,2],[0,2],[72,8],[71,2],[0,2],[69,2],[0,2],[71,12],[69,4],[67,8],[0,8]] },
+    { t: "Los peces en el río", bar: 8, sd: 0.12, loops: 2, seq: [[65,2],[65,2],[65,2],[65,2],[65,4],[65,2],[65,2],[67,2],[65,2],[67,2],[65,2],[64,6],[64,1],[65,1],[67,2],[67,2],[67,2],[65,2],[64,4],[64,2],[62,2],[61,2],[62,2],[64,2],[65,2],[62,2],[62,6],[65,4],[65,2],[65,2],[65,4],[65,2],[65,2],[67,2],[65,2],[67,2],[65,2],[64,6],[64,1],[65,1],[67,2],[67,2],[67,2],[65,2],[64,4],[64,2],[62,2],[61,2],[62,2],[64,2],[65,2],[62,2],[62,6],[65,4],[65,2],[65,2],[65,4],[64,2],[62,2],[64,2],[62,2],[64,2],[62,2],[57,8],[67,4],[67,2],[67,2],[67,4],[65,2],[64,2],[65,6],[64,2],[62,8],[65,4],[65,2],[65,2],[65,4],[64,2],[62,2],[64,2],[62,2],[64,2],[62,2],[57,8],[67,4],[67,2],[67,2],[67,4],[65,2],[64,2],[65,6],[64,2],[62,4],[0,2],[62,1],[64,1]] },
+    { t: "Noche de paz", bar: 12, sd: 0.15, loops: 2, seq: [
       [G4,3],[A4,1],[G4,2],[E4,6],[G4,3],[A4,1],[G4,2],[E4,6],[D5,4],[D5,2],[B4,6],[C5,4],[C5,2],[G4,6],
       [A4,4],[A4,2],[C5,3],[B4,1],[A4,2],[G4,3],[A4,1],[G4,2],[E4,6],[A4,4],[A4,2],[C5,3],[B4,1],[A4,2],[G4,3],[A4,1],[G4,2],[E4,6],
       [D5,4],[D5,2],[F5,3],[D5,1],[B4,2],[C5,6],[E5,6],[C5,3],[G4,1],[E4,2],[G4,3],[F4,1],[D4,2],[C4,12]] },
-    { t: "We Wish You a Merry Christmas", bar: 12, sd: 0.085, bells: true, loops: 3, seq: [
+    { t: "We Wish You a Merry Christmas", bar: 12, sd: 0.1, bells: true, loops: 3, seq: [
       [G4,4],[G4,2],[A4,2],[G4,2],[Fs4,2],[E4,4],[E4,4],[E4,4],[A4,4],[A4,2],[B4,2],[A4,2],[G4,2],[Fs4,4],[D4,4],[D4,4],
       [B4,4],[B4,2],[C5,2],[B4,2],[A4,2],[G4,4],[E4,4],[D4,2],[D4,2],[E4,4],[A4,4],[Fs4,4],[G4,8],[D4,4]] },
-    { t: "Deck the Halls", bar: 16, sd: 0.085, loops: 2, seq: [
+    { t: "Deck the Halls", bar: 16, sd: 0.1, loops: 2, seq: [
       [G4,6],[F4,2],[E4,4],[D4,4],[C4,4],[D4,4],[E4,4],[C4,4],[D4,2],[E4,2],[F4,2],[D4,2],[E4,6],[D4,2],[C4,4],[B3,4],[C4,8],
       [G4,6],[F4,2],[E4,4],[D4,4],[C4,4],[D4,4],[E4,4],[C4,4],[D4,2],[E4,2],[F4,2],[D4,2],[E4,6],[D4,2],[C4,4],[B3,4],[C4,8],
       [D4,6],[E4,2],[F4,4],[D4,4],[E4,6],[F4,2],[G4,4],[D4,4],[E4,2],[Fs4,2],[G4,4],[A4,2],[B4,2],[C5,4],[B4,4],[A4,4],[G4,8],
       [G4,6],[F4,2],[E4,4],[D4,4],[C4,4],[D4,4],[E4,4],[C4,4],[A4,2],[A4,2],[A4,2],[A4,2],[G4,6],[F4,2],[E4,4],[D4,4],[C4,8]] },
-    { t: "Joy to the World", bar: 16, sd: 0.09, loops: 2, seq: [
+    { t: "Joy to the World", bar: 16, sd: 0.107, loops: 2, seq: [
       [C5,4],[B4,3],[A4,1],[G4,6],[F4,2],[E4,4],[D4,4],[C4,6],[G4,2],[A4,6],[A4,2],[B4,6],[B4,2],[C5,14],[C5,2],
       [C5,2],[B4,2],[A4,2],[G4,2],[G4,3],[F4,1],[E4,2],[C5,2],[C5,2],[B4,2],[A4,2],[G4,2],[G4,3],[F4,1],[E4,4],
       [E4,2],[E4,2],[E4,2],[E4,2],[E4,1],[F4,1],[G4,6],[F4,1],[E4,1],[D4,2],[D4,2],[D4,2],[D4,1],[E4,1],[F4,6],[E4,1],[D4,1],
       [C4,2],[C5,4],[A4,2],[G4,3],[F4,1],[E4,2],[F4,2],[E4,4],[D4,4],[C4,12]] }
   ];
-  var CH = { C: [48, 52, 55], F: [53, 57, 60], G: [55, 59, 62], Am: [57, 60, 64], Dm: [50, 53, 57], Em: [52, 55, 59], D: [50, 54, 57] };
+  var CH = { C: [48, 52, 55], F: [53, 57, 60], G: [55, 59, 62], Am: [57, 60, 64], Dm: [50, 53, 57], Em: [52, 55, 59], D: [50, 54, 57], A: [57, 61, 64] };
   TRACKS.forEach(function (tr) {
     var p = 0; tr.ev = {}; tr.seq.forEach(function (n) { tr.ev[p] = n; p += n[1]; }); tr.len = p;
     tr.bars = Math.ceil(p / tr.bar); tr.ch = [];
     for (var b = 0; b < tr.bars; b++) { // armonización automática por compás
-      var notes = []; for (var s = b * tr.bar; s < (b + 1) * tr.bar; s++) { var n = tr.ev[s]; if (n) for (var k = 0; k < n[1]; k++) notes.push(n[0] % 12); }
+      var notes = []; for (var s = b * tr.bar; s < (b + 1) * tr.bar; s++) { var n = tr.ev[s]; if (n && n[0]) for (var k = 0; k < n[1]; k++) notes.push(n[0] % 12); }
       var best = "C", bs = -1; for (var c in CH) { var pcs = CH[c].map(function (x) { return x % 12; }), sc = 0; notes.forEach(function (x) { if (pcs.indexOf(x) >= 0) sc++; }); if (c === "C" || c === "G" || c === "F") sc += 0.5; if (sc > bs) { bs = sc; best = c; } }
       tr.ch.push(CH[best]);
     }
@@ -48,7 +50,7 @@
   try { var sv = localStorage.getItem("wl_mvol"); if (sv != null) vol = Number(sv); var sm = localStorage.getItem("wl_mmode"); if (sm) mode = sm; } catch (e) {}
   var mtof = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
   var NC = function () { return mode === "nc"; };
-  var SPEED = function () { return NC() ? 0.86 : 1.25; };   // nightcore: más rápido
+  var SPEED = function () { return NC() ? 1 : 1.3; };      // cada canción tiene su tempo techno; el clásico es más lento
   var TR = function () { return NC() ? 3 : 0; };            // nightcore: +3 semitonos
   function init() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -96,15 +98,17 @@
     f.type = "lowpass"; f.Q.value = 8; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(220, t + dur);
     env(g, t, 0.004, 0.16, dur); o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
   }
+  function beat(t, down) { var ms = Math.max(0, (t - ctx.currentTime) * 1000); setTimeout(function () { if (playing) dispatchEvent(new CustomEvent("wl:beat", { detail: { down: down } })); }, ms); }
   function sd() { return TRACKS[cur].sd * SPEED(); }
   function schedule(s, t) {
-    var tr = TRACKS[cur], p = s % tr.len, d = sd(), tp = TR(), n = tr.ev[p];
+    var tr = TRACKS[cur], p = s % tr.len, d = sd(), tp = TR(), n = tr.ev[p]; if (n && !n[0]) n = null;
     var chord = tr.ch[Math.floor(p / tr.bar)].map(function (x) { return x + tp; });
     if (NC()) {
       var intro = s < tr.bar;                                  // primer compás: sin bombo (entrada)
       if (n) { lead(t, n[0] + tp, n[1] * d); box(t, n[0] + tp, n[1] * d, duck); }
       if (p % tr.bar === 0) pad(t, chord, tr.bar * d, duck, 0.8);
       if (!intro && p % 4 === 0) kick(t);
+      if (p % 4 === 0) beat(t, p % tr.bar === 0);
       if (p % 4 === 2) { noise(t, 7000, 0.06, 0.05); bass(t, chord[0], 2 * d); }
       if (!intro && p % 8 === 4) noise(t, 1500, 0.12, 0.14);    // clap
       if (p % 2 === 1) noise(t, 9000, 0.018, 0.03);
@@ -112,6 +116,7 @@
     } else {
       if (n) box(t, n[0], n[1] * d);
       if (p % tr.bar === 0) pad(t, chord, tr.bar * d);
+      if (p % 4 === 0) beat(t, p % tr.bar === 0);
       if (tr.bells && p % 2 === 0) noise(t, 8000, p % tr.bar === 0 ? 0.05 : 0.025, 0.09);
     }
   }
@@ -151,7 +156,7 @@
     playing = true; nextT = ctx.currentTime + 0.1; timer = setInterval(function () { tick(); paint(); }, 40); tick();
     bar.classList.add("on"); $(".mplay").textContent = "⏸"; $(".mplay").setAttribute("aria-label", "Pausar");
   }
-  function pause() { playing = false; clearInterval(timer); if (ctx) ctx.suspend(); if (unmute) unmute.pause(); bar.classList.remove("on"); $(".mplay").textContent = "▶"; $(".mplay").setAttribute("aria-label", "Reproducir"); }
+  function pause() { playing = false; dispatchEvent(new CustomEvent("wl:stop")); clearInterval(timer); if (ctx) ctx.suspend(); if (unmute) unmute.pause(); bar.classList.remove("on"); $(".mplay").textContent = "▶"; $(".mplay").setAttribute("aria-label", "Reproducir"); }
   var userPaused = false; try { userPaused = sessionStorage.getItem("wl_mpaused") === "1"; } catch (e) {}
   var pending = false;
   function setPaused(v) { userPaused = v; try { sessionStorage.setItem("wl_mpaused", v ? "1" : "0"); } catch (e) {} }
@@ -183,5 +188,14 @@
   }
   var vb = $(".mvol"); function paintVol() { vb.textContent = vol === 0 ? "🔇" : vol < 0.4 ? "🔉" : "🔊"; }
   vb.onclick = function () { vol = vol === 0 ? 0.5 : vol === 0.5 ? 0.25 : vol === 0.25 ? 0.9 : 0; if (out) out.gain.setTargetAtTime(vol, ctx.currentTime, 0.05); try { localStorage.setItem("wl_mvol", vol); } catch (e) {} paintVol(); };
+  var autoPaused = false;
+  function hideStop() { if (playing) { autoPaused = true; pause(); } else if (ctx && ctx.state === "running") ctx.suspend(); }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) hideStop();
+    else if (autoPaused && !userPaused) { autoPaused = false; play(); }
+  });
+  addEventListener("pagehide", hideStop);
+  addEventListener("blur", function () { if (document.hidden) hideStop(); });
+  window.wlMusic = { playTrack: function (i) { load(i); if (playing && ctx) nextT = ctx.currentTime + 0.1; } };
   paintVol(); paintMode(); load(0); autoStart();
 })();

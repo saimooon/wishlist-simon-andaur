@@ -823,30 +823,30 @@
    "cat": "Para el día a día",
    "ic": "☕",
    "img": "",
-   "t": "Cafetera espresso portátil OutIn Nano",
-   "d": "Espresso de 20 bar con café molido de especialidad: trae su filtro para café molido (no hace falta usar cápsulas). Calienta el agua sola, tiene batería y se carga por USB-C.",
-   "note": "Para sacar un espresso bien extraído con mi café de grano, en la casa, en la pega o de viaje. Si viene con el filtro doble \"Basket Plus\" (16–18 g), mejor todavía.",
+   "t": "Cafetera espresso portátil eléctrica (para café molido)",
+   "d": "Del tipo que calienta el agua sola: le pones café molido de especialidad, aprietas un botón y sale el espresso. Ideal: 20 bar, batería recargable por USB-C y filtro para café molido (no hacen falta cápsulas). Las opciones van en orden: 1) mejor calidad-precio, 2) mejor calidad, 3) la más barata.",
+   "note": "Para hacer unos buenos espressos con mi café de grano, en la casa, en la pega o de viaje. Si es la OutIn Nano, con el filtro doble \"Basket Plus\" (16–18 g) queda mejor todavía.",
    "tag": "Café",
    "dream": false,
    "art": false,
    "links": [
     [
-     "OutIn Nano",
+     "1. Calidad-precio (~$40-50 mil)",
+     "https://listado.mercadolibre.cl/cafetera-espresso-portatil-autocalentable-20-bar-7500mah-cafe-molido"
+    ],
+    [
+     "2. Mejor calidad: OutIn Nano",
      "https://listado.mercadolibre.cl/outin-nano"
     ],
     [
-     "Filtro Basket Plus",
-     "https://listado.mercadolibre.cl/outin-nano-basket-plus"
-    ],
-    [
-     "Otras para café molido",
-     "https://listado.mercadolibre.cl/cafetera-espresso-portatil-cafe-molido"
+     "3. La más barata (~$30 mil)",
+     "https://listado.mercadolibre.cl/cafetera-espresso-portatil-3-en-1-cafe-molido"
     ]
    ],
    "need": 4,
-   "price": 160,
+   "price": 40,
    "added": 62,
-   "rev": 1
+   "rev": 2
   },
   {
    "id": "mug",
@@ -1858,7 +1858,7 @@
   }
  ],
  "photo": "simon.jpg?v=3",
- "updated": "2026-12-05T02:23:45Z",
+ "updated": "2026-12-05T02:27:36Z",
  "remove": [
   "aeropress"
  ]

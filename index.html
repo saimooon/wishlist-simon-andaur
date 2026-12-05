@@ -344,15 +344,26 @@ html[data-theme="light"] .mplayer .mprog{background:rgba(0,0,0,.1)}
 #xmas .xt{margin-top:18px;font-size:12px;opacity:.5}
 @keyframes xin{from{transform:scale(.4) rotate(-6deg);opacity:0}}
 @keyframes xg{to{background-position:200% 0}}
+.gdev{display:block;text-align:left;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.gdev input{display:block;width:100%;box-sizing:border-box;margin:6px 0 4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx);font:600 14px Inter,sans-serif}
+.gdev small{font-size:11px;opacity:.7}
+.gdev.hide{display:none}
+.tag.cov small{opacity:.75;font-weight:500}
+/* modo fiesta */
+#partyc{position:fixed;inset:0;z-index:56;pointer-events:none;display:none}
+html.party #partyc{display:block}
+html.party .card{transition:box-shadow .15s}
+html.party.pbeat .card{box-shadow:0 0 22px rgba(255,43,214,.35),0 0 2px rgba(34,230,255,.6) inset}
+.mplayer .mparty.on{filter:drop-shadow(0 0 6px #ff2bd6)}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <canvas id="trailc"></canvas>
-<canvas id="fx"></canvas>
+<canvas id="fx"></canvas><canvas id="partyc"></canvas>
 <div id="bubble"></div>
 
-<div class="mplayer" id="mplayer"><span class="mi">🎵</span><button class="mprev" aria-label="Anterior">⏮</button><button class="mplay" aria-label="Reproducir">▶</button><button class="mnext" aria-label="Siguiente">⏭</button><span class="mtitle"></span><span class="mnum"></span><div class="mprog"><i></i></div><span class="mtime"></span><button class="mmode" aria-label="Cambiar estilo">⚡</button><button class="mvol" aria-label="Volumen">🔊</button></div><div class="mspace"></div>
+<div class="mplayer" id="mplayer"><span class="mi">🎵</span><button class="mprev" aria-label="Anterior">⏮</button><button class="mplay" aria-label="Reproducir">▶</button><button class="mnext" aria-label="Siguiente">⏭</button><span class="mtitle"></span><span class="mnum"></span><div class="mprog"><i></i></div><span class="mtime"></span><button class="mparty" aria-label="Modo fiesta" title="Modo fiesta">🪩</button><button class="mmode" aria-label="Cambiar estilo">⚡</button><button class="mvol" aria-label="Volumen">🔊</button></div><div class="mspace"></div>
 <div class="lights" id="lights"></div>
 <button class="themebtn" id="themeBtn" aria-label="Cambiar modo claro u oscuro">🌙</button>
 <div class="ticker"><span id="tick"></span></div>
@@ -394,7 +405,7 @@ html[data-theme="light"] .mplayer .mprog{background:rgba(0,0,0,.1)}
 </div>
 
 <div class="dock" id="dock"><div class="navbtns" id="navbtns"><button id="goTop" aria-label="Volver arriba">↑</button><button id="goBottom" aria-label="Ir al final">↓</button></div><a class="wafab" href="https://wa.me/56935743805?text=Hola%20Sim%C3%B3n%2C%20vi%20tu%20wishlist%20%F0%9F%8E%84" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.1 19.7L3 29l6.5-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
-<div class="gdlg" id="gdlg" role="dialog" aria-modal="true"><div class="gb"><h3 id="gdT"></h3><p id="gdP"></p><div class="gm" id="gdM"></div><div class="gbt"><button class="ghost" id="gdNo">Cancelar</button><button id="gdYes">Sí</button></div></div></div>
+<div class="gdlg" id="gdlg" role="dialog" aria-modal="true"><div class="gb"><h3 id="gdT"></h3><p id="gdP"></p><label class="gdev hide" id="gdDevW">Así verán los demás tu dispositivo:<input id="gdDev" maxlength="32" autocomplete="off" placeholder="Ej: iPhone 16"><small>Puedes editarlo. Nadie sabe quién tiene cada dispositivo.</small></label><div class="gm" id="gdM"></div><div class="gbt"><button class="ghost" id="gdNo">Cancelar</button><button id="gdYes">Sí</button></div></div></div>
 <div class="selbar" id="selbar"><span id="selcount">0 elegidos</span><button id="selClear" class="ghost">Limpiar</button><button id="selSpin">🎡 Girar ruleta</button></div>
 <div class="wheelm" id="wheelm" role="dialog" aria-modal="true" aria-label="Ruleta de regalos elegidos"><div class="wbox">
   <button class="wclose" id="wclose" aria-label="Cerrar">✕</button>
@@ -458,14 +469,17 @@ var all=[];groups.forEach(function(g){all=all.concat(g.items)});
 
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="'+it.t.replace(/"/g,'')+'" loading="lazy" decoding="async">':it.ic)+'</div>'}
-var CLAIMED=new Set(D.claimed||[]),MINE=new Set(),TOK="";try{JSON.parse(localStorage.getItem("wl_mine")||"[]").forEach(function(i){MINE.add(i)});TOK=localStorage.getItem("wl_tok")||""}catch(e){}
+var CINFO=D.claimInfo||{},CLAIMED=new Set(D.claimed||[]),MINE=new Set(),TOK="";try{JSON.parse(localStorage.getItem("wl_mine")||"[]").forEach(function(i){MINE.add(i)});TOK=localStorage.getItem("wl_tok")||""}catch(e){}
 if(!/^[a-f0-9]{32}$/.test(TOK)){TOK=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(b){return b.toString(16).padStart(2,"0")}).join("");try{localStorage.setItem("wl_tok",TOK)}catch(e){}}
 var SEL=new Set();try{JSON.parse(localStorage.getItem("wl_sel")||"[]").forEach(function(i){SEL.add(i)})}catch(e){}
+function fmtWhen(ts){try{return new Date(ts).toLocaleString("es-CL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function covInfo(id,me){var x=CINFO[id];if(!x)return "";return ' <small>· '+(me?"":esc(x.dev)+" · ")+fmtWhen(x.ts)+'</small>'}
 function card(it){
   var isNew=NEWEST.indexOf(it.id)>=0;
   var sel=SEL.has(it.id),mine=MINE.has(it.id)&&CLAIMED.has(it.id),taken=CLAIMED.has(it.id)&&!mine;
   return '<div class="card'+(sel?' sel':'')+'" data-card="'+it.id+'"><button class="pickbtn" data-pick="'+it.id+'" aria-pressed="'+sel+'" aria-label="Elegir para la ruleta">'+(sel?'💖':'♡')+'</button>'+thumb(it)+'<div class="body">'+
-   '<div class="tags"><span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span>'+(mine?'<span class="tag cov me">🎁 Lo regalas tú</span>':taken?'<span class="tag cov">✅ Alguien ya lo tiene cubierto</span>':isNew?'<span class="tag new">🆕 Nuevo</span>':'')+'</div>'+
+   '<div class="tags"><span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span>'+(mine?'<span class="tag cov me">🎁 Lo regalas tú'+covInfo(it.id,true)+'</span>':taken?'<span class="tag cov">✅ Cubierto'+covInfo(it.id)+'</span>':isNew?'<span class="tag new">🆕 Nuevo</span>':'')+'</div>'+
    '<h2>'+it.t+'</h2><p class="desc">'+it.d+'</p>'+(it.joke?'<p class="joke">'+it.joke+'</p>':'')+needLine(it.need)+
    '<div class="links">'+it.links.map(function(l,i){return '<a class="btn'+(i>0?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>'}).join("")+'</div>'+
    '</div><button class="giftbtn'+(mine?' mine':taken?' taken':'')+'" data-gift="'+it.id+'" aria-label="'+(mine?'Ya no lo voy a regalar':taken?'Alguien ya lo tiene cubierto':'Lo voy a regalar')+'" title="'+(mine?'Lo regalas tú':taken?'Alguien ya lo tiene cubierto':'Lo voy a regalar')+'">'+(mine?'✅':taken?'✅':'🎁')+'</button></div>';
@@ -528,8 +542,9 @@ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var trail=[],ribbon=[],TRK=["m","c","y","g","w"];
 function loop(t){
   sx.clearRect(0,0,W,H);
-  for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.4+scrollV*.02;
-    var d=f.r*6;sx.drawImage(SPR[f.k],f.x-d/2,f.y-d/2,d,d);if(f.y>H+10)flakes[i]=newFlake(false)}
+  var sb=SNOWB;SNOWB*=.9;
+  for(var i=flakes.length-1;i>=0;i--){var f=flakes[i];f.y+=f.s*(1+sb*.9);f.w+=.02;f.x+=Math.sin(f.w)*.4+scrollV*.02;
+    var d=f.r*6*(1+sb*.22);sx.drawImage(SPR[f.k],f.x-d/2,f.y-d/2,d,d);if(f.y>H+10){if(f.tmp)flakes.splice(i,1);else flakes[i]=newFlake(false)}}
   fx.clearRect(0,0,W,H);tx2.clearRect(0,0,W,H);
   // rastro de neón detrás de la bola (canvas propio bajo la foto)
   if(ribbon.length>2){tx2.lineCap="round";for(var j=1;j<ribbon.length;j++){var q=j/ribbon.length;tx2.globalAlpha=q*.45;tx2.strokeStyle=j%2?"#ff2bd6":"#22e6ff";tx2.lineWidth=3+q*10;
@@ -601,6 +616,60 @@ function needLine(n){var l=n>=4?"Alta":n==3?"Media":"Baja";return '<p class="nee
 
 /* ticker */
 document.getElementById("tick").textContent=["🎄 WISHLIST 2026 · SIMÓN ANDAUR","🎁 Cualquier detalle se agradece","🔗 Los enlaces son solo sugerencias de referencia","☕ Un buen café nunca falla","🎲 ¿Indeciso? Al final hay un botón de ideas","🙌 Gracias por darte el tiempo de mirar"].join("   ✦   ");
+
+/* tarjeta para historias (no dice qué regalo es) */
+function shareCard(){var W2=1080,H2=1920,c=document.createElement("canvas");c.width=W2;c.height=H2;var g=c.getContext("2d");
+ var gr=g.createLinearGradient(0,0,0,H2);gr.addColorStop(0,"#120a24");gr.addColorStop(.55,"#2a0b3a");gr.addColorStop(1,"#08060f");g.fillStyle=gr;g.fillRect(0,0,W2,H2);
+ [["#ff2bd6",200,380,520],["#22e6ff",900,1300,560],["#2bff9a",150,1650,380]].forEach(function(b){var r=g.createRadialGradient(b[1],b[2],0,b[1],b[2],b[3]);r.addColorStop(0,b[0]+"55");r.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=r;g.fillRect(0,0,W2,H2)});
+ for(var i=0;i<140;i++){g.fillStyle="rgba(255,255,255,"+(Math.random()*.7+.2)+")";g.beginPath();g.arc(Math.random()*W2,Math.random()*H2,Math.random()*4+1,0,7);g.fill()}
+ var C=["#ff3b4e","#2bff9a","#22e6ff","#ffc94d"];g.strokeStyle="#333";g.lineWidth=4;g.beginPath();g.moveTo(0,90);g.quadraticCurveTo(W2/2,170,W2,90);g.stroke();
+ for(var k=0;k<14;k++){var x=40+k*77,y=90+Math.sin(k/13*Math.PI)*58+18;g.shadowColor=C[k%4];g.shadowBlur=30;g.fillStyle=C[k%4];g.beginPath();g.ellipse(x,y,14,22,0,0,7);g.fill()}g.shadowBlur=0;
+ var done=function(){
+  g.textAlign="center";g.fillStyle="#fff";g.font="800 92px Inter,system-ui,sans-serif";g.fillText("Ya tengo",W2/2,1160);g.fillText("regalo para",W2/2,1265);
+  var tg=g.createLinearGradient(200,0,880,0);tg.addColorStop(0,"#ff3b4e");tg.addColorStop(.5,"#ffc94d");tg.addColorStop(1,"#22e6ff");g.fillStyle=tg;g.font="900 130px Inter,system-ui,sans-serif";g.fillText("Simón 🎁",W2/2,1410);
+  g.fillStyle="rgba(255,255,255,.8)";g.font="500 46px Inter,system-ui,sans-serif";g.fillText("Es sorpresa, no digo cuál 🤫",W2/2,1510);
+  g.fillStyle="rgba(255,255,255,.95)";g.font="700 50px Inter,system-ui,sans-serif";g.fillText("¿Y tú? Elige el tuyo 👇",W2/2,1680);
+  g.fillStyle="#22e6ff";g.font="600 40px Inter,system-ui,sans-serif";g.fillText("wishlist-simon-andaur.pages.dev",W2/2,1750);
+  c.toBlob(function(b){var f=new File([b],"regalo-simon.png",{type:"image/png"});
+   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"Ya tengo regalo para Simón 🎁 ¿Y tú? https://wishlist-simon-andaur.pages.dev"}).catch(function(){});
+   else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="regalo-simon.png";document.body.appendChild(a);a.click();a.remove()}},"image/png")};
+ var img=new Image();img.onload=function(){var cx=W2/2,cy=720,R=270;
+   var ring=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);ring.addColorStop(0,"#ff2bd6");ring.addColorStop(.5,"#22e6ff");ring.addColorStop(1,"#2bff9a");g.fillStyle=ring;g.beginPath();g.arc(cx,cy,R+18,0,7);g.fill();
+   g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();var s=Math.max(2*R/img.width,2*R/img.height);g.drawImage(img,cx-img.width*s/2,cy-img.height*s/2,img.width*s,img.height*s);g.restore();
+   var sym=document.getElementById("santahat");if(sym){var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">'+sym.innerHTML+'</svg>',hi=new Image();
+     hi.onload=function(){g.save();g.translate(cx+30,cy-R-40);g.rotate(.14);g.drawImage(hi,-R*1.05,-R*.75,R*2.1,R*1.575);g.restore();done()};hi.onerror=done;hi.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}else done()};
+ img.onerror=done;img.src=(D.photo||"simon.jpg")}
+
+/* nieve que reacciona a la música + avalancha al sacudir el celular */
+var SNOWB=0;
+addEventListener("wl:beat",function(e){SNOWB=e.detail&&e.detail.down?2.4:1.4});
+function avalanche(){if(flakes.length>260)return;for(var i=0;i<(MOBILE?70:120);i++){var f=newFlake(false);f.y=-Math.random()*H*.5;f.s*=2.2;f.tmp=1;flakes.push(f)}}
+var lastShake=0;
+function onMotion(e){var a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;var m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);if(m>38&&Date.now()-lastShake>1500){lastShake=Date.now();avalanche()}}
+if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission!=="function")addEventListener("devicemotion",onMotion);
+
+/* modo fiesta 🪩: láseres y destellos al ritmo */
+(function(){var btn=document.querySelector(".mparty"),pc=document.getElementById("partyc"),pg=pc.getContext("2d"),on=false,raf=0,flash=0,hue=300,bt=0,PW,PH;
+ function rs(){PW=innerWidth;PH=innerHeight;var d=Math.min(devicePixelRatio||1,1.5);pc.width=PW*d;pc.height=PH*d;pg.setTransform(d,0,0,d,0,0)}
+ addEventListener("resize",function(){if(on)rs()});
+ addEventListener("wl:beat",function(e){if(!on)return;var down=e.detail&&e.detail.down;flash=reduce?0:(down?.22:.1);hue=(hue+(down?95:40))%360;bt=1;
+   document.documentElement.classList.add("pbeat");setTimeout(function(){document.documentElement.classList.remove("pbeat")},140)});
+ function draw(t){if(!on)return;pg.clearRect(0,0,PW,PH);pg.fillStyle="rgba(5,2,12,.38)";pg.fillRect(0,0,PW,PH);
+  pg.globalCompositeOperation="lighter";var src=[[0,0],[PW,0],[PW/2,-20]],n=MOBILE?5:8;
+  for(var s=0;s<src.length;s++)for(var i=0;i<n;i++){var a=Math.PI/2+Math.sin(t/900+i*.7+s*2)*.9+(i-n/2)*.06*(1+bt),L=Math.max(PW,PH)*1.4;
+   var x2=src[s][0]+Math.cos(a)*L*(s==1?-1:1)*(s==2?.6:1),y2=src[s][1]+Math.sin(a)*L,h=(hue+i*22+s*60)%360;
+   var lg=pg.createLinearGradient(src[s][0],src[s][1],x2,y2);lg.addColorStop(0,"hsla("+h+",100%,65%,"+(.55+bt*.35)+")");lg.addColorStop(1,"hsla("+h+",100%,60%,0)");
+   pg.strokeStyle=lg;pg.lineWidth=2+bt*3;pg.beginPath();pg.moveTo(src[s][0],src[s][1]);pg.lineTo(x2,y2);pg.stroke()}
+  pg.globalCompositeOperation="source-over";
+  if(flash>0.01){pg.fillStyle="hsla("+hue+",100%,85%,"+flash+")";pg.fillRect(0,0,PW,PH);flash*=.78}
+  bt*=.9;raf=requestAnimationFrame(draw)}
+ function setOn(v){on=v;btn.classList.toggle("on",v);document.documentElement.classList.toggle("party",v);
+  if(v){rs();raf=requestAnimationFrame(draw);if(!document.getElementById("mplayer").classList.contains("on"))document.querySelector(".mplay").click();
+   try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==="function")DeviceMotionEvent.requestPermission().then(function(p){if(p=="granted")addEventListener("devicemotion",onMotion)}).catch(function(){})}catch(e){}}
+  else{cancelAnimationFrame(raf);pg.clearRect(0,0,PW,PH)}}
+ if(btn)btn.onclick=function(){setOn(!on)};
+ document.addEventListener("visibilitychange",function(){if(document.hidden&&on)cancelAnimationFrame(raf);else if(on)raf=requestAnimationFrame(draw)});
+})();
 
 /* luces al ritmo */
 (function(){var l=document.getElementById("lights"),o=0,k=0,P=["#ff3b4e","#2bff9a","#22e6ff","#ffc94d","#ff2bd6","#b06bff"];
@@ -727,21 +796,38 @@ updSel();
 /* ===== 🎁 lo voy a regalar ===== */
 function ev(id,k){try{var b=new Blob([JSON.stringify({id:id,k:k})],{type:"application/json"});if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/ev",b)))fetch("/api/ev",{method:"POST",body:b,keepalive:true})}catch(e){}}
 function saveMine(){try{localStorage.setItem("wl_mine",JSON.stringify(Array.from(MINE)))}catch(e){}}
-var gd=document.getElementById("gdlg"),gdAct=null;
+var gd=document.getElementById("gdlg"),gdAct=null,DEV="";
+function guessDev(){var u=navigator.userAgent||"",m;
+ if(/iPhone/.test(u)){m=u.match(/OS (\d+)_/);return "iPhone"+(m?" (iOS "+m[1]+")":"")}
+ if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return "iPad";
+ if(/Android/.test(u)){m=u.match(/Android [\d.]+; ([^;)]+)/);var mo=m&&m[1].trim();if(mo&&mo!=="K"&&!/^wv$/i.test(mo))return mo.replace(/ Build.*/,"");return "Android"}
+ if(/Windows/.test(u))return "PC con Windows";if(/Macintosh/.test(u))return "Mac";if(/CrOS/.test(u))return "Chromebook";if(/Linux/.test(u))return "PC con Linux";return "Un dispositivo"}
+DEV=guessDev();
+try{var sd0=localStorage.getItem("wl_dev");if(sd0)DEV=sd0}catch(e){}
+// En Android con Chrome el modelo real viene por Client Hints (p. ej. "SM-S921B", "23049PCD8G")
+try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues&&!localStorage.getItem("wl_dev"))navigator.userAgentData.getHighEntropyValues(["model"]).then(function(v){if(v.model){var mo=v.model;if(/^SM-/.test(mo))mo="Samsung "+mo;DEV=mo}}).catch(function(){})}catch(e){}
 function askGift(id){var it=all.filter(function(i){return i.id==id})[0];if(!it)return;var mine=MINE.has(id)&&CLAIMED.has(id),taken=CLAIMED.has(id)&&!mine;
-  document.getElementById("gdM").textContent="";
-  if(taken){document.getElementById("gdT").textContent="✅ Ya está cubierto";document.getElementById("gdP").textContent="Alguien ya va a regalar "+it.t+". ¡Elige otra idea de la lista!";document.getElementById("gdYes").classList.add("hide");document.getElementById("gdNo").textContent="Entendido";gdAct=null}
+  document.getElementById("gdM").textContent="";document.getElementById("gdDevW").classList.add("hide");
+  var ci=CINFO[id];
+  if(taken){document.getElementById("gdT").textContent="✅ Ya está cubierto";document.getElementById("gdP").textContent="Alguien ya va a regalar "+it.t+(ci?" (lo marcó un "+ci.dev+" el "+fmtWhen(ci.ts)+")":"")+". ¡Elige otra idea de la lista!";document.getElementById("gdYes").classList.add("hide");document.getElementById("gdNo").textContent="Entendido";gdAct=null}
   else if(mine){document.getElementById("gdT").textContent="¿Ya no lo vas a regalar?";document.getElementById("gdP").textContent="Se quitará la marca de "+it.t+" y otra persona podrá elegirlo.";document.getElementById("gdYes").classList.remove("hide");document.getElementById("gdYes").textContent="Sí, quitar";document.getElementById("gdNo").textContent="Cancelar";gdAct=["unclaim",id]}
-  else{document.getElementById("gdT").textContent="🎁 ¿Vas a regalar esto?";document.getElementById("gdP").textContent=it.t+": los demás verán que alguien ya lo tiene cubierto, sin tu nombre. Lo puedes quitar cuando quieras desde este mismo dispositivo.";document.getElementById("gdYes").classList.remove("hide");document.getElementById("gdYes").textContent="Sí, lo regalo";document.getElementById("gdNo").textContent="Cancelar";gdAct=["claim",id]}
+  else{document.getElementById("gdT").textContent="🎁 ¿Vas a regalar esto?";document.getElementById("gdP").textContent=it.t+": los demás verán que alguien ya lo tiene cubierto, sin tu nombre. Solo este dispositivo podrá quitarlo, y cada dispositivo puede marcar hasta 3.";document.getElementById("gdDevW").classList.remove("hide");document.getElementById("gdDev").value=DEV;document.getElementById("gdYes").classList.remove("hide");document.getElementById("gdYes").textContent="Sí, lo regalo";document.getElementById("gdNo").textContent="Cancelar";gdAct=["claim",id]}
   gd.classList.add("on")}
 document.getElementById("gdNo").onclick=function(){gd.classList.remove("on")};
 gd.addEventListener("click",function(e){if(e.target===gd)gd.classList.remove("on")});
-document.getElementById("gdYes").onclick=function(){if(!gdAct)return;var a=gdAct,btn=this;btn.disabled=true;
-  fetch("/api/"+a[0],{method:"POST",headers:{"content-type":"application/json","x-wl":"1"},body:JSON.stringify({id:a[1],token:TOK})})
-   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"No se pudo guardar. Intenta de nuevo.");return j})})
-   .then(function(j){CLAIMED=new Set(j.claimed||[]);if(a[0]=="claim")MINE.add(a[1]);else MINE.delete(a[1]);saveMine();gd.classList.remove("on");
+document.getElementById("gdYes").onclick=function(){if(!gdAct)return;var a=gdAct,btn=this;
+  if(a[0]=="share"){shareCard();return}
+  var dev="";if(a[0]=="claim"){dev=(document.getElementById("gdDev").value||"").trim().slice(0,32)||DEV;DEV=dev;try{localStorage.setItem("wl_dev",dev)}catch(e){}}
+  btn.disabled=true;
+  fetch("/api/"+a[0],{method:"POST",headers:{"content-type":"application/json","x-wl":"1"},body:JSON.stringify({id:a[1],token:TOK,dev:dev})})
+   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(j.claimed){CLAIMED=new Set(j.claimed);CINFO=j.claimInfo||CINFO}if(!r.ok){if(r.status==409)render(document.querySelectorAll(".card").length);throw new Error(j.error||"No se pudo guardar. Intenta de nuevo.")}return j})})
+   .then(function(j){if(a[0]=="claim")MINE.add(a[1]);else MINE.delete(a[1]);saveMine();
      render(document.querySelectorAll(".card").length);
-     if(a[0]=="claim"){var c=document.querySelector('[data-card="'+a[1]+'"] .giftbtn');if(c){var r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top,60)}}})
+     if(a[0]=="claim"){var c=document.querySelector('[data-card="'+a[1]+'"] .giftbtn');if(c){var r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top,60)}
+       document.getElementById("gdDevW").classList.add("hide");document.getElementById("gdT").textContent="🎉 ¡Ganaste el botón!";
+       document.getElementById("gdP").textContent="Ya es tuyo. Los demás verán \"Cubierto · "+((CINFO[a[1]]||{}).dev||dev)+"\" con la fecha y hora, sin tu nombre. ¿Compartes que ya tienes regalo? (sin decir cuál)";
+       document.getElementById("gdYes").textContent="📸 Compartir en historia";document.getElementById("gdNo").textContent="Cerrar";gdAct=["share"]}
+     else gd.classList.remove("on")})
    .catch(function(e){document.getElementById("gdM").textContent=e.message||"Esta función solo está disponible en el sitio publicado."})
    .finally(function(){btn.disabled=false})};
 document.getElementById("list").addEventListener("click",function(e){var g=e.target.closest(".giftbtn");if(g){e.preventDefault();askGift(g.getAttribute("data-gift"));return}

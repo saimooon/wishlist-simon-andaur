@@ -5,3 +5,9 @@ compatibility_date = "2026-11-01"
 [[kv_namespaces]]
 binding = "WL"
 id = "cd13198fb7bc4153b955b812b493c5ad"
+
+# Base de datos para "Lo voy a regalar": garantiza que gane el primero que marca
+[[d1_databases]]
+binding = "DB"
+database_name = "wishlist-claims"
+database_id = "b43f9c06-8982-4573-a4c9-e20a7826f41e"

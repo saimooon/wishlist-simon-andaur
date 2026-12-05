@@ -156,13 +156,79 @@ function cleanData(body) {
 
 // ---------- "Lo voy a regalar" ----------
 // Se guarda solo un hash del token anónimo del navegador; nadie ve quién lo marcó.
-const CLAIM_DAYS = 21, CLAIM_MAX_PER_TOKEN = 4, RL_PER_HOUR = 12;
+// Con D1 (binding DB) la marca es atómica: si dos personas tocan a la vez, gana la primera.
+// Sin D1 cae a KV (modo antiguo).
+const CLAIM_DAYS = 21, CLAIM_MAX_PER_TOKEN = 3, RL_PER_HOUR = 12;
 async function sha(s) { return b64(await crypto.subtle.digest("SHA-256", enc.encode(s))); }
+const cleanDev = (v) => (typeof v === "string" ? v.replace(/[^\p{L}\p{N} .+\-()]/gu, "").replace(/\s+/g, " ").trim().slice(0, 32) : "") || "Un dispositivo";
+let migrated = false;
+async function ensureDb(env) {
+  if (!env.DB || migrated) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS claims (id TEXT PRIMARY KEY, h TEXT NOT NULL, ts INTEGER NOT NULL, exp INTEGER NOT NULL, dev TEXT)").run();
+  if (env.WL && !(await env.WL.get("claims_migrated"))) { // pasa las marcas antiguas de KV a D1 una sola vez
+    const old = (await env.WL.get("claims", "json")) || {};
+    for (const [id, x] of Object.entries(old)) await env.DB.prepare("INSERT OR IGNORE INTO claims (id,h,ts,exp,dev) VALUES (?,?,?,?,?)").bind(id, x.h, x.ts, x.exp, x.dev || null).run();
+    await env.WL.put("claims_migrated", "1");
+  }
+  migrated = true;
+}
 async function getClaims(env) {
+  if (env.DB) {
+    await ensureDb(env);
+    const now = Date.now();
+    await env.DB.prepare("DELETE FROM claims WHERE exp < ?").bind(now).run();
+    const { results } = await env.DB.prepare("SELECT id,h,ts,exp,dev FROM claims").all();
+    const c = {}; for (const r of results || []) c[r.id] = { h: r.h, ts: r.ts, exp: r.exp, dev: r.dev };
+    return { c };
+  }
   const c = (env.WL && (await env.WL.get("claims", "json"))) || {};
-  const now = Date.now(); let changed = false;
-  for (const k of Object.keys(c)) if (c[k].exp < now) { delete c[k]; changed = true; }
-  return { c, changed };
+  const now = Date.now();
+  for (const k of Object.keys(c)) if (c[k].exp < now) delete c[k];
+  return { c };
+}
+const pub = (c) => ({ claimed: Object.keys(c), claimInfo: Object.fromEntries(Object.entries(c).map(([id, x]) => [id, { ts: x.ts, dev: x.dev || "Un dispositivo" }])) });
+// Devuelve {ok} | {err, code}
+async function doClaim(env, id, th, dev) {
+  const now = Date.now(), exp = now + CLAIM_DAYS * 864e5;
+  if (env.DB) {
+    await ensureDb(env);
+    await env.DB.prepare("DELETE FROM claims WHERE exp < ?").bind(now).run();
+    // Un solo INSERT atómico: solo entra si el regalo está libre Y el dispositivo tiene menos de 3
+    const r = await env.DB.prepare("INSERT INTO claims (id,h,ts,exp,dev) SELECT ?1,?2,?3,?4,?5 WHERE (SELECT COUNT(*) FROM claims WHERE h=?2) < ?6 ON CONFLICT(id) DO NOTHING")
+      .bind(id, th, now, exp, dev, CLAIM_MAX_PER_TOKEN).run();
+    if (r.meta && r.meta.changes === 1) return { ok: true, isNew: true };
+    const row = await env.DB.prepare("SELECT h FROM claims WHERE id=?").bind(id).first();
+    if (row && row.h === th) return { ok: true };
+    if (row) return { err: "Te ganaron el botón: alguien ya lo tiene cubierto 🎁", code: 409 };
+    return { err: "Puedes marcar hasta " + CLAIM_MAX_PER_TOKEN + " regalos por dispositivo.", code: 429 };
+  }
+  const { c } = await getClaims(env);
+  if (c[id] && c[id].h !== th) return { err: "Te ganaron el botón: alguien ya lo tiene cubierto 🎁", code: 409 };
+  if (c[id]) return { ok: true };
+  if (Object.values(c).filter((x) => x.h === th).length >= CLAIM_MAX_PER_TOKEN) return { err: "Puedes marcar hasta " + CLAIM_MAX_PER_TOKEN + " regalos por dispositivo.", code: 429 };
+  c[id] = { h: th, ts: now, exp, dev };
+  await env.WL.put("claims", JSON.stringify(c));
+  return { ok: true, isNew: true };
+}
+async function doUnclaim(env, id, th) {
+  if (env.DB) {
+    await ensureDb(env);
+    const r = await env.DB.prepare("DELETE FROM claims WHERE id=? AND h=?").bind(id, th).run();
+    if (r.meta && r.meta.changes === 1) return { ok: true };
+    const row = await env.DB.prepare("SELECT h FROM claims WHERE id=?").bind(id).first();
+    return row ? { err: "Solo el dispositivo que lo marcó puede quitarlo.", code: 403 } : { ok: true };
+  }
+  const { c } = await getClaims(env);
+  if (!c[id]) return { ok: true };
+  if (c[id].h !== th) return { err: "Solo el dispositivo que lo marcó puede quitarlo.", code: 403 };
+  delete c[id]; await env.WL.put("claims", JSON.stringify(c));
+  return { ok: true };
+}
+async function release(env, id) {
+  if (env.DB) { await ensureDb(env); if (id === "*") await env.DB.prepare("DELETE FROM claims").run(); else await env.DB.prepare("DELETE FROM claims WHERE id=?").bind(id).run(); return; }
+  const { c } = await getClaims(env);
+  if (id === "*") for (const k of Object.keys(c)) delete c[k]; else delete c[id];
+  await env.WL.put("claims", JSON.stringify(c));
 }
 async function rateLimited(req, env, kind, max) {
   const ip = req.headers.get("cf-connecting-ip") || "x";
@@ -190,34 +256,24 @@ export async function onRequest({ request: req, env, params, waitUntil }) {
   try {
     if (path === "items" && m === "GET") {
       const data = await loadData(req, env);
-      if (env.WL) { const { c } = await getClaims(env); data.claimed = Object.keys(c); }
+      if (env.WL || env.DB) { const { c } = await getClaims(env); Object.assign(data, pub(c)); }
       return json(data);
     }
 
     if ((path === "claim" || path === "unclaim") && m === "POST") {
       if (!env.WL) return json({ error: "No disponible." }, 503);
       if (!sameOriginWrite(req)) return json({ error: "Petición no permitida." }, 403);
-      const { id, token } = await req.json().catch(() => ({}));
+      const { id, token, dev } = await req.json().catch(() => ({}));
       if (!okId(id) || typeof token !== "string" || !/^[a-f0-9]{32}$/.test(token)) return json({ error: "Datos inválidos." }, 400);
       if (await rateLimited(req, env, "claim", RL_PER_HOUR)) return json({ error: "Demasiados intentos. Prueba más tarde." }, 429);
       const data = await loadData(req, env);
       if (!data.items.some((i) => i.id === id)) return json({ error: "Esa idea no existe." }, 404);
       const th = await sha(token);
+      const r = path === "claim" ? await doClaim(env, id, th, cleanDev(dev)) : await doUnclaim(env, id, th);
+      if (r.err) { const { c } = await getClaims(env); return json({ error: r.err, ...pub(c) }, r.code); }
+      if (r.isNew) waitUntil(bump(env, (st) => { st.claim = (st.claim || 0) + 1; }));
       const { c } = await getClaims(env);
-      if (path === "claim") {
-        if (c[id] && c[id].h !== th) return json({ error: "Alguien ya lo tiene cubierto 🎁" }, 409);
-        const mine = Object.values(c).filter((x) => x.h === th).length;
-        if (!c[id] && mine >= CLAIM_MAX_PER_TOKEN) return json({ error: "Puedes marcar hasta " + CLAIM_MAX_PER_TOKEN + " regalos a la vez." }, 429);
-        const isNew = !c[id];
-        c[id] = { h: th, ts: Date.now(), exp: Date.now() + CLAIM_DAYS * 864e5 };
-        if (isNew) waitUntil(bump(env, (st) => { st.claim = (st.claim || 0) + 1; }));
-      } else {
-        if (!c[id]) return json({ ok: true, claimed: Object.keys(c) });
-        if (c[id].h !== th) return json({ error: "Solo quien lo marcó puede quitarlo." }, 403);
-        delete c[id];
-      }
-      await env.WL.put("claims", JSON.stringify(c));
-      return json({ ok: true, claimed: Object.keys(c) });
+      return json({ ok: true, ...pub(c) });
     }
 
     if (path === "hit" && m === "POST") {
@@ -296,13 +352,11 @@ export async function onRequest({ request: req, env, params, waitUntil }) {
           days.push({ d, ...((await env.WL.get("stats:" + d, "json")) || { v: 0, u: 0 }) });
         }
         const { c } = await getClaims(env);
-        return json({ days, claimed: Object.entries(c).map(([id, x]) => ({ id, ts: x.ts, exp: x.exp })) });
+        return json({ days, claimed: Object.entries(c).map(([id, x]) => ({ id, ts: x.ts, exp: x.exp, dev: x.dev || "" })) });
       }
       if (!sameOriginWrite(req)) return json({ error: "Petición no permitida." }, 403);
       const { id } = await req.json().catch(() => ({}));
-      const { c } = await getClaims(env);
-      if (id === "*") for (const k of Object.keys(c)) delete c[k]; else delete c[id];
-      await env.WL.put("claims", JSON.stringify(c));
+      await release(env, id);
       return json({ ok: true });
     }
 

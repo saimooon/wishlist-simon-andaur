@@ -315,8 +315,12 @@ footer b{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var
 .mplayer .mprog i{display:block;height:100%;background:linear-gradient(90deg,#ff3d81,#3df2ff);transform:scaleX(0);transform-origin:left}
 .mplayer.on .mi{animation:mbob 1.2s ease-in-out infinite}
 @keyframes mbob{50%{transform:translateY(-2px)}}
-.mplayer.wait .mplay{animation:mpulse 1.4s ease-in-out infinite}
-@keyframes mpulse{50%{transform:scale(1.35);color:#ff3d81}}
+.mplayer .mplay{border-radius:50%;width:24px;height:24px}
+.mplayer.wait{opacity:1}
+.mplayer.wait .mplay{color:#fff;background:#ff3d81;animation:mpulse 1s ease-in-out infinite}
+@keyframes mpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,61,129,.7);transform:scale(1)}50%{box-shadow:0 0 0 7px rgba(255,61,129,0);transform:scale(1.15);background:#3df2ff;color:#0d0b16}}
+.mplayer.on .mprog i{animation:mglow 1.2s linear infinite}
+@keyframes mglow{50%{filter:brightness(1.6)}}
 @media(max-width:600px){.mplayer .mnum{display:none}.mplayer .mtime{display:none}.mplayer .mtitle{max-width:120px}}
 html[data-theme="light"] .mplayer{background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.08);color:#3a3550;border-color:rgba(0,0,0,.08)}
 html[data-theme="light"] .mplayer .mprog{background:rgba(0,0,0,.1)}
@@ -328,7 +332,7 @@ html[data-theme="light"] .mplayer .mprog{background:rgba(0,0,0,.1)}
 <canvas id="fx"></canvas>
 <div id="bubble"></div>
 
-<div class="mplayer" id="mplayer"><span class="mi">🎵</span><button class="mprev" aria-label="Anterior">⏮</button><button class="mplay" aria-label="Reproducir">▶</button><button class="mnext" aria-label="Siguiente">⏭</button><span class="mtitle"></span><span class="mnum"></span><div class="mprog"><i></i></div><span class="mtime"></span><button class="mvol" aria-label="Volumen">🔊</button></div><div class="mspace"></div>
+<div class="mplayer" id="mplayer"><span class="mi">🎵</span><button class="mprev" aria-label="Anterior">⏮</button><button class="mplay" aria-label="Reproducir">▶</button><button class="mnext" aria-label="Siguiente">⏭</button><span class="mtitle"></span><span class="mnum"></span><div class="mprog"><i></i></div><span class="mtime"></span><button class="mmode" aria-label="Cambiar estilo">⚡</button><button class="mvol" aria-label="Volumen">🔊</button></div><div class="mspace"></div>
 <div class="lights" id="lights"></div>
 <button class="themebtn" id="themeBtn" aria-label="Cambiar modo claro u oscuro">🌙</button>
 <div class="ticker"><span id="tick"></span></div>
@@ -719,6 +723,6 @@ fetch("/api/items",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return 
  .catch(function(){return fetch("seed.json",{cache:"no-store"}).then(function(r){return r.json()})})
  .then(boot).catch(function(e){console.error(e);document.getElementById("list").innerHTML='<p class="empty">No se pudo cargar la lista. Recarga la página.</p>'});
 </script>
-<script src="player.js?v=3" defer></script>
+<script src="player.js?v=4" defer></script>
 </body>
 </html>

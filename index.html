@@ -357,6 +357,8 @@ html.party.pbeat .card{box-shadow:0 0 22px rgba(255,43,214,.35),0 0 2px rgba(34,
 .mplayer .mparty{border-radius:50%;width:26px;height:26px;transition:background .2s}
 .mplayer .mparty.on{background:linear-gradient(135deg,#ff2bd6,#22e6ff);animation:mpon 1.1s ease-in-out infinite}
 @keyframes mpon{0%,100%{box-shadow:0 0 0 0 rgba(255,43,214,.75),0 0 10px #ff2bd6;transform:scale(1)}50%{box-shadow:0 0 0 6px rgba(34,230,255,0),0 0 16px #22e6ff;transform:scale(1.12) rotate(12deg)}}
+.tag.rank{background:linear-gradient(90deg,#ff2bd6,#ffc94d);color:#0d0b16;font-weight:800;border:0}
+.seg{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -389,7 +391,7 @@ html.party.pbeat .card{box-shadow:0 0 22px rgba(255,43,214,.35),0 0 2px rgba(34,
 
   <div class="search"><input id="search" type="search" placeholder="🔎 Buscar ideas (ej: café, Xbox, bici…)" aria-label="Buscar ideas" autocomplete="off"><span id="rescount"></span></div>
   <div class="viewbar">
-    <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cheap" onclick="setSort('cheap')">💸 Precio</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
+    <div class="seg" role="group" aria-label="Ordenar"><button id="s_recent" onclick="setSort('recent')">🆕 Recientes</button><button id="s_wanted" onclick="setSort('wanted')">💖 Más deseados</button><button id="s_popular" onclick="setSort('popular')">🔥 Populares</button><button id="s_cheap" onclick="setSort('cheap')">💸 Precio</button><button id="s_cat" onclick="setSort('cat')">🗂️ Categorías</button></div>
     <div class="seg" role="group" aria-label="Vista"><button id="vList" class="on" aria-label="Lista">☰</button><button id="vGrid" aria-label="Cuadrícula">▦</button></div>
   </div>
   <div class="chips" id="chips"><button data-r="all" class="on">Todos</button><button data-r="0-10">Hasta $10 mil</button><button data-r="10-30">$10 a 30 mil</button><button data-r="30-80">$30 a 80 mil</button><button data-r="80-1e9">Más de $80 mil</button></div>
@@ -399,7 +401,7 @@ html.party.pbeat .card{box-shadow:0 0 22px rgba(255,43,214,.35),0 0 2px rgba(34,
 
   <div class="roulette"><button class="spinBtn" data-slot="slot2">🎲 ¿NO SABES QUÉ ELEGIR?</button><p>Te sugiero una idea al azar.</p><div id="slot2" class="slot" aria-live="polite"></div></div>
 
-  <div class="sec">Lo más deseado 🔥</div>
+  <div class="sec">Los 20 más deseados 🔥</div>
   <div class="car-wrap"><div class="car" id="car"></div></div>
   <div class="car-nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
 
@@ -468,6 +470,9 @@ D.items.forEach(function(it){var g=groups.filter(function(x){return x.name==it.c
   g.items.push({id:it.id,cat:it.cat,ic:it.ic,img:it.img,t:it.t,d:it.d,tag:it.tag,dream:it.dream,art:it.art,links:it.links||[],joke:it.note,need:it.need||3,pr:it.price||50,add:it.added||0})});
 groups=groups.filter(function(g){return g.items.length});
 var all=[];groups.forEach(function(g){all=all.concat(g.items)});
+var FAV=["gta6","lion","monitor","redragon","zapas","poleras","cafe","almohada","brasil","coolray","mochila"];
+var DESIRED=all.slice().sort(function(a,b){var fa=FAV.indexOf(a.id),fb=FAV.indexOf(b.id);fa=fa<0?99:fa;fb=fb<0?99:fb;return (fa-fb)||(b.need-a.need)||(b.add-a.add)}).slice(0,20);
+var RANK={};DESIRED.forEach(function(it,i){RANK[it.id]=i+1});
 
 var NEWEST=all.slice().sort(function(a,b){return b.add-a.add}).slice(0,3).map(function(i){return i.id});
 function thumb(it){if(it.art)return '<div class="thumb art-thumb">'+ART.replace('<div class="art">','').replace(/<\/div><p class="artcap">.*$/,'')+'</div>';return '<div class="thumb">'+(it.img?'<img src="'+it.img+'" alt="'+it.t.replace(/"/g,'')+'" loading="lazy" decoding="async">':it.ic)+'</div>'}
@@ -481,7 +486,7 @@ function card(it){
   var isNew=NEWEST.indexOf(it.id)>=0;
   var sel=SEL.has(it.id),mine=MINE.has(it.id)&&CLAIMED.has(it.id),taken=CLAIMED.has(it.id)&&!mine;
   return '<div class="card'+(sel?' sel':'')+'" data-card="'+it.id+'"><button class="pickbtn" data-pick="'+it.id+'" aria-pressed="'+sel+'" aria-label="Elegir para la ruleta">'+(sel?'💖':'♡')+'</button>'+thumb(it)+'<div class="body">'+
-   '<div class="tags"><span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span>'+(mine?'<span class="tag cov me">🎁 Lo regalas tú'+covInfo(it.id,true)+'</span>':taken?'<span class="tag cov">✅ Cubierto'+covInfo(it.id)+'</span>':isNew?'<span class="tag new">🆕 Nuevo</span>':'')+'</div>'+
+   '<div class="tags">'+(SORT=="wanted"&&RANK[it.id]?'<span class="tag rank">#'+RANK[it.id]+'</span>':'')+'<span class="tag'+(it.dream?' dream':'')+'">'+it.tag+'</span>'+(mine?'<span class="tag cov me">🎁 Lo regalas tú'+covInfo(it.id,true)+'</span>':taken?'<span class="tag cov">✅ Cubierto'+covInfo(it.id)+'</span>':isNew?'<span class="tag new">🆕 Nuevo</span>':'')+'</div>'+
    '<h2>'+it.t+'</h2><p class="desc">'+it.d+'</p>'+(it.joke?'<p class="joke">'+it.joke+'</p>':'')+needLine(it.need)+
    '<div class="links">'+it.links.map(function(l,i){return '<a class="btn'+(i>0?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>'}).join("")+'</div>'+
    '</div><button class="giftbtn'+(mine?' mine':taken?' taken':'')+'" data-gift="'+it.id+'" aria-label="'+(mine?'Ya no lo voy a regalar':taken?'Alguien ya lo tiene cubierto':'Lo voy a regalar')+'" title="'+(mine?'Lo regalas tú':taken?'Alguien ya lo tiene cubierto':'Lo voy a regalar')+'">'+(mine?'✅':taken?'✅':'🎁')+'</button></div>';
@@ -500,6 +505,7 @@ function render(keep){
   if(SORT=="cat"){groups.forEach(function(g){var its=take(g.items.filter(inRange));if(its.length)h+='<div class="grp"><div class="sec">'+g.name+'</div><div class="gitems">'+its.map(card).join("")+'</div></div>'})}
   else{var arr=all.filter(inRange),title;
     if(SORT=="recent"){arr.sort(function(a,b){return b.add-a.add});title="Agregados recientemente 🆕"}
+    else if(SORT=="wanted"){arr=DESIRED.filter(inRange);title="Los 20 más deseados 💖"}
     else if(SORT=="cheap"){arr.sort(function(a,b){return (a.pr-b.pr)||(b.add-a.add)});title="De más económico a más caro 💸"}
     else{arr.sort(function(a,b){return (b.need-a.need)||(b.add-a.add)});title="Más populares y en tendencia 🔥"}
     var vis=take(arr);if(vis.length)h='<div class="grp"><div class="sec">'+title+'</div><div class="gitems">'+vis.map(card).join("")+'</div></div>'}
@@ -510,7 +516,7 @@ function render(keep){
   if(prev){var cs=L.querySelectorAll(".card");for(var i=0;i<prev&&i<cs.length;i++)cs[i].classList.add("in","noanim")}
   observe();
   var mb=document.getElementById("moreBtn");if(mb)mb.onclick=function(){var p=shown;LIMIT+=PAGE;render(p)};
-  ["recent","popular","cheap","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
+  ["recent","wanted","popular","cheap","cat"].forEach(function(k){var b=document.getElementById("s_"+k);if(b)b.classList.toggle("on",k==SORT)});
 }
 var sT;document.getElementById("search").addEventListener("input",function(){var v=this.value;clearTimeout(sT);sT=setTimeout(function(){QUERY=norm(v.trim());render()},150)});
 document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;RANGE=b.getAttribute("data-r");[].forEach.call(this.children,function(x){x.classList.toggle("on",x==b)});render()});
@@ -723,7 +729,7 @@ function tickCD(){var t=new Date("2026-12-25T00:00:00-03:00")-new Date();var l=d
 tickCD();setInterval(tickCD,1000);
 
 /* carrusel infinito */
-var TOP=["gta6","lion","monitor","redragon","zapas","poleras","cafe","almohada","brasil","coolray","mochila"].map(function(id){return all.filter(function(i){return i.id==id})[0]}).filter(Boolean);
+var TOP=DESIRED;
 var car=document.getElementById("car");
 function slideHTML(it,k){return '<div class="slide" data-go="'+it.id+'"><span class="rk">#'+(k+1)+'</span><div class="ph">'+(it.img?'<img src="'+it.img+'" alt="'+it.t.replace(/"/g,'')+'" loading="lazy" decoding="async">':it.ic)+'</div><div class="cap"><b>'+it.t+'</b><i>'+"🔥".repeat(it.need)+'</i></div></div>'}
 var one=TOP.map(slideHTML).join("");car.innerHTML=one+one+one;
@@ -742,9 +748,23 @@ addEventListener("keydown",function(e){if(e.key=="ArrowLeft")go(-1);if(e.key=="A
 var auto=setInterval(function(){if(!paused)go(1)},3200),paused=false,ht;
 function hold(){paused=true;clearTimeout(ht);ht=setTimeout(function(){paused=false},6000)}
 car.addEventListener("touchstart",hold,{passive:true});car.addEventListener("mousedown",hold);
-car.addEventListener("click",function(e){var s=e.target.closest(".slide");if(s)scrollToCard(s.getAttribute("data-go"))});
-function scrollToCard(id){var c=document.querySelector('[data-card="'+id+'"]');if(!c){LIMIT=1e9;render(document.querySelectorAll(".card").length);c=document.querySelector('[data-card="'+id+'"]')}if(!c)return;c.classList.add("in");
- c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("pick");void c.offsetWidth;c.classList.add("pick")}
+// toque en el carrusel: se detecta a mano (un toque que detiene el auto-avance a veces no genera "click" en celular)
+var tapS=null,tapT=0;
+car.addEventListener("pointerdown",function(e){tapS={x:e.clientX,y:e.clientY,t:Date.now()};hold()});
+car.addEventListener("pointerup",function(e){if(!tapS)return;var d=Math.hypot(e.clientX-tapS.x,e.clientY-tapS.y),q=Date.now()-tapS.t;tapS=null;
+  if(d<10&&q<600){var s=e.target.closest(".slide");if(s){tapT=Date.now();scrollToCard(s.getAttribute("data-go"))}}});
+car.addEventListener("pointercancel",function(){tapS=null});
+car.addEventListener("click",function(e){if(Date.now()-tapT<800)return;var s=e.target.closest(".slide");if(s)scrollToCard(s.getAttribute("data-go"))});
+function scrollToCard(id){var sel='[data-card="'+id+'"]',c=document.querySelector(sel);
+ if(!c){LIMIT=1e9;render(document.querySelectorAll(".card").length);c=document.querySelector(sel)}
+ if(!c&&(QUERY||RANGE!="all")){ // estaba oculto por la búsqueda o el filtro de precio: los limpio
+  QUERY="";RANGE="all";var si=document.getElementById("search");if(si)si.value="";
+  [].forEach.call(document.getElementById("chips").children,function(x){x.classList.toggle("on",x.getAttribute("data-r")=="all")});
+  render();LIMIT=1e9;render(document.querySelectorAll(".card").length);c=document.querySelector(sel)}
+ if(!c)return;c.classList.add("in");
+ var r=c.getBoundingClientRect(),y=scrollY+r.top-Math.max(90,(innerHeight-r.height)/2);
+ window.scrollTo({top:Math.max(0,y),behavior:reduce?"auto":"smooth"});
+ c.classList.remove("pick");void c.offsetWidth;c.classList.add("pick")}
 
 /* ruleta (arriba y abajo) */
 var spinning=false;

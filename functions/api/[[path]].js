@@ -104,6 +104,14 @@ async function loadData(req, env) {
   const applied = (await env.WL.get("applied", "json")) || [];
   const have = new Set(data.items.map((i) => i.id));
   const add = seed.items.filter((i) => !applied.includes(i.id) && !have.has(i.id));
+  // Ítems corregidos desde seed.json (campo rev): reemplazan una sola vez la versión guardada
+  const fixes = seed.items.filter((i) => i.rev && have.has(i.id) && !applied.includes("fix:" + i.id + ":" + i.rev));
+  if (fixes.length) {
+    for (const f of fixes) { const k = data.items.findIndex((i) => i.id === f.id); if (k >= 0) data.items[k] = f; }
+    applied.push(...fixes.map((f) => "fix:" + f.id + ":" + f.rev));
+    data.updated = new Date().toISOString();
+    if (!add.length) { await env.WL.put("data", JSON.stringify(data)); await env.WL.put("applied", JSON.stringify(applied)); }
+  }
   if (add.length) {
     data.items = data.items.concat(add);
     for (const it of add) if (!data.groups.includes(it.cat)) data.groups.push(it.cat);

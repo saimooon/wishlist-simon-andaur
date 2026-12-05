@@ -842,27 +842,32 @@
   {
    "id": "aeropress",
    "cat": "Para el día a día",
-   "ic": "🫖",
+   "ic": "☕",
    "img": "",
-   "t": "AeroPress o una alternativa similar",
-   "d": "Cafetera manual de presión para café de especialidad. Sirve la original o una versión tipo AeroPress con buena relación calidad-precio.",
-   "note": "Para preparar el café de grano en casa.",
+   "t": "Cafetera espresso portátil manual",
+   "d": "Para sacar un espresso concentrado y bien extraído con café de especialidad molido, a pura presión manual. Hay de varios precios: Wacaco Picopresso (la más pro), Wacaco Nanopresso (intermedia) o Staresso (china, bonita y barata).",
+   "note": "No es una AeroPress: es de las que hacen espresso de verdad, en la casa o de viaje.",
    "tag": "Café",
    "dream": false,
    "art": false,
    "links": [
     [
-     "AeroPress",
-     "https://listado.mercadolibre.cl/aeropress"
+     "Picopresso",
+     "https://listado.mercadolibre.cl/wacaco-picopresso"
     ],
     [
-     "Alternativas",
-     "https://listado.mercadolibre.cl/cafetera-prensa-manual-tipo-aeropress"
+     "Nanopresso",
+     "https://listado.mercadolibre.cl/wacaco-nanopresso"
+    ],
+    [
+     "Staresso (barata)",
+     "https://listado.mercadolibre.cl/staresso-cafetera-portatil"
     ]
    ],
-   "need": 3,
+   "need": 4,
    "price": 45,
-   "added": 63
+   "added": 88,
+   "rev": 1
   },
   {
    "id": "mug",
@@ -1874,5 +1879,5 @@
   }
  ],
  "photo": "simon.jpg?v=3",
- "updated": "2026-12-02T12:55:24Z"
+ "updated": "2026-12-05T01:02:43Z"
 }

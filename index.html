@@ -719,6 +719,6 @@ fetch("/api/items",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return 
  .catch(function(){return fetch("seed.json",{cache:"no-store"}).then(function(r){return r.json()})})
  .then(boot).catch(function(e){console.error(e);document.getElementById("list").innerHTML='<p class="empty">No se pudo cargar la lista. Recarga la página.</p>'});
 </script>
-<script src="player.js?v=2" defer></script>
+<script src="player.js?v=3" defer></script>
 </body>
 </html>
